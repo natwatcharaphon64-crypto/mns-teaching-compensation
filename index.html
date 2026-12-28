@@ -467,6 +467,10 @@
               <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               <span class="sidebar-text truncate">รายบุคคล (อาจารย์)</span>
             </button>
+            <button id="side-nav-lecturer-type" data-side-tab="lecturer_type" type="button" title="สรุปตามประเภทอาจารย์ (10 ประเภท)" class="side-nav-item">
+              <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sidebar-text truncate">ตามประเภทอาจารย์</span>
+            </button>
             <button id="side-nav-ledger" data-side-tab="ledger" type="button" title="รายการทั้งหมด" class="side-nav-item justify-between">
               <span class="inline-flex items-center gap-2.5 min-w-0">
                 <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -568,7 +572,7 @@
                 <svg class="mt-0.5 shrink-0 text-[var(--success)]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
                 <div>
                   <div class="font-semibold">ส่งออก Excel (.xlsx) ครบทุกมิติ</div>
-                  <div class="text-[var(--muted-foreground)]">รวม 5 ชีต: ปี / ภาค / วิชา / รายคน / รายละเอียด</div>
+                  <div class="text-[var(--muted-foreground)]">รวม 6 ชีต: ปี / ภาค / วิชา / รายคน / ประเภทอาจารย์ / รายละเอียด</div>
                 </div>
               </button>
               <button id="btn-export-csv" type="button" class="w-full text-left px-3.5 py-2 text-xs hover:bg-[var(--content)] flex items-start gap-2.5 cursor-pointer">
@@ -620,6 +624,10 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               รายบุคคล (อาจารย์)
             </button>
+            <button id="tab-lecturer-type" data-tab="lecturer_type" type="button" class="tab-btn px-3.5 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              ตามประเภทอาจารย์
+            </button>
             <button id="tab-ledger" data-tab="ledger" type="button" class="tab-btn px-3.5 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
               รายการทั้งหมด
@@ -641,7 +649,7 @@
             </button>
           </div>
 
-          <div id="filter-controls-wrap" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 mt-2.5 sm:mt-0 items-end">
+          <div id="filter-controls-wrap" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2.5 mt-2.5 sm:mt-0 items-end">
             <div>
               <label for="filter-year" class="block text-xs text-[var(--muted-foreground)] mb-1">ปีการศึกษา</label>
               <select id="filter-year" class="input-ctrl w-full">
@@ -655,6 +663,22 @@
                 <option value="1">ภาคการศึกษาที่ 1</option>
                 <option value="2">ภาคการศึกษาที่ 2</option>
                 <option value="3">ภาคฤดูร้อน</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-lecturer-type" class="block text-xs text-[var(--muted-foreground)] mb-1">ประเภทอาจารย์</label>
+              <select id="filter-lecturer-type" class="input-ctrl w-full">
+                <option value="all">ทุกประเภทอาจารย์ (10 ประเภท)</option>
+                <option value="อาจารย์ผู้รับผิดชอบหลักสูตร">1. อาจารย์ผู้รับผิดชอบหลักสูตร</option>
+                <option value="อาจารย์ประจำหลักสูตร">2. อาจารย์ประจำหลักสูตร</option>
+                <option value="อาจารย์ผู้รับผิดชอบรายวิชา">3. อาจารย์ผู้รับผิดชอบรายวิชา</option>
+                <option value="อาจารย์ผู้สอน">4. อาจารย์ผู้สอน</option>
+                <option value="อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์">5. อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์</option>
+                <option value="อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)">6. อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)</option>
+                <option value="อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)">7. อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)</option>
+                <option value="อาจารย์พิเศษ (ด้านการสอน)">8. อาจารย์พิเศษ (ด้านการสอน)</option>
+                <option value="อาจารย์ (พี่เลี้ยงแหล่งฝึก)">9. อาจารย์ (พี่เลี้ยงแหล่งฝึก)</option>
+                <option value="อาจารย์พิเศษ (ปฐมนิเทศ)">10. อาจารย์พิเศษ (ปฐมนิเทศ)</option>
               </select>
             </div>
             <div>
@@ -784,11 +808,18 @@
             <datalist id="list-lecturers"></datalist>
           </div>
           <div>
-            <label for="entry-lecturer-type" class="block text-xs font-medium mb-1">ประเภทอาจารย์</label>
-            <select id="entry-lecturer-type" class="input-ctrl w-full">
-              <option value="อาจารย์ประจำหลักสูตร">อาจารย์ประจำหลักสูตร</option>
-              <option value="อาจารย์ประจำคณะ">อาจารย์ประจำคณะ</option>
-              <option value="อาจารย์พิเศษภายนอก">อาจารย์พิเศษภายนอก</option>
+            <label for="entry-lecturer-type" class="block text-xs font-medium mb-1">ประเภทอาจารย์ *</label>
+            <select id="entry-lecturer-type" required class="input-ctrl w-full">
+              <option value="อาจารย์ผู้รับผิดชอบหลักสูตร">1. อาจารย์ผู้รับผิดชอบหลักสูตร</option>
+              <option value="อาจารย์ประจำหลักสูตร">2. อาจารย์ประจำหลักสูตร</option>
+              <option value="อาจารย์ผู้รับผิดชอบรายวิชา">3. อาจารย์ผู้รับผิดชอบรายวิชา</option>
+              <option value="อาจารย์ผู้สอน">4. อาจารย์ผู้สอน</option>
+              <option value="อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์">5. อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์</option>
+              <option value="อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)">6. อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)</option>
+              <option value="อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)">7. อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)</option>
+              <option value="อาจารย์พิเศษ (ด้านการสอน)">8. อาจารย์พิเศษ (ด้านการสอน)</option>
+              <option value="อาจารย์ (พี่เลี้ยงแหล่งฝึก)">9. อาจารย์ (พี่เลี้ยงแหล่งฝึก)</option>
+              <option value="อาจารย์พิเศษ (ปฐมนิเทศ)">10. อาจารย์พิเศษ (ปฐมนิเทศ)</option>
             </select>
           </div>
         </div>
@@ -1078,12 +1109,27 @@
       direct: { label: 'ยอดตรง/อื่นๆ', fullLabel: 'บันทึกยอดเงินโดยตรง / อื่นๆ', chartVar: '--chart-4', fallbackColor: '#7c3aed' }
     };
 
+    const LECTURER_TYPES = [
+      'อาจารย์ผู้รับผิดชอบหลักสูตร',
+      'อาจารย์ประจำหลักสูตร',
+      'อาจารย์ผู้รับผิดชอบรายวิชา',
+      'อาจารย์ผู้สอน',
+      'อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์',
+      'อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)',
+      'อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)',
+      'อาจารย์พิเศษ (ด้านการสอน)',
+      'อาจารย์ (พี่เลี้ยงแหล่งฝึก)',
+      'อาจารย์พิเศษ (ปฐมนิเทศ)'
+    ];
+
     const SUBTYPES_BY_CATEGORY = {
       teaching: [
         { value: 'สอนบรรยาย', unit: 'ชั่วโมง', rateType: 'rank' },
         { value: 'สอนปฏิบัติ/สัมมนา', unit: 'ชั่วโมง', rateType: 'rank' },
+        { value: 'นิเทศ/พี่เลี้ยงแหล่งฝึกปฏิบัติการพยาบาล', unit: 'ชั่วโมง', rateType: 'guest' },
         { value: 'สอนบรรยาย (คิดตามหน่วยกิต)', unit: 'หน่วยกิต', rateType: 'credit' },
-        { value: 'วิทยากรบรรยายพิเศษ', unit: 'ชั่วโมง', rateType: 'guest' }
+        { value: 'วิทยากรบรรยายพิเศษ', unit: 'ชั่วโมง', rateType: 'guest' },
+        { value: 'วิทยากรปฐมนิเทศหลักสูตร', unit: 'ชั่วโมง', rateType: 'guest' }
       ],
       advising: [
         { value: 'อาจารย์ที่ปรึกษาวิทยานิพนธ์', unit: 'เรื่อง', rateKey: 'thesis_advisor' },
@@ -1102,6 +1148,7 @@
       direct: [
         { value: 'ค่าตอบแทนเหมาจ่ายรายวิชา', unit: 'รายการ' },
         { value: 'ค่าตอบแทนงานบริหารหลักสูตรพิเศษ', unit: 'รายการ' },
+        { value: 'ค่าตอบแทนปฐมนิเทศ / โครงการพิเศษ', unit: 'รายการ' },
         { value: 'ค่าตอบแทนอื่นๆ (บันทึกยอดตรง)', unit: 'รายการ' }
       ]
     };
@@ -1134,58 +1181,61 @@
       }
     };
 
-    // Realistic Master of Nursing Science (พย.ม.) sample dataset across 3 academic years (2567, 2568, 2569)
+    // Realistic Master of Nursing Science (พย.ม.) sample dataset covering all 10 lecturer types across 2567–2569
     function createSampleEntries() {
       const raw = [
         // 2567 Semester 1
-        ['2567','1','NSG6101','ปรัชญาและทฤษฎีการพยาบาลขั้นสูง','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ประจำหลักสูตร','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1500,67500,5,'จ่ายแล้ว','รุ่นที่ 18'],
+        ['2567','1','NSG6101','ปรัชญาและทฤษฎีการพยาบาลขั้นสูง','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ผู้รับผิดชอบรายวิชา','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1500,67500,5,'จ่ายแล้ว','รุ่นที่ 18'],
         ['2567','1','NSG6102','ระเบียบวิธีวิจัยทางการพยาบาล','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ประจำหลักสูตร','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1200,54000,5,'จ่ายแล้ว','รุ่นที่ 18'],
-        ['2567','1','NSG6103','สถิติและการวิเคราะห์ข้อมูลทางสุขภาพ','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ประจำคณะ','teaching','สอนบรรยาย','formula',30,'ชั่วโมง',1000,30000,3,'จ่ายแล้ว','สอนร่วม 2/3'],
-        ['2567','1','NSG6103','สถิติและการวิเคราะห์ข้อมูลทางสุขภาพ','อาจารย์พิเศษ','ดร.นภัสสร พิทักษ์วงศ์','อาจารย์พิเศษภายนอก','teaching','สอนปฏิบัติ/สัมมนา','formula',15,'ชั่วโมง',1200,18000,5,'จ่ายแล้ว','ปฏิบัติการวิเคราะห์ข้อมูล'],
-        ['2567','1','NSG6101','ปรัชญาและทฤษฎีการพยาบาลขั้นสูง','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ประจำหลักสูตร','exam_committee','ค่าออกและตรวจข้อสอบ','formula',1,'วิชา',2000,2000,5,'จ่ายแล้ว','ปลายภาค'],
-        ['2567','1','NSG6900','วิทยานิพนธ์ (Thesis)','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ประจำหลักสูตร','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์','formula',2,'เรื่อง',15000,30000,5,'จ่ายแล้ว','นศ.สำเร็จการศึกษา 2 คน'],
-        ['2567','1','ADM-01','งานบริหารหลักสูตร พย.ม.','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ประจำหลักสูตร','exam_committee','ค่าตอบแทนกรรมการบริหารหลักสูตร','formula',4,'เดือน',3000,12000,5,'จ่ายแล้ว','ประธานหลักสูตร'],
+        ['2567','1','NSG6103','สถิติและการวิเคราะห์ข้อมูลทางสุขภาพ','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ผู้สอน','teaching','สอนบรรยาย','formula',30,'ชั่วโมง',1000,30000,3,'จ่ายแล้ว','สอนร่วม 2/3'],
+        ['2567','1','NSG6103','สถิติและการวิเคราะห์ข้อมูลทางสุขภาพ','อาจารย์พิเศษ','ดร.นภัสสร พิทักษ์วงศ์','อาจารย์พิเศษ (ด้านการสอน)','teaching','สอนปฏิบัติ/สัมมนา','formula',15,'ชั่วโมง',1200,18000,5,'จ่ายแล้ว','ปฏิบัติการวิเคราะห์ข้อมูล'],
+        ['2567','1','NSG6101','ปรัชญาและทฤษฎีการพยาบาลขั้นสูง','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ผู้รับผิดชอบรายวิชา','exam_committee','ค่าออกและตรวจข้อสอบ','formula',1,'วิชา',2000,2000,5,'จ่ายแล้ว','ปลายภาค'],
+        ['2567','1','NSG6900','วิทยานิพนธ์ (Thesis)','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์','formula',2,'เรื่อง',15000,30000,5,'จ่ายแล้ว','นศ.สำเร็จการศึกษา 2 คน'],
+        ['2567','1','ADM-01','งานบริหารหลักสูตร พย.ม.','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ผู้รับผิดชอบหลักสูตร','exam_committee','ค่าตอบแทนกรรมการบริหารหลักสูตร','formula',4,'เดือน',3000,12000,5,'จ่ายแล้ว','ประธานหลักสูตร'],
+        ['2567','1','ADM-03','โครงการปฐมนิเทศนักศึกษา พย.ม.','อาจารย์พิเศษ','พว.ศิริพร เมธากุล','อาจารย์พิเศษ (ปฐมนิเทศ)','teaching','วิทยากรปฐมนิเทศหลักสูตร','formula',3,'ชั่วโมง',1200,3600,5,'จ่ายแล้ว','ปฐมนิเทศรุ่นที่ 18'],
 
         // 2567 Semester 2
-        ['2567','2','NSG6201','พยาธิสรีรวิทยาและเภสัชวิทยาขั้นสูง','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ประจำหลักสูตร','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1200,54000,5,'จ่ายแล้ว','รุ่นที่ 18'],
-        ['2567','2','NSG6202','การประเมินภาวะสุขภาพขั้นสูง','อ.ดร.','ปิยะนุช วงศ์สุวรรณ','อาจารย์ประจำคณะ','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',800,36000,3,'จ่ายแล้ว','รุ่นที่ 18'],
-        ['2567','2','NSG6900','วิทยานิพนธ์ (Thesis)','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ประจำหลักสูตร','advising','กรรมการสอบป้องกันวิทยานิพนธ์','formula',4,'ครั้ง',2000,8000,5,'จ่ายแล้ว','สอบป้องกัน 4 เล่ม'],
-        ['2567','2','NSG6999','การค้นคว้าอิสระ (IS)','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ประจำคณะ','advising','อาจารย์ที่ปรึกษาสารนิพนธ์ / IS','formula',3,'เรื่อง',6000,18000,3,'จ่ายแล้ว','นศ. IS 3 คน'],
-        ['2567','2','NSG6201','พยาธิสรีรวิทยาและเภสัชวิทยาขั้นสูง','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ประจำหลักสูตร','exam_committee','ค่าออกและตรวจข้อสอบ','formula',1,'วิชา',2000,2000,5,'จ่ายแล้ว',''],
-        ['2567','2','NSG6999','การค้นคว้าอิสระ (IS)','อาจารย์พิเศษ','ดร.นภัสสร พิทักษ์วงศ์','อาจารย์พิเศษภายนอก','advising','กรรมการสอบสารนิพนธ์ / IS','formula',5,'ครั้ง',1500,7500,5,'จ่ายแล้ว','ผู้ทรงคุณวุฒิภายนอก'],
+        ['2567','2','NSG6201','พยาธิสรีรวิทยาและเภสัชวิทยาขั้นสูง','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ผู้รับผิดชอบรายวิชา','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1200,54000,5,'จ่ายแล้ว','รุ่นที่ 18'],
+        ['2567','2','NSG6202','การประเมินภาวะสุขภาพขั้นสูง','อ.ดร.','ปิยะนุช วงศ์สุวรรณ','อาจารย์ผู้สอน','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',800,36000,3,'จ่ายแล้ว','รุ่นที่ 18'],
+        ['2567','2','NSG6900','วิทยานิพนธ์ (Thesis)','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์ร่วม','formula',2,'เรื่อง',7500,15000,5,'จ่ายแล้ว','ที่ปรึกษาร่วมภายใน 2 เล่ม'],
+        ['2567','2','NSG6900','วิทยานิพนธ์ (Thesis)','อาจารย์พิเศษ','รศ.ดร.นงลักษณ์ ประเสริฐสิน','อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)','advising','กรรมการสอบป้องกันวิทยานิพนธ์','formula',4,'ครั้ง',2000,8000,5,'จ่ายแล้ว','ผู้ทรงคุณวุฒิภายนอก'],
+        ['2567','2','NSG6999','การค้นคว้าอิสระ (IS)','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ประจำหลักสูตร','advising','อาจารย์ที่ปรึกษาสารนิพนธ์ / IS','formula',3,'เรื่อง',6000,18000,3,'จ่ายแล้ว','นศ. IS 3 คน'],
+        ['2567','2','NSG6201','พยาธิสรีรวิทยาและเภสัชวิทยาขั้นสูง','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ผู้รับผิดชอบรายวิชา','exam_committee','ค่าออกและตรวจข้อสอบ','formula',1,'วิชา',2000,2000,5,'จ่ายแล้ว',''],
 
         // 2567 Summer (3)
-        ['2567','3','NSG6305','ปฏิบัติการพยาบาลขั้นสูงในคลินิก','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ประจำคณะ','teaching','สอนปฏิบัติ/สัมมนา','formula',30,'ชั่วโมง',1000,30000,3,'จ่ายแล้ว','ภาคฤดูร้อน'],
-        ['2567','3','NSG6999','การค้นคว้าอิสระ (IS)','อ.ดร.','ปิยะนุช วงศ์สุวรรณ','อาจารย์ประจำคณะ','advising','อาจารย์ที่ปรึกษาสารนิพนธ์ / IS','formula',2,'เรื่อง',6000,12000,3,'จ่ายแล้ว',''],
+        ['2567','3','NSG6305','ปฏิบัติการพยาบาลขั้นสูงในคลินิก','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ผู้รับผิดชอบรายวิชา','teaching','สอนปฏิบัติ/สัมมนา','formula',30,'ชั่วโมง',1000,30000,3,'จ่ายแล้ว','ภาคฤดูร้อน'],
+        ['2567','3','NSG6305','ปฏิบัติการพยาบาลขั้นสูงในคลินิก','อาจารย์พิเศษ','พว.ชุติมา รัตนไพศาล','อาจารย์ (พี่เลี้ยงแหล่งฝึก)','teaching','นิเทศ/พี่เลี้ยงแหล่งฝึกปฏิบัติการพยาบาล','formula',24,'ชั่วโมง',800,19200,5,'จ่ายแล้ว','พี่เลี้ยงแหล่งฝึก รพ.ศูนย์'],
+        ['2567','3','NSG6999','การค้นคว้าอิสระ (IS)','อ.ดร.','ปิยะนุช วงศ์สุวรรณ','อาจารย์ประจำหลักสูตร','advising','อาจารย์ที่ปรึกษาสารนิพนธ์ / IS','formula',2,'เรื่อง',6000,12000,3,'จ่ายแล้ว',''],
 
         // 2568 Semester 1
-        ['2568','1','NSG6101','ปรัชญาและทฤษฎีการพยาบาลขั้นสูง','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ประจำหลักสูตร','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1500,67500,5,'จ่ายแล้ว','รุ่นที่ 19'],
+        ['2568','1','NSG6101','ปรัชญาและทฤษฎีการพยาบาลขั้นสูง','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ผู้รับผิดชอบรายวิชา','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1500,67500,5,'จ่ายแล้ว','รุ่นที่ 19'],
         ['2568','1','NSG6102','ระเบียบวิธีวิจัยทางการพยาบาล','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ประจำหลักสูตร','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1200,54000,5,'จ่ายแล้ว','รุ่นที่ 19'],
-        ['2568','1','NSG6103','สถิติและการวิเคราะห์ข้อมูลทางสุขภาพ','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ประจำคณะ','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1000,45000,3,'จ่ายแล้ว','รุ่นที่ 19'],
-        ['2568','1','NSG6104','นวัตกรรมและเทคโนโลยีสารสนเทศทางการพยาบาล','อาจารย์พิเศษ','ดร.นภัสสร พิทักษ์วงศ์','อาจารย์พิเศษภายนอก','teaching','สอนบรรยาย','formula',30,'ชั่วโมง',1200,36000,5,'จ่ายแล้ว','รายวิชาเปิดใหม่'],
-        ['2568','1','NSG6900','วิทยานิพนธ์ (Thesis)','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ประจำหลักสูตร','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์','formula',3,'เรื่อง',15000,45000,5,'จ่ายแล้ว','นศ.รุ่น 17-18'],
-        ['2568','1','NSG6104','นวัตกรรมและเทคโนโลยีสารสนเทศทางการพยาบาล','อาจารย์พิเศษ','ดร.นภัสสร พิทักษ์วงศ์','อาจารย์พิเศษภายนอก','direct','ค่าตอบแทนเหมาจ่ายรายวิชา','direct',1,'รายการ',8500,8500,5,'จ่ายแล้ว','ค่าจัดทำสื่อกรณีศึกษาคลินิก'],
-        ['2568','1','ADM-01','งานบริหารหลักสูตร พย.ม.','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ประจำหลักสูตร','exam_committee','ค่าตอบแทนกรรมการบริหารหลักสูตร','formula',4,'เดือน',3000,12000,5,'จ่ายแล้ว','ประธานหลักสูตร'],
-        ['2568','1','ADM-01','งานบริหารหลักสูตร พย.ม.','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ประจำหลักสูตร','exam_committee','ค่าตอบแทนกรรมการบริหารหลักสูตร','formula',4,'เดือน',3000,12000,5,'จ่ายแล้ว','เลขานุการหลักสูตร'],
+        ['2568','1','NSG6103','สถิติและการวิเคราะห์ข้อมูลทางสุขภาพ','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ผู้สอน','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1000,45000,3,'จ่ายแล้ว','รุ่นที่ 19'],
+        ['2568','1','NSG6104','นวัตกรรมและเทคโนโลยีสารสนเทศทางการพยาบาล','อาจารย์พิเศษ','ดร.นภัสสร พิทักษ์วงศ์','อาจารย์พิเศษ (ด้านการสอน)','teaching','สอนบรรยาย','formula',30,'ชั่วโมง',1200,36000,5,'จ่ายแล้ว','รายวิชาเปิดใหม่'],
+        ['2568','1','NSG6900','วิทยานิพนธ์ (Thesis)','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์','formula',3,'เรื่อง',15000,45000,5,'จ่ายแล้ว','นศ.รุ่น 17-18'],
+        ['2568','1','NSG6104','นวัตกรรมและเทคโนโลยีสารสนเทศทางการพยาบาล','อาจารย์พิเศษ','ดร.นภัสสร พิทักษ์วงศ์','อาจารย์พิเศษ (ด้านการสอน)','direct','ค่าตอบแทนเหมาจ่ายรายวิชา','direct',1,'รายการ',8500,8500,5,'จ่ายแล้ว','ค่าจัดทำสื่อกรณีศึกษาคลินิก'],
+        ['2568','1','ADM-01','งานบริหารหลักสูตร พย.ม.','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ผู้รับผิดชอบหลักสูตร','exam_committee','ค่าตอบแทนกรรมการบริหารหลักสูตร','formula',4,'เดือน',3000,12000,5,'จ่ายแล้ว','ประธานหลักสูตร'],
+        ['2568','1','ADM-01','งานบริหารหลักสูตร พย.ม.','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ผู้รับผิดชอบหลักสูตร','exam_committee','ค่าตอบแทนกรรมการบริหารหลักสูตร','formula',4,'เดือน',3000,12000,5,'จ่ายแล้ว','เลขานุการหลักสูตร'],
+        ['2568','1','ADM-03','โครงการปฐมนิเทศนักศึกษา พย.ม.','อาจารย์พิเศษ','พว.ศิริพร เมธากุล','อาจารย์พิเศษ (ปฐมนิเทศ)','direct','ค่าตอบแทนปฐมนิเทศ / โครงการพิเศษ','direct',1,'รายการ',4500,4500,5,'จ่ายแล้ว','วิทยากรปฐมนิเทศรุ่นที่ 19'],
 
         // 2568 Semester 2
-        ['2568','2','NSG6201','พยาธิสรีรวิทยาและเภสัชวิทยาขั้นสูง','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ประจำหลักสูตร','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1200,54000,5,'จ่ายแล้ว','รุ่นที่ 19'],
-        ['2568','2','NSG6202','การประเมินภาวะสุขภาพขั้นสูง','อ.ดร.','ปิยะนุช วงศ์สุวรรณ','อาจารย์ประจำคณะ','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',800,36000,3,'อนุมัติแล้ว','รุ่นที่ 19'],
-        ['2568','2','NSG6203','นโยบายสุขภาพและภาวะผู้นำทางการพยาบาล','ผศ.','อรรถพล เกียรติไพบูลย์','อาจารย์ประจำคณะ','teaching','สอนบรรยาย','formula',30,'ชั่วโมง',900,27000,3,'อนุมัติแล้ว','วิชาเลือก'],
-        ['2568','2','NSG6900','วิทยานิพนธ์ (Thesis)','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ประจำหลักสูตร','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์','formula',2,'เรื่อง',15000,30000,5,'อนุมัติแล้ว',''],
-        ['2568','2','NSG6900','วิทยานิพนธ์ (Thesis)','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ประจำหลักสูตร','advising','กรรมการสอบป้องกันวิทยานิพนธ์','formula',5,'ครั้ง',2000,10000,5,'อนุมัติแล้ว',''],
-        ['2568','2','NSG6999','การค้นคว้าอิสระ (IS)','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ประจำคณะ','advising','อาจารย์ที่ปรึกษาสารนิพนธ์ / IS','formula',4,'เรื่อง',6000,24000,3,'อนุมัติแล้ว',''],
-        ['2568','2','NSG6202','การประเมินภาวะสุขภาพขั้นสูง','อ.ดร.','ปิยะนุช วงศ์สุวรรณ','อาจารย์ประจำคณะ','exam_committee','ค่าออกและตรวจข้อสอบ','formula',1,'วิชา',2000,2000,3,'อนุมัติแล้ว',''],
-        ['2568','2','NSG6201','พยาธิสรีรวิทยาและเภสัชวิทยาขั้นสูง','ผศ.','อรรถพล เกียรติไพบูลย์','อาจารย์ประจำคณะ','exam_committee','ค่าคุมสอบกลางภาค/ปลายภาค','formula',2,'ครั้ง',800,1600,3,'อนุมัติแล้ว','คุมสอบกลางภาค-ปลายภาค'],
-        ['2568','2','ADM-02','โครงการศึกษาดูงานคลินิกบัณฑิตศึกษา','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ประจำหลักสูตร','direct','ค่าตอบแทนงานบริหารหลักสูตรพิเศษ','direct',1,'รายการ',10000,10000,5,'รออนุมัติ','หัวหน้าโครงการดูงาน'],
+        ['2568','2','NSG6201','พยาธิสรีรวิทยาและเภสัชวิทยาขั้นสูง','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ผู้รับผิดชอบรายวิชา','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1200,54000,5,'จ่ายแล้ว','รุ่นที่ 19'],
+        ['2568','2','NSG6202','การประเมินภาวะสุขภาพขั้นสูง','อ.ดร.','ปิยะนุช วงศ์สุวรรณ','อาจารย์ผู้สอน','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',800,36000,3,'อนุมัติแล้ว','รุ่นที่ 19'],
+        ['2568','2','NSG6203','นโยบายสุขภาพและภาวะผู้นำทางการพยาบาล','ผศ.','อรรถพล เกียรติไพบูลย์','อาจารย์ผู้สอน','teaching','สอนบรรยาย','formula',30,'ชั่วโมง',900,27000,3,'อนุมัติแล้ว','วิชาเลือก'],
+        ['2568','2','NSG6900','วิทยานิพนธ์ (Thesis)','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์','formula',2,'เรื่อง',15000,30000,5,'อนุมัติแล้ว',''],
+        ['2568','2','NSG6900','วิทยานิพนธ์ (Thesis)','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์ร่วม','formula',2,'เรื่อง',7500,15000,3,'อนุมัติแล้ว','ที่ปรึกษาร่วมภายใน'],
+        ['2568','2','NSG6900','วิทยานิพนธ์ (Thesis)','อาจารย์พิเศษ','รศ.ดร.นงลักษณ์ ประเสริฐสิน','อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์ร่วม','formula',2,'เรื่อง',7500,15000,5,'อนุมัติแล้ว','ผู้ทรงคุณวุฒิภายนอก'],
+        ['2568','2','NSG6305','ปฏิบัติการพยาบาลขั้นสูงในคลินิก','อาจารย์พิเศษ','พว.ชุติมา รัตนไพศาล','อาจารย์ (พี่เลี้ยงแหล่งฝึก)','teaching','นิเทศ/พี่เลี้ยงแหล่งฝึกปฏิบัติการพยาบาล','formula',30,'ชั่วโมง',800,24000,5,'อนุมัติแล้ว','แหล่งฝึก รพ.ศูนย์'],
+        ['2568','2','NSG6202','การประเมินภาวะสุขภาพขั้นสูง','อ.ดร.','ปิยะนุช วงศ์สุวรรณ','อาจารย์ผู้รับผิดชอบรายวิชา','exam_committee','ค่าออกและตรวจข้อสอบ','formula',1,'วิชา',2000,2000,3,'อนุมัติแล้ว',''],
+        ['2568','2','ADM-02','โครงการศึกษาดูงานคลินิกบัณฑิตศึกษา','รศ.ดร.','สุรศักดิ์ จันทร์เพ็ญ','อาจารย์ผู้รับผิดชอบหลักสูตร','direct','ค่าตอบแทนงานบริหารหลักสูตรพิเศษ','direct',1,'รายการ',10000,10000,5,'รออนุมัติ','หัวหน้าโครงการดูงาน'],
 
         // 2569 Semester 1 (Current / Upcoming)
-        ['2569','1','NSG6101','ปรัชญาและทฤษฎีการพยาบาลขั้นสูง','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ประจำหลักสูตร','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1500,67500,5,'อนุมัติแล้ว','รุ่นที่ 20'],
+        ['2569','1','NSG6101','ปรัชญาและทฤษฎีการพยาบาลขั้นสูง','ศ.ดร.','สมชาย วัฒนากูล','อาจารย์ผู้รับผิดชอบรายวิชา','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1500,67500,5,'อนุมัติแล้ว','รุ่นที่ 20'],
         ['2569','1','NSG6102','ระเบียบวิธีวิจัยทางการพยาบาล','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ประจำหลักสูตร','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1200,54000,5,'อนุมัติแล้ว','รุ่นที่ 20'],
-        ['2569','1','NSG6104','นวัตกรรมและเทคโนโลยีสารสนเทศทางการพยาบาล','อาจารย์พิเศษ','ดร.นภัสสร พิทักษ์วงศ์','อาจารย์พิเศษภายนอก','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1200,54000,5,'รออนุมัติ','รุ่นที่ 20 เพิ่มเป็น 45 ชม.'],
-        ['2569','1','NSG6900','วิทยานิพนธ์ (Thesis)','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ประจำคณะ','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์','formula',2,'เรื่อง',15000,30000,3,'รออนุมัติ',''],
-        ['2569','1','NSG6999','การค้นคว้าอิสระ (IS)','อ.ดร.','ปิยะนุช วงศ์สุวรรณ','อาจารย์ประจำคณะ','advising','อาจารย์ที่ปรึกษาสารนิพนธ์ / IS','formula',3,'เรื่อง',6000,18000,3,'รออนุมัติ',''],
-        ['2569','1','ADM-01','งานบริหารหลักสูตร พย.ม.','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ประจำหลักสูตร','exam_committee','ค่าตอบแทนกรรมการบริหารหลักสูตร','formula',4,'เดือน',3000,12000,5,'รออนุมัติ','']
+        ['2569','1','NSG6104','นวัตกรรมและเทคโนโลยีสารสนเทศทางการพยาบาล','อาจารย์พิเศษ','ดร.นภัสสร พิทักษ์วงศ์','อาจารย์พิเศษ (ด้านการสอน)','teaching','สอนบรรยาย','formula',45,'ชั่วโมง',1200,54000,5,'รออนุมัติ','รุ่นที่ 20 เพิ่มเป็น 45 ชม.'],
+        ['2569','1','NSG6900','วิทยานิพนธ์ (Thesis)','ผศ.ดร.','กิตติพงศ์ ธรรมรักษ์','อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์','advising','อาจารย์ที่ปรึกษาวิทยานิพนธ์','formula',2,'เรื่อง',15000,30000,3,'รออนุมัติ',''],
+        ['2569','1','ADM-01','งานบริหารหลักสูตร พย.ม.','รศ.ดร.','วิภาดา ศิริเจริญ','อาจารย์ผู้รับผิดชอบหลักสูตร','exam_committee','ค่าตอบแทนกรรมการบริหารหลักสูตร','formula',4,'เดือน',3000,12000,5,'รออนุมัติ',''],
+        ['2569','1','ADM-03','โครงการปฐมนิเทศนักศึกษา พย.ม.','อาจารย์พิเศษ','พว.ศิริพร เมธากุล','อาจารย์พิเศษ (ปฐมนิเทศ)','teaching','วิทยากรปฐมนิเทศหลักสูตร','formula',4,'ชั่วโมง',1200,4800,5,'รออนุมัติ','ปฐมนิเทศรุ่นที่ 20']
       ];
       return raw.map((r, i) => ({
         id: 'ent_' + (1000 + i),
@@ -1220,6 +1270,7 @@
       filters: {
         year: 'all',
         semester: 'all',
+        lecturerType: 'all',
         category: 'all',
         status: 'all',
         search: ''
@@ -1262,8 +1313,11 @@
         if (savedEntries) {
           const parsed = JSON.parse(savedEntries);
           if (Array.isArray(parsed)) {
-            const isUntouchedMbaSample = parsed.length === 38 && parsed[0]?.courseCode === 'MBA6101' && parsed[37]?.id === 'ent_1037';
-            if (!isUntouchedMbaSample) {
+            const isUntouchedLegacySample =
+              parsed.length === 38 &&
+              (parsed[0]?.courseCode === 'MBA6101' || (parsed[0]?.courseCode === 'NSG6101' && parsed[2]?.lecturerType === 'อาจารย์ประจำคณะ')) &&
+              parsed[37]?.id === 'ent_1037';
+            if (!isUntouchedLegacySample) {
               state.entries = parsed;
               return;
             }
@@ -1335,6 +1389,7 @@
       return state.entries.filter((e) => {
         if (state.filters.year !== 'all' && e.academicYear !== state.filters.year) return false;
         if (state.filters.semester !== 'all' && e.semester !== state.filters.semester) return false;
+        if (state.filters.lecturerType !== 'all' && e.lecturerType !== state.filters.lecturerType) return false;
         if (state.filters.category !== 'all' && e.category !== state.filters.category) return false;
         if (state.filters.status !== 'all' && e.status !== state.filters.status) return false;
         if (q) {
@@ -1449,18 +1504,48 @@
             academicRank: e.academicRank,
             lecturerName: e.lecturerName,
             lecturerType: e.lecturerType,
+            lecturerTypes: new Set(),
             items: []
           });
         }
-        map.get(key).items.push(e);
+        const grp = map.get(key);
+        if (e.lecturerType) grp.lecturerTypes.add(e.lecturerType);
+        grp.items.push(e);
       }
       return Array.from(map.values())
-        .map((g) => ({
-          key: g.fullName,
-          ...g,
-          ...summarizeList(g.items)
-        }))
+        .map((g) => {
+          const typesArr = Array.from(g.lecturerTypes);
+          return {
+            key: g.fullName,
+            ...g,
+            lecturerTypesList: typesArr,
+            lecturerTypesText: typesArr.join(', ') || g.lecturerType || '-',
+            ...summarizeList(g.items)
+          };
+        })
         .sort((a, b) => b.gross - a.gross);
+    }
+
+    function aggregateByLecturerType(list) {
+      const map = new Map();
+      LECTURER_TYPES.forEach((lt, idx) => {
+        map.set(lt, { order: idx + 1, lecturerType: lt, items: [] });
+      });
+      for (const e of list) {
+        const lt = e.lecturerType || 'ไม่ระบุประเภท';
+        if (!map.has(lt)) map.set(lt, { order: 99, lecturerType: lt, items: [] });
+        map.get(lt).items.push(e);
+      }
+      return Array.from(map.values())
+        .filter((g) => g.order <= 10 || g.items.length > 0)
+        .sort((a, b) => a.order - b.order)
+        .map((g) => ({
+          key: g.lecturerType,
+          order: g.order,
+          lecturerType: g.lecturerType,
+          items: g.items,
+          ...summarizeList(g.items)
+        }));
     }
 
     // =========================================================================
@@ -1665,7 +1750,7 @@
       container.querySelectorAll('.top-lec-row').forEach((rowEl) => {
         rowEl.addEventListener('click', () => {
           const lec = lecturers.find((x) => x.fullName === rowEl.dataset.lecturer);
-          if (lec) openDetailModal(`ใบสรุปค่าตอบแทนรายบุคคล: ${lec.fullName}`, `${lec.lecturerType} • ${lec.courses.size} รายวิชา/กิจกรรม`, lec.items);
+          if (lec) openDetailModal(`ใบสรุปค่าตอบแทนรายบุคคล: ${lec.fullName}`, `${lec.lecturerTypesText} • ${lec.courses.size} รายวิชา/กิจกรรม`, lec.items);
         });
       });
     }
@@ -1679,6 +1764,7 @@
       const scopeParts = [];
       if (state.filters.year !== 'all') scopeParts.push('ปี ' + state.filters.year);
       if (state.filters.semester !== 'all') scopeParts.push(SEMESTER_LABELS[state.filters.semester] || ('ภาค ' + state.filters.semester));
+      if (state.filters.lecturerType !== 'all') scopeParts.push(state.filters.lecturerType);
       if (state.filters.category !== 'all') scopeParts.push(CATEGORIES[state.filters.category]?.label || state.filters.category);
       if (state.filters.status !== 'all') scopeParts.push(state.filters.status);
       const scopeLabel = scopeParts.length ? scopeParts.join(' • ') : 'ข้อมูลทั้งหมด';
@@ -2078,7 +2164,10 @@
                   <tr class="cursor-pointer view-detail-row" data-key="${escHtml(r.key)}">
                     <td>
                       <div class="font-semibold">${escHtml(r.fullName)}</div>
-                      <div class="text-xs text-[var(--muted-foreground)]">${escHtml(r.lecturerType)} • ${r.count} รายการ</div>
+                      <div class="flex flex-wrap gap-1 mt-1">
+                        ${(r.lecturerTypesList || [r.lecturerType]).map((t) => `<span class="badge badge-muted">${escHtml(t)}</span>`).join('')}
+                      </div>
+                      <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${r.count} รายการ</div>
                     </td>
                     <td class="text-right tabular-nums">${r.courses.size}</td>
                     <td class="text-right tabular-nums">${r.hours > 0 ? fmtNum(r.hours, 1) : '-'}</td>
@@ -2119,7 +2208,91 @@
       main.querySelectorAll('.view-detail-row').forEach((tr) => {
         tr.addEventListener('click', () => {
           const item = rows.find((r) => r.key === tr.dataset.key);
-          if (item) openDetailModal(`ใบสรุปค่าตอบแทนรายบุคคล: ${item.fullName}`, `${item.lecturerType} • รวม ${item.courses.size} รายวิชา/กิจกรรม • ${item.count} รายการ`, item.items);
+          if (item) openDetailModal(`ใบสรุปค่าตอบแทนรายบุคคล: ${item.fullName}`, `${item.lecturerTypesText} • รวม ${item.courses.size} รายวิชา/กิจกรรม • ${item.count} รายการ`, item.items);
+        });
+      });
+    }
+
+    function renderLecturerTypeView(filtered) {
+      const rows = aggregateByLecturerType(filtered);
+      const tot = summarizeList(filtered);
+      const activeCount = rows.filter((r) => r.count > 0).length;
+      const main = document.getElementById('main-content');
+
+      main.innerHTML = `
+        <section class="panel p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">รายงานสรุปค่าตอบแทน — แบ่งตามประเภทอาจารย์ (10 ประเภท)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">แสดงยอดค่าตอบแทนแยกตามบทบาทและประเภทอาจารย์ในหลักสูตรพยาบาลศาสตรมหาบัณฑิต คลิกที่แถวเพื่อดูรายการละเอียด</p>
+            </div>
+            <span class="badge badge-muted tabular-nums">มีรายการ ${activeCount} / ${rows.length} ประเภท</span>
+          </div>
+          <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ลำดับ / ประเภทอาจารย์</th>
+                  <th class="text-right">อาจารย์</th>
+                  <th class="text-right">รายการ</th>
+                  <th class="text-right">ชม.สอน</th>
+                  <th class="text-right">ค่าสอน</th>
+                  <th class="text-right">ที่ปรึกษา/สอบ</th>
+                  <th class="text-right">สอบ/กรรมการ</th>
+                  <th class="text-right">ยอดตรง/อื่นๆ</th>
+                  <th class="text-right">รวมก่อนภาษี</th>
+                  <th class="text-right">ยอดรับสุทธิ</th>
+                  <th class="text-center">รายละเอียด</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r) => `
+                  <tr class="${r.count > 0 ? 'cursor-pointer view-detail-row' : 'opacity-60'}" data-key="${escHtml(r.key)}">
+                    <td>
+                      <div class="font-semibold"><span class="font-mono text-[var(--primary)] mr-1.5">${r.order <= 10 ? r.order + '.' : '-'}</span>${escHtml(r.lecturerType)}</div>
+                      ${r.lecturers.size > 0 ? `<div class="text-xs text-[var(--muted-foreground)] truncate max-w-[300px]" title="${escHtml(Array.from(r.lecturers).join(', '))}">${escHtml(Array.from(r.lecturers).slice(0, 2).join(', '))}${r.lecturers.size > 2 ? ` +${r.lecturers.size - 2}` : ''}</div>` : '<div class="text-xs text-[var(--muted-foreground)]">ยังไม่มีรายการในช่วงตัวกรองนี้</div>'}
+                    </td>
+                    <td class="text-right tabular-nums">${r.lecturers.size}</td>
+                    <td class="text-right tabular-nums">${r.count}</td>
+                    <td class="text-right tabular-nums">${r.hours > 0 ? fmtNum(r.hours, 1) : '-'}</td>
+                    <td class="text-right tabular-nums">${fmtBaht(r.byCat.teaching)}</td>
+                    <td class="text-right tabular-nums">${fmtBaht(r.byCat.advising)}</td>
+                    <td class="text-right tabular-nums">${fmtBaht(r.byCat.exam_committee)}</td>
+                    <td class="text-right tabular-nums">${fmtBaht(r.byCat.direct)}</td>
+                    <td class="text-right tabular-nums font-bold">${fmtBaht(r.gross)}</td>
+                    <td class="text-right tabular-nums text-[var(--success)] font-semibold">${fmtBaht(r.net)}</td>
+                    <td class="text-center">
+                      ${r.count > 0 ? '<button type="button" class="btn-ghost px-2.5 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer">ดูรายการ</button>' : '<span class="text-xs text-[var(--muted-foreground)]">-</span>'}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>รวมทั้งหมด (${activeCount} ประเภทที่มีรายการ)</td>
+                  <td class="text-right tabular-nums">${tot.lecturers.size}</td>
+                  <td class="text-right tabular-nums">${tot.count}</td>
+                  <td class="text-right tabular-nums">${fmtNum(tot.hours, 1)}</td>
+                  <td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td>
+                  <td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td>
+                  <td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee)}</td>
+                  <td class="text-right tabular-nums">${fmtBaht(tot.byCat.direct)}</td>
+                  <td class="text-right tabular-nums">${fmtBaht(tot.gross)}</td>
+                  <td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.net)}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      `;
+
+      main.querySelectorAll('.view-detail-row').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          const item = rows.find((r) => r.key === tr.dataset.key);
+          if (item && item.items.length > 0) {
+            openDetailModal(`รายงานประเภทอาจารย์: ${item.lecturerType}`, `อาจารย์ ${item.lecturers.size} ท่าน • ${item.courses.size} รายวิชา/กิจกรรม • ${item.count} รายการ`, item.items);
+          }
         });
       });
     }
@@ -2272,6 +2445,7 @@
       const parts = [];
       if (state.filters.year !== 'all') parts.push('ปีการศึกษา ' + state.filters.year);
       if (state.filters.semester !== 'all') parts.push(SEMESTER_LABELS[state.filters.semester] || ('ภาค ' + state.filters.semester));
+      if (state.filters.lecturerType !== 'all') parts.push('ประเภทอาจารย์: ' + state.filters.lecturerType);
       if (state.filters.category !== 'all') parts.push(CATEGORIES[state.filters.category]?.label || state.filters.category);
       if (state.filters.status !== 'all') parts.push('สถานะ: ' + state.filters.status);
       if (state.filters.search.trim()) parts.push('ค้นหา: "' + state.filters.search.trim() + '"');
@@ -2314,6 +2488,7 @@
         case 'semester': renderSemesterView(filtered); break;
         case 'course': renderCourseView(filtered); break;
         case 'lecturer': renderLecturerView(filtered); break;
+        case 'lecturer_type': renderLecturerTypeView(filtered); break;
         case 'ledger': renderLedgerView(filtered); break;
         default: renderYearView(filtered); break;
       }
@@ -2405,7 +2580,15 @@
       document.getElementById('entry-status').value = entry?.status || 'รออนุมัติ';
       document.getElementById('entry-rank').value = entry?.academicRank || 'รศ.ดร.';
       document.getElementById('entry-lecturer').value = entry?.lecturerName || '';
-      document.getElementById('entry-lecturer-type').value = entry?.lecturerType || 'อาจารย์ประจำหลักสูตร';
+      const lecTypeSel = document.getElementById('entry-lecturer-type');
+      const targetLecType = entry?.lecturerType || (state.filters.lecturerType !== 'all' ? state.filters.lecturerType : LECTURER_TYPES[0]);
+      if (targetLecType && !Array.from(lecTypeSel.options).some((o) => o.value === targetLecType)) {
+        const opt = document.createElement('option');
+        opt.value = targetLecType;
+        opt.textContent = targetLecType;
+        lecTypeSel.appendChild(opt);
+      }
+      lecTypeSel.value = targetLecType;
       document.getElementById('entry-course-code').value = entry?.courseCode || '';
       document.getElementById('entry-course-name').value = entry?.courseName || '';
 
@@ -2611,8 +2794,24 @@
             { label: 'ยอดตรง/อื่นๆ (บาท)', align: 'right' }, { label: 'รวมก่อนภาษี (บาท)', align: 'right' },
             { label: 'ภาษี (บาท)', align: 'right' }, { label: 'ยอดรับสุทธิ (บาท)', align: 'right' }
           ],
-          rows: rows.map((r) => [r.fullName, r.lecturerType, r.courses.size, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2), r.tax.toFixed(2), r.net.toFixed(2)]),
+          rows: rows.map((r) => [r.fullName, r.lecturerTypesText, r.courses.size, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2), r.tax.toFixed(2), r.net.toFixed(2)]),
           footer: ['รวมทั้งหมด', rows.length + ' ท่าน', tot.courses.size, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2), tot.tax.toFixed(2), tot.net.toFixed(2)]
+        };
+      }
+      if (state.activeTab === 'lecturer_type') {
+        const rows = aggregateByLecturerType(filtered);
+        return {
+          name: 'รายงานค่าตอบแทน_ตามประเภทอาจารย์',
+          title: 'รายงานสรุปผลค่าตอบแทน แบ่งตามประเภทอาจารย์ (10 ประเภท)',
+          headers: [
+            { label: 'ลำดับ', align: 'right' }, { label: 'ประเภทอาจารย์' }, { label: 'จำนวนอาจารย์', align: 'right' },
+            { label: 'จำนวนรายการ', align: 'right' }, { label: 'ชม.สอน', align: 'right' },
+            { label: 'ค่าสอน (บาท)', align: 'right' }, { label: 'ค่าที่ปรึกษา/สอบ (บาท)', align: 'right' },
+            { label: 'ค่าสอบ/กรรมการ (บาท)', align: 'right' }, { label: 'ยอดตรง/อื่นๆ (บาท)', align: 'right' },
+            { label: 'รวมก่อนภาษี (บาท)', align: 'right' }, { label: 'ยอดรับสุทธิ (บาท)', align: 'right' }
+          ],
+          rows: rows.map((r) => [r.order <= 10 ? r.order : '-', r.lecturerType, r.lecturers.size, r.count, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2), r.net.toFixed(2)]),
+          footer: ['', 'รวมทั้งหมด', tot.lecturers.size, tot.count, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2), tot.net.toFixed(2)]
         };
       }
       // dashboard or ledger -> full detail
@@ -2870,6 +3069,7 @@
       const bySem = aggregateBySemester(filtered);
       const byCourse = aggregateByCourse(filtered);
       const byLec = aggregateByLecturer(filtered);
+      const byLecType = aggregateByLecturerType(filtered);
 
       const blob = generateXlsxBlob([
         {
@@ -2893,8 +3093,14 @@
         {
           name: 'สรุปรายบุคคล',
           headers: ['ชื่อ-นามสกุลอาจารย์', 'ประเภทอาจารย์', 'จำนวนวิชา', 'ชม.สอนรวม', 'ค่าสอน', 'ค่าที่ปรึกษา/สอบ', 'ค่าสอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'ภาษีหัก ณ ที่จ่าย', 'ยอดรับสุทธิ'],
-          rows: byLec.map((r) => [r.fullName, r.lecturerType, r.courses.size, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.tax, r.net]),
-          colWidths: [28, 22, 10, 12, 15, 16, 16, 15, 16, 15, 16]
+          rows: byLec.map((r) => [r.fullName, r.lecturerTypesText, r.courses.size, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.tax, r.net]),
+          colWidths: [28, 36, 10, 12, 15, 16, 16, 15, 16, 15, 16]
+        },
+        {
+          name: 'สรุปตามประเภทอาจารย์',
+          headers: ['ลำดับ', 'ประเภทอาจารย์', 'จำนวนอาจารย์', 'จำนวนรายการ', 'ชม.สอนรวม', 'ค่าสอน', 'ค่าที่ปรึกษา/สอบ', 'ค่าสอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'ภาษีหัก ณ ที่จ่าย', 'ยอดรับสุทธิ'],
+          rows: byLecType.map((r) => [r.order <= 10 ? r.order : '-', r.lecturerType, r.lecturers.size, r.count, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.tax, r.net]),
+          colWidths: [8, 42, 12, 12, 12, 15, 16, 16, 15, 16, 15, 16]
         },
         {
           name: 'รายการละเอียด',
@@ -2904,13 +3110,13 @@
             e.lecturerType, CATEGORIES[e.category]?.label || e.category, e.subType, Number(e.quantity), e.unit,
             Number(e.rate), Number(e.amount), Number(e.taxRate), calcNet(e), e.status, e.note || ''
           ]),
-          colWidths: [11, 10, 11, 28, 12, 22, 20, 16, 26, 9, 10, 12, 14, 9, 14, 12, 24]
+          colWidths: [11, 10, 11, 28, 12, 22, 34, 16, 26, 9, 10, 12, 14, 9, 14, 12, 24]
         }
       ]);
 
       const stamp = new Date().toISOString().slice(0, 10);
       triggerDownload(blob, `รายงานค่าตอบแทนการสอน_พยม_${stamp}.xlsx`);
-      showToast('ส่งออกไฟล์ Excel (.xlsx) ครบ 5 ชีตเรียบร้อยแล้ว');
+      showToast('ส่งออกไฟล์ Excel (.xlsx) ครบ 6 ชีตเรียบร้อยแล้ว');
     }
 
     function exportCurrentViewCsv() {
@@ -3157,7 +3363,7 @@
           courseName: get(idxCName, 'ไม่ระบุรายวิชา'),
           academicRank: rank,
           lecturerName: lecName,
-          lecturerType: get(idxLType, 'อาจารย์ประจำหลักสูตร'),
+          lecturerType: get(idxLType, 'อาจารย์ผู้สอน'),
           category: cat,
           subType: get(idxSub, SUBTYPES_BY_CATEGORY[cat][0].value),
           calcMode,
@@ -3176,12 +3382,13 @@
     function downloadTemplate(format) {
       const headers = ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา', 'ตำแหน่งวิชาการ', 'ชื่ออาจารย์', 'ประเภทอาจารย์', 'ประเภทค่าตอบแทน', 'รายละเอียด', 'จำนวน', 'หน่วย', 'อัตรา', 'จำนวนเงิน', 'ภาษี(%)', 'สถานะ', 'หมายเหตุ'];
       const sample = [
-        ['2569', '1', 'NSG6101', 'ปรัชญาและทฤษฎีการพยาบาลขั้นสูง', 'รศ.ดร.', 'สมหญิง ใจดี', 'อาจารย์ประจำหลักสูตร', 'ค่าสอน', 'สอนบรรยาย', 45, 'ชั่วโมง', 1200, 54000, 5, 'รออนุมัติ', 'ตัวอย่างการกรอกแบบคำนวณ'],
-        ['2569', '1', 'NSG6900', 'วิทยานิพนธ์ (Thesis)', 'ผศ.ดร.', 'กิตติพงศ์ ธรรมรักษ์', 'อาจารย์ประจำคณะ', 'ค่าที่ปรึกษา/สอบ', 'อาจารย์ที่ปรึกษาวิทยานิพนธ์', 2, 'เรื่อง', 15000, 30000, 3, 'อนุมัติแล้ว', ''],
-        ['2569', '1', 'ADM-02', 'โครงการพิเศษหลักสูตร', 'อาจารย์พิเศษ', 'ดร.นภัสสร พิทักษ์วงศ์', 'อาจารย์พิเศษภายนอก', 'ยอดตรง/อื่นๆ', 'ค่าตอบแทนเหมาจ่ายรายวิชา', 1, 'รายการ', 0, 12000, 5, 'จ่ายแล้ว', 'ตัวอย่างกรอกยอดตรง']
+        ['2569', '1', 'NSG6101', 'ปรัชญาและทฤษฎีการพยาบาลขั้นสูง', 'รศ.ดร.', 'สมหญิง ใจดี', 'อาจารย์ผู้รับผิดชอบรายวิชา', 'ค่าสอน', 'สอนบรรยาย', 45, 'ชั่วโมง', 1200, 54000, 5, 'รออนุมัติ', 'ตัวอย่างการกรอกแบบคำนวณ'],
+        ['2569', '1', 'NSG6900', 'วิทยานิพนธ์ (Thesis)', 'ผศ.ดร.', 'กิตติพงศ์ ธรรมรักษ์', 'อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์', 'ค่าที่ปรึกษา/สอบ', 'อาจารย์ที่ปรึกษาวิทยานิพนธ์', 2, 'เรื่อง', 15000, 30000, 3, 'อนุมัติแล้ว', ''],
+        ['2569', '1', 'NSG6305', 'ปฏิบัติการพยาบาลขั้นสูงในคลินิก', 'อาจารย์พิเศษ', 'พว.ชุติมา รัตนไพศาล', 'อาจารย์ (พี่เลี้ยงแหล่งฝึก)', 'ค่าสอน', 'นิเทศ/พี่เลี้ยงแหล่งฝึกปฏิบัติการพยาบาล', 24, 'ชั่วโมง', 800, 19200, 5, 'จ่ายแล้ว', 'แหล่งฝึก รพ.ศูนย์'],
+        ['2569', '1', 'ADM-03', 'โครงการปฐมนิเทศนักศึกษา พย.ม.', 'อาจารย์พิเศษ', 'พว.ศิริพร เมธากุล', 'อาจารย์พิเศษ (ปฐมนิเทศ)', 'ยอดตรง/อื่นๆ', 'ค่าตอบแทนปฐมนิเทศ / โครงการพิเศษ', 1, 'รายการ', 0, 4500, 5, 'จ่ายแล้ว', 'ตัวอย่างกรอกยอดตรง']
       ];
       if (format === 'xlsx') {
-        const blob = generateXlsxBlob([{ name: 'รายการละเอียด', headers, rows: sample, colWidths: [11, 12, 11, 26, 13, 22, 20, 16, 24, 9, 10, 10, 12, 9, 12, 24] }]);
+        const blob = generateXlsxBlob([{ name: 'รายการละเอียด', headers, rows: sample, colWidths: [11, 12, 11, 28, 13, 22, 34, 16, 26, 9, 10, 10, 12, 9, 12, 24] }]);
         triggerDownload(blob, 'template_ค่าตอบแทนการสอน_พยม.xlsx');
       } else {
         const csvEsc = (v) => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
@@ -3264,6 +3471,7 @@
       // Filters
       document.getElementById('filter-year').addEventListener('change', (e) => { state.filters.year = e.target.value; renderApp(); });
       document.getElementById('filter-semester').addEventListener('change', (e) => { state.filters.semester = e.target.value; renderApp(); });
+      document.getElementById('filter-lecturer-type').addEventListener('change', (e) => { state.filters.lecturerType = e.target.value; renderApp(); });
       document.getElementById('filter-category').addEventListener('change', (e) => { state.filters.category = e.target.value; renderApp(); });
       document.getElementById('filter-status').addEventListener('change', (e) => { state.filters.status = e.target.value; renderApp(); });
 
@@ -3281,9 +3489,10 @@
       });
 
       document.getElementById('btn-reset-filters').addEventListener('click', () => {
-        state.filters = { year: 'all', semester: 'all', category: 'all', status: 'all', search: '' };
+        state.filters = { year: 'all', semester: 'all', lecturerType: 'all', category: 'all', status: 'all', search: '' };
         document.getElementById('filter-year').value = 'all';
         document.getElementById('filter-semester').value = 'all';
+        document.getElementById('filter-lecturer-type').value = 'all';
         document.getElementById('filter-category').value = 'all';
         document.getElementById('filter-status').value = 'all';
         document.getElementById('filter-search').value = '';
@@ -3354,12 +3563,11 @@
           document.getElementById('entry-course-name').value = match.courseName;
         }
       });
-      // Auto-fill rank & type when lecturer matches
+      // Auto-fill academic rank when lecturer matches (keep lecturerType selectable per role)
       document.getElementById('entry-lecturer').addEventListener('change', (e) => {
         const match = state.entries.find((x) => x.lecturerName === e.target.value.trim());
         if (match) {
           document.getElementById('entry-rank').value = match.academicRank;
-          document.getElementById('entry-lecturer-type').value = match.lecturerType;
         }
       });
 
