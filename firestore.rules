@@ -1,0 +1,642 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Master of Nursing Science Teaching Compensation Reporting System
+// (ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต)
+//
+// Collection: users
+// Document ID: {uid} (Firebase Authentication UID)
+// Fields:
+//   - role: string (required, enum: ['staff', 'approver', 'lecturer'])
+//   - active: bool (required) - account activation flag; inactive users lose access
+//   - email: string (required, valid email, max 254 chars, immutable on update)
+//   - displayName: string (required, 1..120 chars)
+//   - lecturerId: string | null (optional, max 128 chars) - link to lecturers/{lecturerId}
+//   - createdAt: timestamp (required, immutable on update)
+//   - updatedAt: timestamp (required)
+//
+// Collection: settings
+// Document ID: program (non-sensitive program configuration, readable by all active users)
+// Fields:
+//   - programName: string (required, 1..200 chars)
+//   - facultyName: string (required, 1..200 chars)
+//   - rankRates: map (required, max 30 entries)
+//   - roleRates: map (optional, max 30 entries)
+//   - fixedRates: map (required, max 30 entries)
+//   - budgets: map (optional, max 50 entries)
+//   - teachingHourCap: number (optional, 0..1000)
+//   - updatedAt: timestamp (required)
+//   - updatedBy: string (optional, must match request.auth.uid)
+//
+// Document ID: integrations (sensitive webhook & notification settings, staff/approver only)
+// Fields:
+//   - webhookUrl: string | null (optional, empty or valid http(s) URL, max 500 chars)
+//   - webhookEnabled: bool (optional)
+//   - lineNotifyEnabled: bool (optional)
+//   - notifyOnSubmit: bool (optional)
+//   - notifyOnApprove: bool (optional)
+//   - notifyOnReturn: bool (optional)
+//   - notifyOnPaid: bool (optional)
+//   - updatedAt: timestamp (required)
+//   - updatedBy: string (optional, must match request.auth.uid)
+//
+// Collection: lecturers (PDPA-sensitive Master Data)
+// Document ID: {lecturerId}
+// Fields:
+//   - lecturerName: string (required, 1..150 chars)
+//   - academicRank: string (required, 0..80 chars)
+//   - email: string (required, empty or valid email, max 254 chars; used for row-level PDPA isolation)
+//   - defaultLecturerType: string (required, 0..120 chars)
+//   - affiliation: string | null (optional, max 200 chars)
+//   - bankName: string | null (optional, max 100 chars)
+//   - bankAccountMasked: string | null (optional, max 40 chars)
+//   - taxIdMasked: string | null (optional, max 30 chars)
+//   - defaultTaxRate: number (required, 0..35)
+//   - active: bool (optional)
+//   - createdAt: timestamp (optional, immutable if present)
+//   - updatedAt: timestamp (required)
+//
+// Collection: courses (Master Course Catalog, non-PII)
+// Document ID: {courseId}
+// Fields:
+//   - courseCode: string (required, 1..30 chars)
+//   - courseName: string (required, 1..200 chars)
+//   - credits: number (required, 0..30)
+//   - defaultHours: number (required, 0..500)
+//   - semesterOffered: string (max 40 chars) | list of ['1','2','3'] (max 3) (optional)
+//   - active: bool (optional)
+//   - createdAt: timestamp (optional, immutable if present)
+//   - updatedAt: timestamp (required)
+//
+// Collection: entries (Teaching Compensation Entries — PDPA row-level isolated for lecturers)
+// Document ID: {entryId}
+// Fields:
+//   - academicYear: string (required, 4..10 chars)
+//   - semester: string (required, enum: ['1', '2', '3'])
+//   - courseCode: string (required, 1..40 chars)
+//   - courseName: string (required, 1..250 chars)
+//   - academicRank: string (required, 0..80 chars)
+//   - lecturerName: string (required, 1..150 chars)
+//   - lecturerEmail: string | null (optional, empty or valid email, max 254 chars)
+//   - lecturerId: string | null (optional, max 128 chars)
+//   - lecturerType: string (required, 1..120 chars)
+//   - category: string (required, enum: ['teaching', 'advising', 'exam_committee', 'direct'])
+//   - subType: string (required, 1..150 chars)
+//   - calcMode: string (required, enum: ['formula', 'direct'])
+//   - quantity: number (required, 0..10000)
+//   - unit: string (required, 1..40 chars)
+//   - rate: number (required, 0..10000000)
+//   - amount: number (required, 0..100000000)
+//   - taxRate: number (required, 0..35)
+//   - paymentDate: string | null (optional, empty or YYYY-MM-DD)
+//   - status: string (required, enum: ['รออนุมัติ', 'อนุมัติแล้ว', 'จ่ายแล้ว', 'ส่งกลับแก้ไข'])
+//   - approvalNote: string | null (optional, max 500 chars)
+//   - approvedBy: string | null (optional, max 150 chars)
+//   - approvedAt: timestamp | string | null (optional, empty or ISO 8601 string max 40 chars)
+//   - attachments: list (optional, max 5 items; each item is http(s) URL string <= 500 chars or validated attachment metadata map)
+//   - note: string | null (optional, max 500 chars)
+//   - createdBy: string (required, immutable, must equal request.auth.uid on create)
+//   - createdAt: timestamp (required, immutable on update)
+//   - updatedAt: timestamp (required)
+//
+// Collection: audit_logs (Immutable PDPA & Approval Audit Trail, append-only)
+// Document ID: {logId}
+// Fields:
+//   - timestamp: timestamp (required, recent)
+//   - actorUid: string (required, must equal request.auth.uid)
+//   - actorEmail: string (required, max 254 chars, must match auth token email when present)
+//   - actorName: string (required, 1..120 chars)
+//   - actorRole: string (required, enum: ['staff', 'approver'], must match caller role)
+//   - action: string (required, 1..64 chars)
+//   - targetType: string (required, 1..64 chars)
+//   - targetId: string (required, 1..128 chars)
+//   - summary: string (required, 1..500 chars)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions — Authentication, Identity & RBAC
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasAuthEmail() {
+      return isAuthenticated() &&
+        'email' in request.auth.token &&
+        request.auth.token.email is string &&
+        request.auth.token.email.size() > 0;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    function userDocPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function hasUserProfile() {
+      return isAuthenticated() && exists(userDocPath(request.auth.uid));
+    }
+
+    function getUserProfile() {
+      return get(userDocPath(request.auth.uid)).data;
+    }
+
+    function isActiveUser() {
+      return hasUserProfile() && getUserProfile().active == true;
+    }
+
+    // Allows server-minted custom claim role=='approver' to bootstrap the first approver account
+    // while still respecting explicit deactivation if their users/{uid} doc has active == false.
+    function isBootstrapApprover() {
+      return isAuthenticated() &&
+        'role' in request.auth.token &&
+        request.auth.token.role == 'approver' &&
+        (!exists(userDocPath(request.auth.uid)) || getUserProfile().active == true);
+    }
+
+    function isApprover() {
+      return isBootstrapApprover() ||
+        (isActiveUser() && getUserProfile().role == 'approver');
+    }
+
+    function isStaff() {
+      return isActiveUser() && getUserProfile().role == 'staff';
+    }
+
+    function isLecturer() {
+      return isActiveUser() && getUserProfile().role == 'lecturer';
+    }
+
+    function isStaffOrApprover() {
+      return isApprover() || isStaff();
+    }
+
+    // ===============================================================
+    // Helper Functions — Schema, Type, Format & Size Validation
+    // ===============================================================
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() <= 254 &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        url.size() <= 500 &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidIsoDateString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() >= 10 &&
+        dateStr.size() <= 40 &&
+        dateStr.matches("^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?(Z|[+-]\\d{2}:\\d{2})?)?$");
+    }
+
+    function isValidDateOnlyString(dateStr) {
+      return dateStr is string &&
+        dateStr.size() == 10 &&
+        dateStr.matches("^\\d{4}-\\d{2}-\\d{2}$");
+    }
+
+    function isRecent(time) {
+      return time is timestamp &&
+        time > request.time - duration.value(5, 'm') &&
+        time <= request.time + duration.value(5, 'm');
+    }
+
+    function isValidStringRange(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalStringOrNull(data, field, maxLen) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalEmail(data, field) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is string && (data[field] == '' || isValidEmail(data[field])));
+    }
+
+    function isValidOptionalDateOnly(data, field) {
+      return !(field in data) ||
+        data[field] == null ||
+        (data[field] is string && (data[field] == '' || isValidDateOnlyString(data[field])));
+    }
+
+    function isValidOptionalTimestampOrIso(data, field) {
+      return !(field in data) ||
+        data[field] == null ||
+        data[field] is timestamp ||
+        (data[field] is string && (data[field] == '' || isValidIsoDateString(data[field])));
+    }
+
+    function isValidNumberRange(val, minVal, maxVal) {
+      return val is number && val >= minVal && val <= maxVal;
+    }
+
+    function isValidSemesterList(list) {
+      return list is list &&
+        list.size() <= 3 &&
+        (list.size() < 1 || list[0] in ['1', '2', '3']) &&
+        (list.size() < 2 || list[1] in ['1', '2', '3']) &&
+        (list.size() < 3 || list[2] in ['1', '2', '3']);
+    }
+
+    function isValidAttachmentItem(item) {
+      return (item is string && item.size() >= 1 && isValidUrl(item)) ||
+        (item is map &&
+          item.keys().hasOnly(['name', 'url', 'type', 'size', 'uploadedAt']) &&
+          item.keys().hasAll(['name', 'url']) &&
+          isValidStringRange(item.name, 1, 150) &&
+          isValidUrl(item.url) &&
+          (!('type' in item) || item.type == null || isValidStringRange(item.type, 0, 100)) &&
+          (!('size' in item) || item.size == null || isValidNumberRange(item.size, 0, 20971520)) &&
+          (!('uploadedAt' in item) || item.uploadedAt == null || item.uploadedAt is timestamp || isValidIsoDateString(item.uploadedAt)));
+    }
+
+    function isValidAttachments(list) {
+      return list is list &&
+        list.size() <= 5 &&
+        (list.size() < 1 || isValidAttachmentItem(list[0])) &&
+        (list.size() < 2 || isValidAttachmentItem(list[1])) &&
+        (list.size() < 3 || isValidAttachmentItem(list[2])) &&
+        (list.size() < 4 || isValidAttachmentItem(list[3])) &&
+        (list.size() < 5 || isValidAttachmentItem(list[4]));
+    }
+
+    // Ensures staff cannot forge approval fields that were unset or alter existing approval metadata
+    function isApprovalMetaPreserved(field) {
+      return (!(field in resource.data) &&
+          (!(field in request.resource.data) || request.resource.data[field] == null || request.resource.data[field] == '')) ||
+        ((field in resource.data) && (field in request.resource.data) && request.resource.data[field] == resource.data[field]);
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields(['role', 'active', 'email', 'displayName', 'lecturerId', 'createdAt', 'updatedAt']) &&
+        hasRequiredFields(['role', 'active', 'email', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.role in ['staff', 'approver', 'lecturer'] &&
+        data.active is bool &&
+        isValidEmail(data.email) &&
+        isValidStringRange(data.displayName, 1, 120) &&
+        isValidOptionalStringOrNull(data, 'lecturerId', 128) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProgramSettings(data) {
+      return hasOnlyAllowedFields([
+          'programName', 'facultyName', 'rankRates', 'roleRates',
+          'fixedRates', 'budgets', 'teachingHourCap', 'updatedAt', 'updatedBy'
+        ]) &&
+        hasRequiredFields(['programName', 'facultyName', 'rankRates', 'fixedRates', 'updatedAt']) &&
+        isValidStringRange(data.programName, 1, 200) &&
+        isValidStringRange(data.facultyName, 1, 200) &&
+        data.rankRates is map && data.rankRates.size() <= 30 &&
+        (!('roleRates' in data) || data.roleRates == null || (data.roleRates is map && data.roleRates.size() <= 30)) &&
+        data.fixedRates is map && data.fixedRates.size() <= 30 &&
+        (!('budgets' in data) || data.budgets == null || (data.budgets is map && data.budgets.size() <= 50)) &&
+        (!('teachingHourCap' in data) || data.teachingHourCap == null || isValidNumberRange(data.teachingHourCap, 0, 1000)) &&
+        data.updatedAt is timestamp && isRecent(data.updatedAt) &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy == request.auth.uid));
+    }
+
+    function isValidIntegrationSettings(data) {
+      return hasOnlyAllowedFields([
+          'webhookUrl', 'webhookEnabled', 'lineNotifyEnabled',
+          'notifyOnSubmit', 'notifyOnApprove', 'notifyOnReturn', 'notifyOnPaid',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        hasRequiredFields(['updatedAt']) &&
+        (!('webhookUrl' in data) || data.webhookUrl == null || data.webhookUrl == '' || isValidUrl(data.webhookUrl)) &&
+        (!('webhookEnabled' in data) || data.webhookEnabled is bool) &&
+        (!('lineNotifyEnabled' in data) || data.lineNotifyEnabled is bool) &&
+        (!('notifyOnSubmit' in data) || data.notifyOnSubmit is bool) &&
+        (!('notifyOnApprove' in data) || data.notifyOnApprove is bool) &&
+        (!('notifyOnReturn' in data) || data.notifyOnReturn is bool) &&
+        (!('notifyOnPaid' in data) || data.notifyOnPaid is bool) &&
+        data.updatedAt is timestamp && isRecent(data.updatedAt) &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy == request.auth.uid));
+    }
+
+    function isValidLecturer(data) {
+      return hasOnlyAllowedFields([
+          'lecturerName', 'academicRank', 'email', 'defaultLecturerType',
+          'affiliation', 'bankName', 'bankAccountMasked', 'taxIdMasked',
+          'defaultTaxRate', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'lecturerName', 'academicRank', 'email', 'defaultLecturerType',
+          'defaultTaxRate', 'updatedAt'
+        ]) &&
+        isValidStringRange(data.lecturerName, 1, 150) &&
+        isValidStringRange(data.academicRank, 0, 80) &&
+        data.email is string && (data.email == '' || isValidEmail(data.email)) &&
+        isValidStringRange(data.defaultLecturerType, 0, 120) &&
+        isValidOptionalStringOrNull(data, 'affiliation', 200) &&
+        isValidOptionalStringOrNull(data, 'bankName', 100) &&
+        isValidOptionalStringOrNull(data, 'bankAccountMasked', 40) &&
+        isValidOptionalStringOrNull(data, 'taxIdMasked', 30) &&
+        isValidNumberRange(data.defaultTaxRate, 0, 35) &&
+        (!('active' in data) || data.active is bool) &&
+        (!('createdAt' in data) || data.createdAt is timestamp) &&
+        data.updatedAt is timestamp && isRecent(data.updatedAt);
+    }
+
+    function isValidCourse(data) {
+      return hasOnlyAllowedFields([
+          'courseCode', 'courseName', 'credits', 'defaultHours',
+          'semesterOffered', 'active', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields(['courseCode', 'courseName', 'credits', 'defaultHours', 'updatedAt']) &&
+        isValidStringRange(data.courseCode, 1, 30) &&
+        isValidStringRange(data.courseName, 1, 200) &&
+        isValidNumberRange(data.credits, 0, 30) &&
+        isValidNumberRange(data.defaultHours, 0, 500) &&
+        (!('semesterOffered' in data) ||
+          data.semesterOffered == null ||
+          isValidStringRange(data.semesterOffered, 0, 40) ||
+          isValidSemesterList(data.semesterOffered)) &&
+        (!('active' in data) || data.active is bool) &&
+        (!('createdAt' in data) || data.createdAt is timestamp) &&
+        data.updatedAt is timestamp && isRecent(data.updatedAt);
+    }
+
+    function isValidEntry(data) {
+      return hasOnlyAllowedFields([
+          'academicYear', 'semester', 'courseCode', 'courseName',
+          'academicRank', 'lecturerName', 'lecturerEmail', 'lecturerId', 'lecturerType',
+          'category', 'subType', 'calcMode',
+          'quantity', 'unit', 'rate', 'amount', 'taxRate',
+          'paymentDate', 'status',
+          'approvalNote', 'approvedBy', 'approvedAt',
+          'attachments', 'note',
+          'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        hasRequiredFields([
+          'academicYear', 'semester', 'courseCode', 'courseName',
+          'academicRank', 'lecturerName', 'lecturerType',
+          'category', 'subType', 'calcMode',
+          'quantity', 'unit', 'rate', 'amount', 'taxRate',
+          'status', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidStringRange(data.academicYear, 4, 10) &&
+        data.semester in ['1', '2', '3'] &&
+        isValidStringRange(data.courseCode, 1, 40) &&
+        isValidStringRange(data.courseName, 1, 250) &&
+        isValidStringRange(data.academicRank, 0, 80) &&
+        isValidStringRange(data.lecturerName, 1, 150) &&
+        isValidOptionalEmail(data, 'lecturerEmail') &&
+        isValidOptionalStringOrNull(data, 'lecturerId', 128) &&
+        isValidStringRange(data.lecturerType, 1, 120) &&
+        data.category in ['teaching', 'advising', 'exam_committee', 'direct'] &&
+        isValidStringRange(data.subType, 1, 150) &&
+        data.calcMode in ['formula', 'direct'] &&
+        isValidNumberRange(data.quantity, 0, 10000) &&
+        isValidStringRange(data.unit, 1, 40) &&
+        isValidNumberRange(data.rate, 0, 10000000) &&
+        isValidNumberRange(data.amount, 0, 100000000) &&
+        isValidNumberRange(data.taxRate, 0, 35) &&
+        isValidOptionalDateOnly(data, 'paymentDate') &&
+        data.status in ['รออนุมัติ', 'อนุมัติแล้ว', 'จ่ายแล้ว', 'ส่งกลับแก้ไข'] &&
+        isValidOptionalStringOrNull(data, 'approvalNote', 500) &&
+        isValidOptionalStringOrNull(data, 'approvedBy', 150) &&
+        isValidOptionalTimestampOrIso(data, 'approvedAt') &&
+        (!('attachments' in data) || data.attachments == null || isValidAttachments(data.attachments)) &&
+        isValidOptionalStringOrNull(data, 'note', 500) &&
+        isValidStringRange(data.createdBy, 1, 128) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidApproverEntryUpdate(oldData, newData) {
+      let oldStatus = oldData.status;
+      let newStatus = newData.status;
+      return (oldStatus == 'รออนุมัติ' && newStatus in ['รออนุมัติ', 'อนุมัติแล้ว', 'ส่งกลับแก้ไข']) ||
+        (oldStatus == 'ส่งกลับแก้ไข' && newStatus in ['ส่งกลับแก้ไข', 'รออนุมัติ', 'อนุมัติแล้ว']) ||
+        (oldStatus == 'อนุมัติแล้ว' && newStatus in ['อนุมัติแล้ว', 'จ่ายแล้ว', 'ส่งกลับแก้ไข', 'รออนุมัติ']) ||
+        (oldStatus == 'จ่ายแล้ว' && newStatus == 'จ่ายแล้ว' &&
+          newData.diff(oldData).affectedKeys().hasOnly(['paymentDate', 'attachments', 'note', 'approvalNote', 'updatedAt']));
+    }
+
+    function isValidStaffEntryUpdate(oldData, newData) {
+      // Case 1: Edit pending or returned entry and keep/resubmit as 'รออนุมัติ'
+      let canEditPending = oldData.status in ['รออนุมัติ', 'ส่งกลับแก้ไข'] &&
+        newData.status == 'รออนุมัติ' &&
+        isApprovalMetaPreserved('approvedBy') &&
+        isApprovalMetaPreserved('approvedAt') &&
+        isApprovalMetaPreserved('approvalNote');
+      // Case 2: Mark an approved entry as paid without tampering with amount, lecturer, or approval metadata
+      let canMarkPaid = oldData.status == 'อนุมัติแล้ว' &&
+        newData.status == 'จ่ายแล้ว' &&
+        newData.diff(oldData).affectedKeys().hasOnly(['status', 'paymentDate', 'updatedAt']);
+      return canEditPending || canMarkPaid;
+    }
+
+    function isValidAuditLog(data) {
+      return hasOnlyAllowedFields([
+          'timestamp', 'actorUid', 'actorEmail', 'actorName', 'actorRole',
+          'action', 'targetType', 'targetId', 'summary'
+        ]) &&
+        hasRequiredFields([
+          'timestamp', 'actorUid', 'actorEmail', 'actorName', 'actorRole',
+          'action', 'targetType', 'targetId', 'summary'
+        ]) &&
+        isRecent(data.timestamp) &&
+        data.actorUid is string && data.actorUid == request.auth.uid &&
+        data.actorEmail is string && (data.actorEmail == '' || isValidEmail(data.actorEmail)) &&
+        (!hasAuthEmail() || data.actorEmail == request.auth.token.email) &&
+        isValidStringRange(data.actorName, 1, 120) &&
+        data.actorRole in ['staff', 'approver'] &&
+        ((hasUserProfile() && data.actorRole == getUserProfile().role) ||
+          (!hasUserProfile() && isBootstrapApprover() && data.actorRole == 'approver')) &&
+        isValidStringRange(data.action, 1, 64) &&
+        isValidStringRange(data.targetType, 1, 64) &&
+        isValidStringRange(data.targetId, 1, 128) &&
+        isValidStringRange(data.summary, 1, 500);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Users & RBAC profiles (contains PII: email)
+    match /users/{uid} {
+      // Owner can read own profile; active staff/approver can read all users for administration.
+      allow read: if isOwner(uid) || isStaffOrApprover();
+
+      // Self-registration strictly locked to role=='lecturer' and active==true (prevents privilege escalation).
+      // Active approver (or bootstrap approver) may also provision accounts.
+      allow create: if isValidUser(request.resource.data) &&
+        uidUnchanged() &&
+        isRecent(request.resource.data.createdAt) &&
+        isRecent(request.resource.data.updatedAt) &&
+        (
+          (isOwner(uid) &&
+            request.resource.data.role == 'lecturer' &&
+            request.resource.data.active == true &&
+            hasAuthEmail() &&
+            request.resource.data.email == request.auth.token.email) ||
+          isApprover()
+        );
+
+      // Users may only update their own displayName & updatedAt (never role, active, email, lecturerId, createdAt).
+      // Only active approvers may update another user's role, active flag, or lecturerId.
+      allow update: if isValidUser(request.resource.data) &&
+        uidNotModified() &&
+        areImmutableFieldsUnchanged(['createdAt', 'email']) &&
+        isRecent(request.resource.data.updatedAt) &&
+        (
+          (isOwner(uid) &&
+            resource.data.active == true &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt']) &&
+            request.resource.data.role == resource.data.role &&
+            request.resource.data.active == resource.data.active) ||
+          (isApprover() &&
+            (uid != request.auth.uid ||
+              (request.resource.data.role == resource.data.role &&
+               request.resource.data.active == resource.data.active)))
+        );
+
+      // Disallow deletion of user profiles to preserve referential & audit integrity.
+      allow delete: if false;
+    }
+
+    // Non-sensitive program rates & curriculum configuration
+    match /settings/program {
+      allow read: if isActiveUser();
+      allow create, update: if isStaffOrApprover() &&
+        isValidProgramSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Sensitive webhook & integration settings (isolated from lecturers)
+    match /settings/integrations {
+      allow read: if isStaffOrApprover();
+      allow create, update: if isStaffOrApprover() &&
+        isValidIntegrationSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Lecturers master data (contains PDPA-sensitive tax/banking fields)
+    match /lecturers/{lecturerId} {
+      // Active staff/approver can read all; active lecturer can only read their own record by auth email.
+      allow read: if isStaffOrApprover() ||
+        (isLecturer() && hasAuthEmail() && resource.data.email == request.auth.token.email);
+
+      allow create: if isStaffOrApprover() &&
+        isValidLecturer(request.resource.data) &&
+        (!('createdAt' in request.resource.data) || isRecent(request.resource.data.createdAt));
+
+      allow update: if isStaffOrApprover() &&
+        isValidLecturer(request.resource.data) &&
+        (!('createdAt' in resource.data) ||
+          ('createdAt' in request.resource.data && request.resource.data.createdAt == resource.data.createdAt));
+
+      allow delete: if isStaffOrApprover();
+    }
+
+    // Master course catalog (non-PII)
+    match /courses/{courseId} {
+      allow read: if isActiveUser();
+
+      allow create: if isStaffOrApprover() &&
+        isValidCourse(request.resource.data) &&
+        (!('createdAt' in request.resource.data) || isRecent(request.resource.data.createdAt));
+
+      allow update: if isStaffOrApprover() &&
+        isValidCourse(request.resource.data) &&
+        (!('createdAt' in resource.data) ||
+          ('createdAt' in request.resource.data && request.resource.data.createdAt == resource.data.createdAt));
+
+      allow delete: if isStaffOrApprover();
+    }
+
+    // Teaching compensation entries (PDPA row-level isolation + approval workflow enforcement)
+    match /entries/{entryId} {
+      // Staff/approver can read all; active lecturer can only read entries matching their own auth email.
+      allow read: if isStaffOrApprover() ||
+        (isLecturer() && hasAuthEmail() && resource.data.lecturerEmail == request.auth.token.email);
+
+      // Staff creates as 'รออนุมัติ' without approval metadata; approver may create as 'รออนุมัติ' or 'อนุมัติแล้ว'.
+      allow create: if isValidEntry(request.resource.data) &&
+        request.resource.data.createdBy == request.auth.uid &&
+        isRecent(request.resource.data.createdAt) &&
+        isRecent(request.resource.data.updatedAt) &&
+        (
+          (isStaff() &&
+            request.resource.data.status == 'รออนุมัติ' &&
+            (!('approvedBy' in request.resource.data) || request.resource.data.approvedBy == null || request.resource.data.approvedBy == '') &&
+            (!('approvedAt' in request.resource.data) || request.resource.data.approvedAt == null || request.resource.data.approvedAt == '') &&
+            (!('approvalNote' in request.resource.data) || request.resource.data.approvalNote == null || request.resource.data.approvalNote == '')) ||
+          (isApprover() &&
+            request.resource.data.status in ['รออนุมัติ', 'อนุมัติแล้ว'])
+        );
+
+      // Enforces strict role-based state transitions and preserves immutable ownership/creation fields.
+      allow update: if isValidEntry(request.resource.data) &&
+        areImmutableFieldsUnchanged(['createdBy', 'createdAt']) &&
+        isRecent(request.resource.data.updatedAt) &&
+        (
+          (isApprover() && isValidApproverEntryUpdate(resource.data, request.resource.data)) ||
+          (isStaff() && isValidStaffEntryUpdate(resource.data, request.resource.data))
+        );
+
+      // Approver can delete any non-paid entry; staff can only delete pending or returned entries.
+      allow delete: if (isApprover() && resource.data.status != 'จ่ายแล้ว') ||
+        (isStaff() && resource.data.status in ['รออนุมัติ', 'ส่งกลับแก้ไข']);
+    }
+
+    // Immutable PDPA & Approval audit trail (append-only)
+    match /audit_logs/{logId} {
+      allow read: if isStaffOrApprover();
+      allow create: if isStaffOrApprover() && isValidAuditLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // Default deny-all fallback for any unmatched collection or subcollection
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
