@@ -2897,7 +2897,7 @@
       dash.querySelectorAll('[data-jump-tab]').forEach((btn) => {
         btn.addEventListener('click', () => {
           setActiveTab(btn.dataset.jumpTab);
-          document.getElementById('report-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
     }
@@ -3607,7 +3607,7 @@
       listEl.querySelectorAll('.notif-item').forEach((el) => el.addEventListener('click', () => {
         document.getElementById('notif-dropdown').classList.add('hidden');
         setActiveTab(el.dataset.tab);
-        document.getElementById('report-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
     }
 
@@ -4538,7 +4538,7 @@
         const targetTab = btn.dataset.sideTab;
         if (targetTab === 'dashboard' && !state.chartsExpanded) state.chartsExpanded = true;
         setActiveTab(targetTab);
-        document.getElementById('report-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
       document.getElementById('side-act-add')?.addEventListener('click', () => { closeMobileSidebar(); openEntryModal(null); });
       document.getElementById('side-act-import')?.addEventListener('click', () => { closeMobileSidebar(); openImportModal(); });
