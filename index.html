@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต</title>
-  <meta name="description" content="ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.) รองรับล็อกอินด้วย Gmail / Google Sign-In, Super Admin, 10 ประเภทอาจารย์, 21 รายวิชาจริง, คิวอนุมัติ, 50 ทวิ และ PDPA" />
+  <meta name="description" content="ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.) รองรับล็อกอินด้วย Gmail / Google Sign-In, Super Admin, 10 ประเภทอาจารย์, 21 รายวิชาจริง, คิวอนุมัติ และ PDPA" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M16 7L5 12.5 16 18l11-5.5L16 7zm-7 8.5V21c0 2 3.1 4 7 4s7-2 7-4v-5.5l-7 3.5-7-3.5z' fill='white'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,8 +66,10 @@
       color: var(--foreground);
       margin: 0;
       padding: 0;
+      font-family: 'Sarabun', system-ui, -apple-system, sans-serif;
       font-size: 14px;
       line-height: 1.5;
+      min-height: 100vh;
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -449,10 +451,6 @@
               <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               <span class="sidebar-text truncate">ตามประเภทอาจารย์</span>
             </button>
-            <button id="side-nav-tax50" data-side-tab="tax50" type="button" title="สรุปภาษี 50 ทวิ (ปีปฏิทิน)" class="side-nav-item">
-              <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h6"/></svg>
-              <span class="sidebar-text truncate">สรุปภาษี 50 ทวิ</span>
-            </button>
             <button id="side-nav-ledger" data-side-tab="ledger" type="button" title="รายการทั้งหมด" class="side-nav-item justify-between">
               <span class="inline-flex items-center gap-2.5 min-w-0">
                 <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -482,9 +480,9 @@
               <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               <span class="sidebar-text truncate">นำเข้า Excel / CSV</span>
             </button>
-            <button id="side-act-xlsx" type="button" title="ส่งออก Excel (.xlsx) 7 ชีต" class="side-nav-item">
+            <button id="side-act-xlsx" type="button" title="ส่งออก Excel (.xlsx) 6 ชีต" class="side-nav-item">
               <svg class="shrink-0 text-[var(--success)]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-              <span class="sidebar-text truncate">ส่งออก Excel (7 ชีต)</span>
+              <span class="sidebar-text truncate">ส่งออก Excel (6 ชีต)</span>
             </button>
             <button id="side-act-memo" type="button" title="พิมพ์บันทึกข้อความขออนุมัติเบิกจ่าย" class="side-nav-item staff-or-approver-ctrl">
               <svg class="shrink-0 text-[var(--error)]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -553,7 +551,7 @@
       <!-- Sidebar Mini Summary Card -->
       <div class="sidebar-summary-card panel-soft p-3 space-y-1.5 mt-2">
         <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-          <span>ยอดสุทธิ (ตามตัวกรอง)</span>
+          <span>ยอดรวม (ตามตัวกรอง)</span>
           <span id="sidebar-sync-pill" class="badge badge-muted">Local</span>
         </div>
         <div id="sidebar-net-total" class="text-base font-bold tabular-nums text-[var(--success)]">฿0.00</div>
@@ -576,7 +574,7 @@
               <span id="program-badge" class="badge badge-primary">พย.ม.</span>
             </div>
             <p id="program-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">
-              บริหารจัดการค่าตอบแทน 10 ประเภทอาจารย์ • งบประมาณ • คิวอนุมัติ • 50 ทวิ • มาตรฐาน PDPA
+              บริหารจัดการค่าตอบแทน 10 ประเภทอาจารย์ • งบประมาณ • คิวอนุมัติ • มาตรฐาน PDPA
             </p>
           </div>
         </div>
@@ -671,8 +669,8 @@
               <button id="btn-export-xlsx" type="button" class="w-full text-left px-3.5 py-2 text-xs hover:bg-[var(--content)] flex items-start gap-2.5 cursor-pointer">
                 <svg class="mt-0.5 shrink-0 text-[var(--success)]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 <div>
-                  <div class="font-semibold">ส่งออก Excel (.xlsx) ครบ 7 ชีต</div>
-                  <div class="text-[var(--muted-foreground)]">ปี / ภาค / วิชา / รายคน / 10 ประเภท / 50 ทวิ / รายละเอียด</div>
+                  <div class="font-semibold">ส่งออก Excel (.xlsx) ครบ 6 ชีต</div>
+                  <div class="text-[var(--muted-foreground)]">ปี / ภาค / วิชา / รายคน / 10 ประเภท / รายละเอียด</div>
                 </div>
               </button>
               <button id="btn-export-csv" type="button" class="w-full text-left px-3.5 py-2 text-xs hover:bg-[var(--content)] flex items-start gap-2.5 cursor-pointer">
@@ -706,7 +704,7 @@
       <div id="lecturer-isolation-banner" class="hidden panel-soft px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2">
           <span class="badge badge-primary">โหมดอาจารย์ (PDPA Row-Level Isolation)</span>
-          <span id="lecturer-isolation-text">กำลังแสดงเฉพาะข้อมูลค่าตอบแทนและภาษี 50 ทวิ ของคุณเท่านั้น</span>
+          <span id="lecturer-isolation-text">กำลังแสดงเฉพาะข้อมูลค่าตอบแทนของคุณเท่านั้น</span>
         </div>
       </div>
 
@@ -721,7 +719,6 @@
             <button id="tab-course" data-tab="course" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายวิชา</button>
             <button id="tab-lecturer" data-tab="lecturer" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายบุคคล</button>
             <button id="tab-lecturer-type" data-tab="lecturer_type" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">10 ประเภทอาจารย์</button>
-            <button id="tab-tax50" data-tab="tax50" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">ภาษี 50 ทวิ</button>
             <button id="tab-approvals" data-tab="approvals" type="button" class="tab-btn staff-or-approver-ctrl px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
               คิวอนุมัติ
               <span id="tab-pending-badge" class="px-1.5 py-0.2 rounded-full text-xs badge-warning tabular-nums">0</span>
@@ -861,7 +858,7 @@
             </select>
           </div>
           <div>
-            <label for="entry-payment-date" class="block text-xs font-medium mb-1">วันที่จ่ายเงิน (ใช้สรุป 50 ทวิ)</label>
+            <label for="entry-payment-date" class="block text-xs font-medium mb-1">วันที่จ่ายเงิน</label>
             <input id="entry-payment-date" type="date" class="input-ctrl w-full" />
           </div>
           <div>
@@ -980,20 +977,13 @@
           <input id="entry-direct-amount" type="number" min="0" step="0.01" placeholder="ระบุยอดเงินโดยตรง เช่น 18500" class="input-ctrl w-full tabular-nums text-base font-semibold" />
         </div>
 
-        <!-- Tax & Live BahtText Preview -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-          <div>
-            <label for="entry-tax-rate" class="block text-xs font-medium mb-1">หักภาษี ณ ที่จ่าย (%)</label>
-            <input id="entry-tax-rate" type="number" min="0" max="35" step="0.5" value="5" class="input-ctrl w-full tabular-nums" />
+        <!-- Live Total & BahtText Preview -->
+        <div class="panel-soft px-3.5 py-2.5 space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">ยอดค่าตอบแทนรวม</div>
+            <div id="calc-net-preview" class="text-base font-bold tabular-nums text-[var(--success)]">฿0.00</div>
           </div>
-          <div class="sm:col-span-2 panel-soft px-3.5 py-2.5 space-y-1">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div><div class="text-xs text-[var(--muted-foreground)]">ก่อนภาษี</div><div id="calc-gross-preview" class="text-sm font-bold tabular-nums">฿0.00</div></div>
-              <div><div class="text-xs text-[var(--muted-foreground)]">ภาษีหัก ณ ที่จ่าย</div><div id="calc-tax-preview" class="text-sm font-medium tabular-nums text-[var(--warning)]">฿0.00</div></div>
-              <div class="text-right"><div class="text-xs text-[var(--muted-foreground)]">ยอดรับสุทธิ</div><div id="calc-net-preview" class="text-base font-bold tabular-nums text-[var(--success)]">฿0.00</div></div>
-            </div>
-            <div id="calc-bahttext-preview" class="text-xs text-[var(--muted-foreground)] border-t border-[var(--card-border)] pt-1">(ศูนย์บาทถ้วน)</div>
-          </div>
+          <div id="calc-bahttext-preview" class="text-xs text-[var(--muted-foreground)] border-t border-[var(--card-border)] pt-1">(ศูนย์บาทถ้วน)</div>
         </div>
 
         <!-- Evidence Attachments (Phase 3) -->
@@ -1176,7 +1166,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="text-xs font-bold">การคุ้มครองข้อมูลส่วนบุคคล (PDPA Privacy Controls)</div>
-            <div class="text-xs text-[var(--muted-foreground)]">ปิดบังเลขประจำตัวผู้เสียภาษีและเลขบัญชีธนาคารอัตโนมัติ (Masking) และบันทึก Audit Log ทุกครั้งที่ขอดูข้อมูล</div>
+            <div class="text-xs text-[var(--muted-foreground)]">ปิดบังเลขบัญชีธนาคารอัตโนมัติ (Masking) และบันทึก Audit Log ทุกครั้งที่ขอดูข้อมูล</div>
           </div>
           <button id="btn-toggle-pdpa-mask" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs whitespace-nowrap cursor-pointer">ปิดบังข้อมูลอยู่</button>
         </div>
@@ -1302,8 +1292,7 @@
               <th>อาจารย์ / บทบาท</th>
               <th>ประเภทและรายละเอียด</th>
               <th class="text-right">คำนวณ</th>
-              <th class="text-right">ก่อนภาษี</th>
-              <th class="text-right">สุทธิ</th>
+              <th class="text-right">จำนวนเงิน</th>
               <th>สถานะ / หลักฐาน</th>
             </tr>
           </thead>
@@ -1645,8 +1634,8 @@
             affiliation: l.affiliation || '',
             bankName: l.bankName || '',
             bankAccountMasked: maskFn ? maskFn(l.bankAccount, 'bank', false) : '',
-            taxIdMasked: maskFn ? maskFn(l.taxId, 'tax', false) : '',
-            defaultTaxRate: Number(l.defaultTaxRate) || 0,
+            taxIdMasked: '',
+            defaultTaxRate: 0,
             active: true,
             updatedAt: now
           }, { merge: true });
@@ -1805,16 +1794,16 @@
 
     function createSampleLecturers() {
       return [
-        { id: 'lec_1', academicRank: 'ศ.ดร.', lecturerName: 'สมชาย วัฒนากูล', defaultLecturerType: 'อาจารย์ผู้รับผิดชอบรายวิชา', affiliation: 'คณะพยาบาลศาสตร์', email: 'somchai.w@nursing.ac.th', defaultTaxRate: 5, bankName: 'กรุงไทย', bankAccount: '123-0-45891-2', taxId: '1-1007-00123-45-6' },
-        { id: 'lec_2', academicRank: 'รศ.ดร.', lecturerName: 'วิภาดา ศิริเจริญ', defaultLecturerType: 'อาจารย์ผู้รับผิดชอบหลักสูตร', affiliation: 'คณะพยาบาลศาสตร์ (ประธานหลักสูตร)', email: 'wipada.s@nursing.ac.th', defaultTaxRate: 5, bankName: 'กรุงไทย', bankAccount: '123-0-78210-4', taxId: '3-1012-00456-78-9' },
-        { id: 'lec_3', academicRank: 'ผศ.ดร.', lecturerName: 'กิตติพงศ์ ธรรมรักษ์', defaultLecturerType: 'อาจารย์ผู้สอน', affiliation: 'คณะพยาบาลศาสตร์', email: 'kittipong.t@nursing.ac.th', defaultTaxRate: 3, bankName: 'ไทยพาณิชย์', bankAccount: '405-2-91023-1', taxId: '1-1014-00987-12-3' },
-        { id: 'lec_4', academicRank: 'รศ.ดร.', lecturerName: 'สุรศักดิ์ จันทร์เพ็ญ', defaultLecturerType: 'อาจารย์ผู้รับผิดชอบหลักสูตร', affiliation: 'คณะพยาบาลศาสตร์ (เลขานุการหลักสูตร)', email: 'surasak.j@nursing.ac.th', defaultTaxRate: 5, bankName: 'กรุงไทย', bankAccount: '123-0-33912-8', taxId: '3-1009-00321-65-4' },
-        { id: 'lec_5', academicRank: 'อ.ดร.', lecturerName: 'ปิยะนุช วงศ์สุวรรณ', defaultLecturerType: 'อาจารย์ประจำหลักสูตร', affiliation: 'คณะพยาบาลศาสตร์', email: 'piyanuch.w@nursing.ac.th', defaultTaxRate: 3, bankName: 'กสิกรไทย', bankAccount: '018-8-44219-0', taxId: '1-1020-00654-32-1' },
-        { id: 'lec_6', academicRank: 'ผศ.', lecturerName: 'อรรถพล เกียรติไพบูลย์', defaultLecturerType: 'อาจารย์ผู้สอน', affiliation: 'คณะพยาบาลศาสตร์', email: 'attapol.k@nursing.ac.th', defaultTaxRate: 3, bankName: 'กรุงไทย', bankAccount: '123-0-55190-7', taxId: '1-1005-00741-85-2' },
-        { id: 'lec_7', academicRank: 'อาจารย์พิเศษ', lecturerName: 'ดร.นภัสสร พิทักษ์วงศ์', defaultLecturerType: 'อาจารย์พิเศษ (ด้านการสอน)', affiliation: 'สถาบันการพยาบาลผู้ทรงคุณวุฒิ', email: 'napatsorn.p@ext.org', defaultTaxRate: 5, bankName: 'กรุงเทพ', bankAccount: '201-4-66201-3', taxId: '3-1002-00852-96-3' },
-        { id: 'lec_8', academicRank: 'อาจารย์พิเศษ', lecturerName: 'รศ.ดร.นงลักษณ์ ประเสริฐสิน', defaultLecturerType: 'อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)', affiliation: 'ผู้ทรงคุณวุฒิภายนอก (ม.มหิดล)', email: 'nonglak.p@ext.ac.th', defaultTaxRate: 5, bankName: 'ไทยพาณิชย์', bankAccount: '310-2-77832-9', taxId: '3-1001-00963-14-7' },
-        { id: 'lec_9', academicRank: 'อาจารย์พิเศษ', lecturerName: 'พว.ชุติมา รัตนไพศาล', defaultLecturerType: 'อาจารย์ (พี่เลี้ยงแหล่งฝึก)', affiliation: 'กลุ่มการพยาบาล รพ.ศูนย์', email: 'chutima.r@hospital.go.th', defaultTaxRate: 5, bankName: 'กรุงไทย', bankAccount: '501-0-88341-5', taxId: '3-5099-00147-25-8' },
-        { id: 'lec_10', academicRank: 'อาจารย์พิเศษ', lecturerName: 'พว.ศิริพร เมธากุล', defaultLecturerType: 'อาจารย์พิเศษ (ปฐมนิเทศ)', affiliation: 'สภาการพยาบาล / วิทยากรรับเชิญ', email: 'siriporn.m@ext.org', defaultTaxRate: 5, bankName: 'กสิกรไทย', bankAccount: '029-1-99204-6', taxId: '3-1008-00258-36-9' }
+        { id: 'lec_1', academicRank: 'ศ.ดร.', lecturerName: 'สมชาย วัฒนากูล', defaultLecturerType: 'อาจารย์ผู้รับผิดชอบรายวิชา', affiliation: 'คณะพยาบาลศาสตร์', email: 'somchai.w@nursing.ac.th', defaultTaxRate: 0, bankName: 'กรุงไทย', bankAccount: '123-0-45891-2', taxId: '' },
+        { id: 'lec_2', academicRank: 'รศ.ดร.', lecturerName: 'วิภาดา ศิริเจริญ', defaultLecturerType: 'อาจารย์ผู้รับผิดชอบหลักสูตร', affiliation: 'คณะพยาบาลศาสตร์ (ประธานหลักสูตร)', email: 'wipada.s@nursing.ac.th', defaultTaxRate: 0, bankName: 'กรุงไทย', bankAccount: '123-0-78210-4', taxId: '' },
+        { id: 'lec_3', academicRank: 'ผศ.ดร.', lecturerName: 'กิตติพงศ์ ธรรมรักษ์', defaultLecturerType: 'อาจารย์ผู้สอน', affiliation: 'คณะพยาบาลศาสตร์', email: 'kittipong.t@nursing.ac.th', defaultTaxRate: 0, bankName: 'ไทยพาณิชย์', bankAccount: '405-2-91023-1', taxId: '' },
+        { id: 'lec_4', academicRank: 'รศ.ดร.', lecturerName: 'สุรศักดิ์ จันทร์เพ็ญ', defaultLecturerType: 'อาจารย์ผู้รับผิดชอบหลักสูตร', affiliation: 'คณะพยาบาลศาสตร์ (เลขานุการหลักสูตร)', email: 'surasak.j@nursing.ac.th', defaultTaxRate: 0, bankName: 'กรุงไทย', bankAccount: '123-0-33912-8', taxId: '' },
+        { id: 'lec_5', academicRank: 'อ.ดร.', lecturerName: 'ปิยะนุช วงศ์สุวรรณ', defaultLecturerType: 'อาจารย์ประจำหลักสูตร', affiliation: 'คณะพยาบาลศาสตร์', email: 'piyanuch.w@nursing.ac.th', defaultTaxRate: 0, bankName: 'กสิกรไทย', bankAccount: '018-8-44219-0', taxId: '' },
+        { id: 'lec_6', academicRank: 'ผศ.', lecturerName: 'อรรถพล เกียรติไพบูลย์', defaultLecturerType: 'อาจารย์ผู้สอน', affiliation: 'คณะพยาบาลศาสตร์', email: 'attapol.k@nursing.ac.th', defaultTaxRate: 0, bankName: 'กรุงไทย', bankAccount: '123-0-55190-7', taxId: '' },
+        { id: 'lec_7', academicRank: 'อาจารย์พิเศษ', lecturerName: 'ดร.นภัสสร พิทักษ์วงศ์', defaultLecturerType: 'อาจารย์พิเศษ (ด้านการสอน)', affiliation: 'สถาบันการพยาบาลผู้ทรงคุณวุฒิ', email: 'napatsorn.p@ext.org', defaultTaxRate: 0, bankName: 'กรุงเทพ', bankAccount: '201-4-66201-3', taxId: '' },
+        { id: 'lec_8', academicRank: 'อาจารย์พิเศษ', lecturerName: 'รศ.ดร.นงลักษณ์ ประเสริฐสิน', defaultLecturerType: 'อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)', affiliation: 'ผู้ทรงคุณวุฒิภายนอก (ม.มหิดล)', email: 'nonglak.p@ext.ac.th', defaultTaxRate: 0, bankName: 'ไทยพาณิชย์', bankAccount: '310-2-77832-9', taxId: '' },
+        { id: 'lec_9', academicRank: 'อาจารย์พิเศษ', lecturerName: 'พว.ชุติมา รัตนไพศาล', defaultLecturerType: 'อาจารย์ (พี่เลี้ยงแหล่งฝึก)', affiliation: 'กลุ่มการพยาบาล รพ.ศูนย์', email: 'chutima.r@hospital.go.th', defaultTaxRate: 0, bankName: 'กรุงไทย', bankAccount: '501-0-88341-5', taxId: '' },
+        { id: 'lec_10', academicRank: 'อาจารย์พิเศษ', lecturerName: 'พว.ศิริพร เมธากุล', defaultLecturerType: 'อาจารย์พิเศษ (ปฐมนิเทศ)', affiliation: 'สภาการพยาบาล / วิทยากรรับเชิญ', email: 'siriporn.m@ext.org', defaultTaxRate: 0, bankName: 'กสิกรไทย', bankAccount: '029-1-99204-6', taxId: '' }
       ];
     }
 
@@ -1913,7 +1902,7 @@
         unit: r[11],
         rate: r[12],
         amount: r[13],
-        taxRate: r[14],
+        taxRate: 0,
         status: r[15],
         note: r[16],
         paymentDate: r[17] || '',
@@ -1942,7 +1931,6 @@
       },
       pdpaUnmasked: false,
       activeTab: 'dashboard',
-      tax50Year: 'all',
       chartsExpanded: true,
       filters: {
         year: 'all',
@@ -2367,8 +2355,8 @@
     const fmtNum = (n, d = 0) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
     const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const fullLecturer = (e) => `${e.academicRank ? e.academicRank + ' ' : ''}${e.lecturerName}`.trim();
-    const calcTax = (e) => Math.round((Number(e.amount || 0) * Number(e.taxRate || 0) / 100) * 100) / 100;
-    const calcNet = (e) => Math.round((Number(e.amount || 0) - calcTax(e)) * 100) / 100;
+    const calcTax = () => 0;
+    const calcNet = (e) => Math.round(Number(e.amount || 0) * 100) / 100;
     const fmtThaiDate = (iso) => {
       if (!iso) return '-';
       const d = new Date(iso);
@@ -2641,36 +2629,6 @@
         .map((g) => ({ key: g.lecturerType, order: g.order, lecturerType: g.lecturerType, items: g.items, ...summarizeList(g.items) }));
     }
 
-    function aggregateTax50Tawi(list, calYearBE = 'all') {
-      // Only items with paymentDate or status === 'จ่ายแล้ว'
-      const paidItems = list.filter((e) => e.status === 'จ่ายแล้ว' || Boolean(e.paymentDate));
-      const withCalYear = paidItems.map((e) => {
-        let beYear = e.academicYear;
-        if (e.paymentDate && /^\d{4}/.test(e.paymentDate)) {
-          beYear = String(Number(e.paymentDate.slice(0, 4)) + 543);
-        }
-        return { ...e, calYearBE: beYear };
-      });
-      const yearsSet = Array.from(new Set(withCalYear.map((x) => x.calYearBE))).sort().reverse();
-      const filtered = calYearBE === 'all' ? withCalYear : withCalYear.filter((x) => x.calYearBE === calYearBE);
-      const map = new Map();
-      for (const e of filtered) {
-        const key = `${e.calYearBE}||${fullLecturer(e)}`;
-        if (!map.has(key)) {
-          const master = state.lecturers.find((l) => l.lecturerName === e.lecturerName);
-          map.set(key, {
-            key, calYearBE: e.calYearBE, fullName: fullLecturer(e), lecturerName: e.lecturerName,
-            taxId: master?.taxId || '', affiliation: master?.affiliation || '', items: []
-          });
-        }
-        map.get(key).items.push(e);
-      }
-      const rows = Array.from(map.values())
-        .map((g) => ({ ...g, ...summarizeList(g.items) }))
-        .sort((a, b) => b.calYearBE.localeCompare(a.calYearBE) || b.gross - a.gross);
-      return { rows, availableYears: yearsSet, filteredItems: filtered };
-    }
-
     // =========================================================================
     // Tooltip & SVG Charts
     // =========================================================================
@@ -2833,11 +2791,11 @@
         <!-- 4 Executive KPI Cards including Budget vs Actual -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="panel p-4">
-            <div class="text-xs text-[var(--muted-foreground)]">ยอดค่าตอบแทนรวม (ก่อนหักภาษี)</div>
-            <div class="text-2xl font-bold tabular-nums mt-1">${fmtBaht(sum.gross)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">ยอดค่าตอบแทนรวมทั้งหมด</div>
+            <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--success)]">${fmtBaht(sum.gross)}</div>
             <div class="text-xs text-[var(--muted-foreground)] mt-1.5 flex items-center justify-between">
-              <span>สุทธิหลังหักภาษี</span>
-              <span class="font-semibold text-[var(--success)] tabular-nums">${fmtBaht(sum.net)}</span>
+              <span>จำนวนรายการ</span>
+              <span class="font-semibold text-[var(--foreground)] tabular-nums">${sum.count} รายการ</span>
             </div>
           </div>
 
@@ -2917,7 +2875,7 @@
     }
 
     // =========================================================================
-    // Report Breakdown View Renderers (Year, Semester, Course, Lecturer, 10 Types, 50 Tawi, Approvals, Master Data, Audit, Ledger)
+    // Report Breakdown View Renderers (Year, Semester, Course, Lecturer, 10 Types, Approvals, Master Data, Audit, Ledger)
     // =========================================================================
     function renderYearView(filtered) {
       const rows = aggregateByYear(filtered);
@@ -2938,7 +2896,7 @@
                 <tr>
                   <th>ปีการศึกษา</th><th class="text-right">ภาค/วิชา</th><th class="text-right">อาจารย์</th>
                   <th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th>
-                  <th class="text-right">รวมก่อนภาษี</th><th class="text-right">งบประมาณ / คงเหลือ</th><th class="text-right">YoY</th><th class="text-center">รายละเอียด</th>
+                  <th class="text-right">รวมทั้งหมด</th><th class="text-right">งบประมาณ / คงเหลือ</th><th class="text-right">YoY</th><th class="text-center">รายละเอียด</th>
                 </tr>
               </thead>
               <tbody>
@@ -2960,7 +2918,7 @@
                   </tr>
                 `).join('') : '<tr><td colspan="11" class="text-center py-8 text-[var(--muted-foreground)]">ไม่พบข้อมูลตามเงื่อนไขที่กรอง</td></tr>'}
               </tbody>
-              ${rows.length ? `<tfoot><tr><td>รวมทั้งหมด (${rows.length} ปี)</td><td class="text-right tabular-nums">${tot.semesters.size} / ${tot.courses.size}</td><td class="text-right tabular-nums">${tot.lecturers.size}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.direct)}</td><td class="text-right tabular-nums">${fmtBaht(tot.gross)}</td><td class="text-right tabular-nums text-[var(--success)]">สุทธิ ${fmtBaht(tot.net)}</td><td></td><td></td></tr></tfoot>` : ''}
+              ${rows.length ? `<tfoot><tr><td>รวมทั้งหมด (${rows.length} ปี)</td><td class="text-right tabular-nums">${tot.semesters.size} / ${tot.courses.size}</td><td class="text-right tabular-nums">${tot.lecturers.size}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.direct)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.gross)}</td><td></td><td></td><td></td></tr></tfoot>` : ''}
             </table>
           </div>
         </section>
@@ -2983,19 +2941,19 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>ปี / ภาคการศึกษา</th><th class="text-right">วิชา</th><th class="text-right">อาจารย์</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th><th class="text-right">รวมก่อนภาษี</th><th class="text-right">สุทธิหลังภาษี</th><th class="text-center">รายละเอียด</th></tr></thead>
+              <thead><tr><th>ปี / ภาคการศึกษา</th><th class="text-right">วิชา</th><th class="text-right">อาจารย์</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th><th class="text-right">รวมทั้งหมด</th><th class="text-center">รายละเอียด</th></tr></thead>
               <tbody>
                 ${rows.length ? rows.map((r) => `
                   <tr class="cursor-pointer view-detail-row" data-key="${escHtml(r.key)}">
                     <td><div class="font-semibold">${escHtml(r.label)}</div><div class="text-xs text-[var(--muted-foreground)]">${r.count} รายการเบิกจ่าย</div></td>
                     <td class="text-right tabular-nums">${r.courses.size}</td><td class="text-right tabular-nums">${r.lecturers.size}</td><td class="text-right tabular-nums">${fmtNum(r.hours, 1)}</td>
                     <td class="text-right tabular-nums">${fmtBaht(r.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.direct)}</td>
-                    <td class="text-right tabular-nums font-bold">${fmtBaht(r.gross)}</td><td class="text-right tabular-nums text-[var(--success)] font-semibold">${fmtBaht(r.net)}</td>
+                    <td class="text-right tabular-nums font-bold text-[var(--success)]">${fmtBaht(r.gross)}</td>
                     <td class="text-center"><button type="button" class="btn-ghost px-2.5 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer">ดูรายการ</button></td>
                   </tr>
-                `).join('') : '<tr><td colspan="11" class="text-center py-8 text-[var(--muted-foreground)]">ไม่พบข้อมูล</td></tr>'}
+                `).join('') : '<tr><td colspan="10" class="text-center py-8 text-[var(--muted-foreground)]">ไม่พบข้อมูล</td></tr>'}
               </tbody>
-              ${rows.length ? `<tfoot><tr><td>รวมทั้งหมด (${rows.length} ภาค)</td><td class="text-right tabular-nums">${tot.courses.size}</td><td class="text-right tabular-nums">${tot.lecturers.size}</td><td class="text-right tabular-nums">${fmtNum(tot.hours, 1)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.direct)}</td><td class="text-right tabular-nums">${fmtBaht(tot.gross)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.net)}</td><td></td></tr></tfoot>` : ''}
+              ${rows.length ? `<tfoot><tr><td>รวมทั้งหมด (${rows.length} ภาค)</td><td class="text-right tabular-nums">${tot.courses.size}</td><td class="text-right tabular-nums">${tot.lecturers.size}</td><td class="text-right tabular-nums">${fmtNum(tot.hours, 1)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.direct)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.gross)}</td><td></td></tr></tfoot>` : ''}
             </table>
           </div>
         </section>
@@ -3063,7 +3021,7 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>อาจารย์ / บทบาทประเภทอาจารย์</th><th class="text-right">วิชา</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th><th class="text-right">รวมก่อนภาษี</th><th class="text-right">ภาษีหัก ณ ที่จ่าย</th><th class="text-right">ยอดรับสุทธิ</th><th class="text-center">ใบสำคัญรับเงิน</th></tr></thead>
+              <thead><tr><th>อาจารย์ / บทบาทประเภทอาจารย์</th><th class="text-right">วิชา</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th><th class="text-right">รวมทั้งหมด</th><th class="text-center">ใบสำคัญรับเงิน</th></tr></thead>
               <tbody>
                 ${rows.length ? rows.map((r) => `
                   <tr class="cursor-pointer view-detail-row" data-key="${escHtml(r.key)}">
@@ -3074,12 +3032,12 @@
                     </td>
                     <td class="text-right tabular-nums">${r.courses.size}</td><td class="text-right tabular-nums">${r.hours > 0 ? fmtNum(r.hours, 1) : '-'}</td>
                     <td class="text-right tabular-nums">${fmtBaht(r.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.direct)}</td>
-                    <td class="text-right tabular-nums font-bold">${fmtBaht(r.gross)}</td><td class="text-right tabular-nums text-[var(--warning)]">${fmtBaht(r.tax)}</td><td class="text-right tabular-nums text-[var(--success)] font-bold">${fmtBaht(r.net)}</td>
+                    <td class="text-right tabular-nums font-bold text-[var(--success)]">${fmtBaht(r.gross)}</td>
                     <td class="text-center"><button type="button" class="btn-secondary px-2.5 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer">เปิดใบสรุป/ใบรับเงิน</button></td>
                   </tr>
-                `).join('') : '<tr><td colspan="11" class="text-center py-8 text-[var(--muted-foreground)]">ไม่พบข้อมูล</td></tr>'}
+                `).join('') : '<tr><td colspan="9" class="text-center py-8 text-[var(--muted-foreground)]">ไม่พบข้อมูล</td></tr>'}
               </tbody>
-              ${rows.length ? `<tfoot><tr><td>รวมทั้งหมด (${rows.length} ท่าน)</td><td class="text-right tabular-nums">${tot.courses.size}</td><td class="text-right tabular-nums">${fmtNum(tot.hours, 1)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.direct)}</td><td class="text-right tabular-nums">${fmtBaht(tot.gross)}</td><td class="text-right tabular-nums text-[var(--warning)]">${fmtBaht(tot.tax)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.net)}</td><td></td></tr></tfoot>` : ''}
+              ${rows.length ? `<tfoot><tr><td>รวมทั้งหมด (${rows.length} ท่าน)</td><td class="text-right tabular-nums">${tot.courses.size}</td><td class="text-right tabular-nums">${fmtNum(tot.hours, 1)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.direct)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.gross)}</td><td></td></tr></tfoot>` : ''}
             </table>
           </div>
         </section>
@@ -3103,7 +3061,7 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>ลำดับ / ประเภทอาจารย์</th><th class="text-right">อาจารย์</th><th class="text-right">รายการ</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th><th class="text-right">รวมก่อนภาษี</th><th class="text-right">ยอดรับสุทธิ</th><th class="text-center">รายละเอียด</th></tr></thead>
+              <thead><tr><th>ลำดับ / ประเภทอาจารย์</th><th class="text-right">อาจารย์</th><th class="text-right">รายการ</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th><th class="text-right">รวมทั้งหมด</th><th class="text-center">รายละเอียด</th></tr></thead>
               <tbody>
                 ${rows.map((r) => `
                   <tr class="${r.count > 0 ? 'cursor-pointer view-detail-row' : 'opacity-60'}" data-key="${escHtml(r.key)}">
@@ -3113,12 +3071,12 @@
                     </td>
                     <td class="text-right tabular-nums">${r.lecturers.size}</td><td class="text-right tabular-nums">${r.count}</td><td class="text-right tabular-nums">${r.hours > 0 ? fmtNum(r.hours, 1) : '-'}</td>
                     <td class="text-right tabular-nums">${fmtBaht(r.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.direct)}</td>
-                    <td class="text-right tabular-nums font-bold">${fmtBaht(r.gross)}</td><td class="text-right tabular-nums text-[var(--success)] font-semibold">${fmtBaht(r.net)}</td>
+                    <td class="text-right tabular-nums font-bold text-[var(--success)]">${fmtBaht(r.gross)}</td>
                     <td class="text-center">${r.count > 0 ? '<button type="button" class="btn-ghost px-2.5 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer">ดูรายการ</button>' : '-'}</td>
                   </tr>
                 `).join('')}
               </tbody>
-              <tfoot><tr><td>รวมทั้งหมด (${activeCount} ประเภทที่มีรายการ)</td><td class="text-right tabular-nums">${tot.lecturers.size}</td><td class="text-right tabular-nums">${tot.count}</td><td class="text-right tabular-nums">${fmtNum(tot.hours, 1)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.direct)}</td><td class="text-right tabular-nums">${fmtBaht(tot.gross)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.net)}</td><td></td></tr></tfoot>
+              <tfoot><tr><td>รวมทั้งหมด (${activeCount} ประเภทที่มีรายการ)</td><td class="text-right tabular-nums">${tot.lecturers.size}</td><td class="text-right tabular-nums">${tot.count}</td><td class="text-right tabular-nums">${fmtNum(tot.hours, 1)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.direct)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.gross)}</td><td></td></tr></tfoot>
             </table>
           </div>
         </section>
@@ -3127,73 +3085,6 @@
         const item = rows.find((r) => r.key === tr.dataset.key);
         if (item && item.items.length > 0) openDetailModal(`รายงานประเภทอาจารย์: ${item.lecturerType}`, `อาจารย์ ${item.lecturers.size} ท่าน • ${item.count} รายการ`, item.items);
       }));
-    }
-
-    // Phase 3: Calendar-Year Withholding Tax 50 Tawi Summary View
-    function renderTax50View(filtered) {
-      const { rows, availableYears } = aggregateTax50Tawi(filtered, state.tax50Year);
-      const totGross = rows.reduce((s, r) => s + r.gross, 0);
-      const totTax = rows.reduce((s, r) => s + r.tax, 0);
-      const totNet = rows.reduce((s, r) => s + r.net, 0);
-      const main = document.getElementById('main-content');
-
-      main.innerHTML = `
-        <section class="panel p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold">สรุปภาษีหัก ณ ที่จ่าย (หนังสือรับรอง 50 ทวิ) — รายปีปฏิทิน ม.ค.–ธ.ค.</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">รวบรวมรายการที่จ่ายแล้วตามปีปฏิทิน (พ.ศ.) เพื่อส่งงานการเงินออกหนังสือรับรอง 50 ทวิ (เลขประจำตัวผู้เสียภาษีถูกปิดบังตาม PDPA)</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="tax50-year-filter" class="input-ctrl text-xs">
-                <option value="all">ทุกปีปฏิทิน (พ.ศ.)</option>
-                ${availableYears.map((y) => `<option value="${escHtml(y)}" ${state.tax50Year === y ? 'selected' : ''}>ปีภาษี พ.ศ. ${escHtml(y)}</option>`).join('')}
-              </select>
-              <button id="btn-tax50-unmask" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs cursor-pointer">${state.pdpaUnmasked ? 'ปิดบังเลขผู้เสียภาษี (PDPA)' : 'แสดงเลขผู้เสียภาษีชั่วคราว'}</button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>ปีภาษี (พ.ศ.)</th><th>ชื่อ-นามสกุลผู้มีเงินได้</th><th>เลขประจำตัวผู้เสียภาษี</th><th class="text-right">จำนวนครั้งที่จ่าย</th>
-                  <th class="text-right">เงินได้พึงประเมินรวม</th><th class="text-right">ภาษีหัก ณ ที่จ่ายรวม</th><th class="text-right">ยอดรับสุทธิ</th><th class="text-center">เอกสาร 50 ทวิ</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rows.length ? rows.map((r) => `
-                  <tr>
-                    <td class="font-bold tabular-nums">พ.ศ. ${escHtml(r.calYearBE)}</td>
-                    <td><div class="font-semibold">${escHtml(r.fullName)}</div><div class="text-xs text-[var(--muted-foreground)]">${escHtml(r.affiliation || '-')}</div></td>
-                    <td class="font-mono text-xs tabular-nums whitespace-nowrap">${escHtml(maskSensitive(r.taxId, 'tax'))}</td>
-                    <td class="text-right tabular-nums">${r.count}</td>
-                    <td class="text-right tabular-nums font-semibold">${fmtBaht(r.gross)}</td>
-                    <td class="text-right tabular-nums text-[var(--warning)] font-semibold">${fmtBaht(r.tax)}</td>
-                    <td class="text-right tabular-nums text-[var(--success)] font-bold">${fmtBaht(r.net)}</td>
-                    <td class="text-center">
-                      <button type="button" class="btn-secondary px-2.5 py-1 rounded-md text-xs whitespace-nowrap cursor-pointer btn-print-50tawi" data-key="${escHtml(r.key)}">พิมพ์สรุป 50 ทวิ</button>
-                    </td>
-                  </tr>
-                `).join('') : '<tr><td colspan="8" class="text-center py-8 text-[var(--muted-foreground)]">ยังไม่มีรายการที่จ่ายแล้วในปีปฏิทินนี้</td></tr>'}
-              </tbody>
-              ${rows.length ? `<tfoot><tr><td colspan="4">รวมทั้งหมด (${rows.length} รายการรายปี)</td><td class="text-right tabular-nums">${fmtBaht(totGross)}</td><td class="text-right tabular-nums text-[var(--warning)]">${fmtBaht(totTax)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(totNet)}</td><td></td></tr></tfoot>` : ''}
-            </table>
-          </div>
-        </section>
-      `;
-
-      document.getElementById('tax50-year-filter')?.addEventListener('change', (e) => {
-        state.tax50Year = e.target.value;
-        renderApp();
-      });
-      document.getElementById('btn-tax50-unmask')?.addEventListener('click', togglePdpaMask);
-      main.querySelectorAll('.btn-print-50tawi').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const r = rows.find((x) => x.key === btn.dataset.key);
-          if (r) print50TawiCertificate(r);
-        });
-      });
     }
 
     // Phase 2: Approval Queue View
@@ -3221,7 +3112,7 @@
 
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>ปี/ภาค</th><th>รายวิชา / รายละเอียด</th><th>อาจารย์ / ประเภท</th><th class="text-right">ยอดก่อนภาษี</th><th class="text-right">สุทธิ</th><th>สถานะ / หมายเหตุอนุมัติ</th><th class="text-center">ดำเนินการ</th></tr></thead>
+              <thead><tr><th>ปี/ภาค</th><th>รายวิชา / รายละเอียด</th><th>อาจารย์ / ประเภท</th><th class="text-right">จำนวนเงิน</th><th>สถานะ / หมายเหตุอนุมัติ</th><th class="text-center">ดำเนินการ</th></tr></thead>
               <tbody>
                 ${queue.length ? queue.map((e) => `
                   <tr>
@@ -3232,8 +3123,7 @@
                       ${(e.attachments && e.attachments.length) ? `<div class="text-xs text-[var(--link)] mt-0.5">📎 แนบหลักฐาน ${e.attachments.length} ไฟล์</div>` : ''}
                     </td>
                     <td><div class="font-medium">${escHtml(fullLecturer(e))}</div><div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.lecturerType)}</div></td>
-                    <td class="text-right tabular-nums font-semibold">${fmtBaht(e.amount)}</td>
-                    <td class="text-right tabular-nums text-[var(--success)] font-semibold">${fmtBaht(calcNet(e))}</td>
+                    <td class="text-right tabular-nums text-[var(--success)] font-semibold">${fmtBaht(e.amount)}</td>
                     <td>
                       <div>${statusBadgeHtml(e.status)}</div>
                       ${e.approvalNote ? `<div class="text-xs text-[var(--error)] mt-0.5">เหตุผล: ${escHtml(e.approvalNote)}</div>` : ''}
@@ -3248,7 +3138,7 @@
                       </div>
                     </td>
                   </tr>
-                `).join('') : '<tr><td colspan="7" class="text-center py-8 text-[var(--muted-foreground)]">ไม่มีรายการค้างในคิวอนุมัติ</td></tr>'}
+                `).join('') : '<tr><td colspan="6" class="text-center py-8 text-[var(--muted-foreground)]">ไม่มีรายการค้างในคิวอนุมัติ</td></tr>'}
               </tbody>
             </table>
           </div>
@@ -3304,7 +3194,7 @@
         item.status = 'จ่ายแล้ว';
         if (!item.paymentDate) item.paymentDate = new Date().toISOString().slice(0, 10);
         saveEntries();
-        recordAudit('MARK_PAID', 'entry', item.id, `บันทึกจ่ายเงินแล้ว ${fullLecturer(item)} สุทธิ ${fmtBaht(calcNet(item))}`);
+        recordAudit('MARK_PAID', 'entry', item.id, `บันทึกจ่ายเงินแล้ว ${fullLecturer(item)} จำนวน ${fmtBaht(item.amount)}`);
         renderApp();
         showToast(`บันทึกจ่ายเงินแล้ว (${fmtThaiDate(item.paymentDate)})`);
       }));
@@ -3317,7 +3207,7 @@
       main.querySelectorAll('.wf-copy-line').forEach((btn) => btn.addEventListener('click', () => {
         const item = state.entries.find((x) => x.id === btn.dataset.id);
         if (!item) return;
-        const msg = `[แจ้งเตือนค่าตอบแทน พย.ม.]\nอาจารย์: ${fullLecturer(item)}\nรายวิชา: ${item.courseCode} ${item.courseName} (${item.academicYear}/${item.semester})\nประเภท: ${item.lecturerType}\nยอดสุทธิ: ${fmtBaht(calcNet(item))}\nสถานะ: ${item.status}${item.approvalNote ? '\nหมายเหตุ: ' + item.approvalNote : ''}`;
+        const msg = `[แจ้งเตือนค่าตอบแทน พย.ม.]\nอาจารย์: ${fullLecturer(item)}\nรายวิชา: ${item.courseCode} ${item.courseName} (${item.academicYear}/${item.semester})\nประเภท: ${item.lecturerType}\nจำนวนเงิน: ${fmtBaht(item.amount)}\nสถานะ: ${item.status}${item.approvalNote ? '\nหมายเหตุ: ' + item.approvalNote : ''}`;
         navigator.clipboard?.writeText(msg).then(() => showToast('คัดลอกข้อความสำหรับส่ง LINE/Email แล้ว')).catch(() => prompt('คัดลอกข้อความ:', msg));
       }));
     }
@@ -3330,7 +3220,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-bold">ทะเบียนอาจารย์ หลักสูตรพยาบาลศาสตรมหาบัณฑิต (Master Data)</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">ข้อมูลส่วนบุคคล (เลขผู้เสียภาษี/บัญชีธนาคาร) ถูกปิดบังอัตโนมัติตาม PDPA และใช้ Auto-fill ในฟอร์มบันทึกข้อมูล</p>
+              <p class="text-xs text-[var(--muted-foreground)]">ข้อมูลส่วนบุคคล (เลขบัญชีธนาคาร) ถูกปิดบังอัตโนมัติตาม PDPA และใช้ Auto-fill ในฟอร์มบันทึกข้อมูล</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button id="btn-download-lec-csv-tpl" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">ดาวน์โหลดเทมเพลต (.csv)</button>
@@ -3343,12 +3233,12 @@
             </div>
           </div>
           <div class="panel-soft px-3 py-2 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
-            <span>คอลัมน์ CSV ที่รองรับ: <span class="font-medium text-[var(--foreground)]">ตำแหน่งวิชาการ, ชื่อ-นามสกุล, ประเภทอาจารย์ (ชื่อเต็มหรือเลข 1–10), สังกัด/แหล่งฝึก, อีเมล, ภาษี(%), ธนาคาร, เลขบัญชีธนาคาร, เลขผู้เสียภาษี</span></span>
+            <span>คอลัมน์ CSV ที่รองรับ: <span class="font-medium text-[var(--foreground)]">ตำแหน่งวิชาการ, ชื่อ-นามสกุล, ประเภทอาจารย์ (ชื่อเต็มหรือเลข 1–10), สังกัด/แหล่งฝึก, อีเมล, ธนาคาร, เลขบัญชีธนาคาร</span></span>
             <span>หากอีเมลหรือชื่อซ้ำ ระบบจะอัปเดตข้อมูลเดิมให้อัตโนมัติ</span>
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>ชื่อ-นามสกุล / ตำแหน่ง</th><th>บทบาทหลัก</th><th>สังกัด / แหล่งฝึก</th><th>อีเมล (Self-Service)</th><th class="text-right">ภาษี (%)</th><th>บัญชีธนาคาร (PDPA)</th><th>เลขผู้เสียภาษี (PDPA)</th><th class="text-center">จัดการ</th></tr></thead>
+              <thead><tr><th>ชื่อ-นามสกุล / ตำแหน่ง</th><th>บทบาทหลัก</th><th>สังกัด / แหล่งฝึก</th><th>อีเมล (Self-Service)</th><th>บัญชีธนาคาร (PDPA)</th><th class="text-center">จัดการ</th></tr></thead>
               <tbody>
                 ${state.lecturers.map((l) => `
                   <tr>
@@ -3356,9 +3246,7 @@
                     <td><span class="badge badge-muted">${escHtml(l.defaultLecturerType)}</span></td>
                     <td class="text-xs">${escHtml(l.affiliation || '-')}</td>
                     <td class="text-xs font-mono text-[var(--muted-foreground)]">${escHtml(l.email || '-')}</td>
-                    <td class="text-right tabular-nums">${l.defaultTaxRate ?? 5}%</td>
                     <td class="text-xs font-mono tabular-nums">${escHtml(l.bankName || '-')} ${escHtml(maskSensitive(l.bankAccount, 'bank'))}</td>
-                    <td class="text-xs font-mono tabular-nums">${escHtml(maskSensitive(l.taxId, 'tax'))}</td>
                     <td class="text-center whitespace-nowrap">
                       <button type="button" class="btn-ghost px-2 py-1 rounded text-xs mr-1 cursor-pointer mlec-edit" data-id="${escHtml(l.id)}">แก้ไข</button>
                       <button type="button" class="btn-ghost px-2 py-1 rounded text-xs text-[var(--error)] cursor-pointer mlec-del" data-id="${escHtml(l.id)}">ลบ</button>
@@ -3503,8 +3391,7 @@
                   <th class="cursor-pointer ledger-sort" data-sort="lecturerName">อาจารย์ / ประเภท${sortArrow('lecturerName')}</th>
                   <th>ประเภทค่าตอบแทน</th>
                   <th class="text-right">คำนวณ</th>
-                  <th class="text-right cursor-pointer ledger-sort" data-sort="amount">ยอดเงิน${sortArrow('amount')}</th>
-                  <th class="text-right">สุทธิ</th>
+                  <th class="text-right cursor-pointer ledger-sort" data-sort="amount">จำนวนเงิน${sortArrow('amount')}</th>
                   <th class="cursor-pointer ledger-sort" data-sort="status">สถานะ / วันที่จ่าย${sortArrow('status')}</th>
                   ${!isReadOnly ? '<th class="text-center">จัดการ</th>' : ''}
                 </tr>
@@ -3521,17 +3408,16 @@
                     <td><div class="font-medium">${escHtml(fullLecturer(e))}</div><div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.lecturerType)}</div></td>
                     <td><div class="mb-0.5">${categoryBadgeHtml(e.category)}</div><div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.subType)}</div></td>
                     <td class="text-right tabular-nums text-xs text-[var(--muted-foreground)] whitespace-nowrap">${e.calcMode === 'direct' ? 'บันทึกยอดตรง' : `${fmtNum(e.quantity, e.quantity % 1 ? 1 : 0)} ${escHtml(e.unit)} × ${fmtNum(e.rate)}`}</td>
-                    <td class="text-right tabular-nums font-semibold">${fmtBaht(e.amount)}</td>
-                    <td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(calcNet(e))}</td>
+                    <td class="text-right tabular-nums font-semibold text-[var(--success)]">${fmtBaht(e.amount)}</td>
                     <td>
                       <div>${statusBadgeHtml(e.status)}</div>
                       ${e.paymentDate ? `<div class="text-xs text-[var(--muted-foreground)] tabular-nums mt-0.5">${escHtml(fmtThaiDate(e.paymentDate))}</div>` : ''}
                     </td>
                     ${!isReadOnly ? `<td class="text-center whitespace-nowrap"><button type="button" class="btn-ghost px-2 py-1 rounded text-xs mr-1 cursor-pointer ledger-edit" data-id="${escHtml(e.id)}">แก้ไข</button><button type="button" class="btn-ghost px-2 py-1 rounded text-xs text-[var(--error)] cursor-pointer ledger-del" data-id="${escHtml(e.id)}">ลบ</button></td>` : ''}
                   </tr>
-                `).join('') : `<tr><td colspan="${isReadOnly ? 8 : 9}" class="text-center py-8 text-[var(--muted-foreground)]">ไม่พบรายการที่ตรงกับเงื่อนไข</td></tr>`}
+                `).join('') : `<tr><td colspan="${isReadOnly ? 7 : 8}" class="text-center py-8 text-[var(--muted-foreground)]">ไม่พบรายการที่ตรงกับเงื่อนไข</td></tr>`}
               </tbody>
-              ${sorted.length ? `<tfoot><tr><td colspan="5">รวมทั้งหมด (${sorted.length} รายการ)</td><td class="text-right tabular-nums">${fmtBaht(tot.gross)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.net)}</td><td colspan="${isReadOnly ? 1 : 2}"></td></tr></tfoot>` : ''}
+              ${sorted.length ? `<tfoot><tr><td colspan="5">รวมทั้งหมด (${sorted.length} รายการ)</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(tot.gross)}</td><td colspan="${isReadOnly ? 1 : 2}"></td></tr></tfoot>` : ''}
             </table>
           </div>
         </section>
@@ -3657,10 +3543,10 @@
         parts.length ? 'ตัวกรองที่ใช้งาน: ' + parts.join(' • ') : 'กำลังแสดงข้อมูลทั้งหมดของหลักสูตร';
 
       const sum = summarizeList(filtered);
-      document.getElementById('filter-totals-inline').textContent = `${filtered.length} รายการ | รวม ${fmtBaht(sum.gross)} (สุทธิ ${fmtBaht(sum.net)})`;
+      document.getElementById('filter-totals-inline').textContent = `${filtered.length} รายการ | ยอดรวม ${fmtBaht(sum.gross)}`;
       document.getElementById('ledger-count-badge').textContent = String(filtered.length);
       document.getElementById('sidebar-ledger-badge').textContent = String(filtered.length);
-      document.getElementById('sidebar-net-total').textContent = fmtBaht(sum.net);
+      document.getElementById('sidebar-net-total').textContent = fmtBaht(sum.gross);
       document.getElementById('sidebar-meta-line').textContent = `${filtered.length} รายการ • ${sum.lecturers.size} อาจารย์`;
 
       const pendingCount = getRoleScopedEntries().filter((e) => e.status === 'รออนุมัติ' || e.status === 'ส่งกลับแก้ไข').length;
@@ -3703,7 +3589,6 @@
         case 'course': renderCourseView(filtered); break;
         case 'lecturer': renderLecturerView(filtered); break;
         case 'lecturer_type': renderLecturerTypeView(filtered); break;
-        case 'tax50': renderTax50View(filtered); break;
         case 'approvals': renderApprovalsView(filtered); break;
         case 'master_lecturers': renderMasterLecturersView(); break;
         case 'master_courses': renderMasterCoursesView(); break;
@@ -3821,14 +3706,10 @@
       const gross = state.entryMode === 'direct'
         ? Number(document.getElementById('entry-direct-amount').value || 0)
         : (Number(document.getElementById('entry-qty').value || 0) * Number(document.getElementById('entry-rate').value || 0));
-      const taxRate = Number(document.getElementById('entry-tax-rate').value || 0);
-      const tax = Math.round((gross * taxRate / 100) * 100) / 100;
-      const net = Math.round((gross - tax) * 100) / 100;
+      const total = Math.round(gross * 100) / 100;
 
-      document.getElementById('calc-gross-preview').textContent = fmtBaht(gross);
-      document.getElementById('calc-tax-preview').textContent = fmtBaht(tax);
-      document.getElementById('calc-net-preview').textContent = fmtBaht(net);
-      document.getElementById('calc-bahttext-preview').textContent = `(${bahtText(net)})`;
+      document.getElementById('calc-net-preview').textContent = fmtBaht(total);
+      document.getElementById('calc-bahttext-preview').textContent = `(${bahtText(total)})`;
       runLiveEntryValidation();
     }
 
@@ -3883,7 +3764,6 @@
         document.getElementById('entry-unit').value = entry.unit || 'ชั่วโมง';
         document.getElementById('entry-rate').value = entry.rate;
         document.getElementById('entry-direct-amount').value = entry.amount;
-        document.getElementById('entry-tax-rate').value = entry.taxRate ?? 5;
         document.getElementById('entry-note').value = entry.note || '';
         state.draftAttachments = structuredClone(entry.attachments || []);
       } else {
@@ -3892,7 +3772,6 @@
         document.getElementById('entry-unit').value = sug.unit;
         document.getElementById('entry-rate').value = sug.rate;
         document.getElementById('entry-direct-amount').value = '';
-        document.getElementById('entry-tax-rate').value = 5;
         document.getElementById('entry-note').value = '';
         state.draftAttachments = [];
       }
@@ -3926,12 +3805,10 @@
             <div><label class="block text-xs font-medium mb-1">สังกัด / แหล่งฝึก</label><input name="affiliation" value="${escHtml(item?.affiliation || '')}" class="input-ctrl w-full" /></div>
             <div><label class="block text-xs font-medium mb-1">อีเมล (สำหรับล็อกอินดูข้อมูลตนเอง)</label><input name="email" type="email" value="${escHtml(item?.email || '')}" class="input-ctrl w-full" /></div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div><label class="block text-xs font-medium mb-1">ภาษีเริ่มต้น (%)</label><input name="defaultTaxRate" type="number" min="0" max="35" step="0.5" value="${item?.defaultTaxRate ?? 5}" class="input-ctrl w-full tabular-nums" /></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="block text-xs font-medium mb-1">ธนาคาร</label><input name="bankName" value="${escHtml(item?.bankName || '')}" placeholder="เช่น กรุงไทย" class="input-ctrl w-full" /></div>
             <div><label class="block text-xs font-medium mb-1">เลขบัญชีธนาคาร (PDPA)</label><input name="bankAccount" value="${escHtml(item?.bankAccount || '')}" placeholder="xxx-x-xxxxx-x" class="input-ctrl w-full" /></div>
           </div>
-          <div><label class="block text-xs font-medium mb-1">เลขประจำตัวผู้เสียภาษี 13 หลัก (PDPA — ใช้สรุป 50 ทวิ)</label><input name="taxId" value="${escHtml(item?.taxId || '')}" placeholder="x-xxxx-xxxxx-xx-x" class="input-ctrl w-full" /></div>
           <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
             <button type="button" id="btn-cancel-master" class="btn-ghost px-4 py-2 rounded-lg text-xs cursor-pointer">ยกเลิก</button>
             <button type="submit" class="btn-primary px-5 py-2 rounded-lg text-xs font-semibold cursor-pointer">บันทึกทะเบียนอาจารย์</button>
@@ -3961,7 +3838,7 @@
     }
 
     // =========================================================================
-    // Detail Modal + 4 Official Thai Government Print/PDF Templates
+    // Detail Modal + 3 Official Thai Government Print/PDF Templates
     // =========================================================================
     function openDetailModal(title, subtitle, items, lecturerObj = null) {
       state.currentDetailPayload = { title, subtitle, items, lecturerObj };
@@ -3972,10 +3849,9 @@
       document.getElementById('btn-print-receipt-pdf').classList.toggle('hidden', !lecturerObj);
 
       document.getElementById('modal-detail-kpis').innerHTML = `
-        <div class="panel-soft p-3"><div class="text-xs text-[var(--muted-foreground)]">ยอดรวมก่อนภาษี</div><div class="text-base font-bold tabular-nums mt-0.5">${fmtBaht(sum.gross)}</div></div>
-        <div class="panel-soft p-3"><div class="text-xs text-[var(--muted-foreground)]">ภาษีหัก ณ ที่จ่าย</div><div class="text-base font-bold tabular-nums mt-0.5 text-[var(--warning)]">${fmtBaht(sum.tax)}</div></div>
-        <div class="panel-soft p-3"><div class="text-xs text-[var(--muted-foreground)]">ยอดรับสุทธิ</div><div class="text-base font-bold tabular-nums mt-0.5 text-[var(--success)]">${fmtBaht(sum.net)}</div><div class="text-xs text-[var(--muted-foreground)] truncate">(${escHtml(bahtText(sum.net))})</div></div>
-        <div class="panel-soft p-3"><div class="text-xs text-[var(--muted-foreground)]">รายการ / ชม.สอน</div><div class="text-base font-bold tabular-nums mt-0.5">${sum.count} รายการ / ${fmtNum(sum.hours, 1)} ชม.</div></div>
+        <div class="panel-soft p-3 sm:col-span-2"><div class="text-xs text-[var(--muted-foreground)]">ยอดค่าตอบแทนรวม</div><div class="text-base font-bold tabular-nums mt-0.5 text-[var(--success)]">${fmtBaht(sum.gross)}</div><div class="text-xs text-[var(--muted-foreground)] truncate">(${escHtml(bahtText(sum.gross))})</div></div>
+        <div class="panel-soft p-3"><div class="text-xs text-[var(--muted-foreground)]">จำนวนรายการ</div><div class="text-base font-bold tabular-nums mt-0.5">${sum.count} รายการ</div></div>
+        <div class="panel-soft p-3"><div class="text-xs text-[var(--muted-foreground)]">ชั่วโมงสอนรวม</div><div class="text-base font-bold tabular-nums mt-0.5">${fmtNum(sum.hours, 1)} ชม.</div></div>
       `;
 
       const sorted = [...items].sort((a, b) => (a.academicYear + a.semester + a.courseCode).localeCompare(b.academicYear + b.semester + b.courseCode, 'th'));
@@ -3986,8 +3862,7 @@
           <td><div class="whitespace-nowrap font-medium">${escHtml(fullLecturer(e))}</div><div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.lecturerType)}</div></td>
           <td><div>${categoryBadgeHtml(e.category)}</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escHtml(e.subType)}</div></td>
           <td class="text-right tabular-nums text-xs text-[var(--muted-foreground)] whitespace-nowrap">${e.calcMode === 'direct' ? 'ยอดตรง' : `${fmtNum(e.quantity, e.quantity % 1 ? 1 : 0)} ${escHtml(e.unit)} × ${fmtNum(e.rate)}`}</td>
-          <td class="text-right tabular-nums font-semibold">${fmtBaht(e.amount)}</td>
-          <td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(calcNet(e))}</td>
+          <td class="text-right tabular-nums font-semibold text-[var(--success)]">${fmtBaht(e.amount)}</td>
           <td>
             <div>${statusBadgeHtml(e.status)}</div>
             ${(e.attachments && e.attachments.length) ? `<div class="text-xs text-[var(--link)] mt-0.5">📎 ${e.attachments.length} ไฟล์</div>` : ''}
@@ -3995,7 +3870,7 @@
         </tr>
       `).join('');
 
-      document.getElementById('modal-detail-tfoot').innerHTML = `<tr><td colspan="5">รวมทั้งสิ้น (${items.length} รายการ) — ${escHtml(bahtText(sum.net))}</td><td class="text-right tabular-nums">${fmtBaht(sum.gross)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(sum.net)}</td><td></td></tr>`;
+      document.getElementById('modal-detail-tfoot').innerHTML = `<tr><td colspan="5">รวมทั้งสิ้น (${items.length} รายการ) — ${escHtml(bahtText(sum.gross))}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(sum.gross)}</td><td></td></tr>`;
       document.getElementById('modal-detail').classList.remove('hidden');
     }
 
@@ -4022,7 +3897,7 @@
             <tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td style="text-align:${headers[i]?.align || 'left'}">${escHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
             ${footerRow ? `<tfoot><tr>${footerRow.map((c, i) => `<td style="text-align:${headers[i]?.align || 'left'}">${escHtml(c)}</td>`).join('')}</tr></tfoot>` : ''}
           </table>
-          ${grandNetAmount !== null ? `<div style="margin-top:8px;font-size:12px;font-weight:700;text-align:right;">ยอดเงินสุทธิ (ตัวอักษร): (${escHtml(bahtText(grandNetAmount))})</div>` : ''}
+          ${grandNetAmount !== null ? `<div style="margin-top:8px;font-size:12px;font-weight:700;text-align:right;">ยอดเงินรวม (ตัวอักษร): (${escHtml(bahtText(grandNetAmount))})</div>` : ''}
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;text-align:center;font-size:11px;">
             <div><div style="margin-bottom:26px;">ลงชื่อ ......................................................</div><div>(......................................................)</div><div style="margin-top:3px;font-weight:600;">เจ้าหน้าที่หลักสูตร / ผู้จัดทำรายงาน</div><div>วันที่ ........ / ................ / ............</div></div>
             <div><div style="margin-bottom:26px;">ลงชื่อ ......................................................</div><div>(......................................................)</div><div style="margin-top:3px;font-weight:600;">ประธานกรรมการบริหารหลักสูตร</div><div>วันที่ ........ / ................ / ............</div></div>
@@ -4054,15 +3929,14 @@
           <p style="font-size:12px;text-indent:36px;margin:0 0 10px 0;">
             ตามที่ ${escHtml(state.settings.programName)} ได้ดำเนินการจัดการเรียนการสอน การนิเทศแหล่งฝึกปฏิบัติการพยาบาล การเป็นที่ปรึกษาวิทยานิพนธ์/สารนิพนธ์ และงานบริหารหลักสูตร (${escHtml(scope)}) เรียบร้อยแล้วนั้น
             ในการนี้ หลักสูตรฯ จึงใคร่ขออนุมัติเบิกจ่ายค่าตอบแทนให้แก่อาจารย์จำนวน <strong>${byLec.length} ท่าน</strong> รวม <strong>${list.length} รายการ</strong>
-            เป็นจำนวนเงินรวมก่อนหักภาษี <strong>${fmtBaht(sum.gross)}</strong> (${escHtml(bahtText(sum.gross))})
-            หักภาษี ณ ที่จ่าย <strong>${fmtBaht(sum.tax)}</strong> คงเหลือยอดจ่ายสุทธิ <strong>${fmtBaht(sum.net)}</strong> (${escHtml(bahtText(sum.net))}) ดังรายละเอียดต่อไปนี้
+            เป็นจำนวนเงินรวมทั้งสิ้น <strong>${fmtBaht(sum.gross)}</strong> (${escHtml(bahtText(sum.gross))}) ดังรายละเอียดต่อไปนี้
           </p>
           <table>
-            <thead><tr><th style="text-align:center">ที่</th><th>ชื่อ-นามสกุลอาจารย์</th><th>ประเภทอาจารย์</th><th style="text-align:right">รายการ</th><th style="text-align:right">ยอดก่อนภาษี (บาท)</th><th style="text-align:right">ภาษี (บาท)</th><th style="text-align:right">ยอดรับสุทธิ (บาท)</th></tr></thead>
+            <thead><tr><th style="text-align:center">ที่</th><th>ชื่อ-นามสกุลอาจารย์</th><th>ประเภทอาจารย์</th><th style="text-align:right">รายการ</th><th style="text-align:right">จำนวนเงิน (บาท)</th></tr></thead>
             <tbody>
-              ${byLec.map((l, i) => `<tr><td style="text-align:center">${i + 1}</td><td>${escHtml(l.fullName)}</td><td>${escHtml(l.lecturerTypesText)}</td><td style="text-align:right">${l.count}</td><td style="text-align:right">${fmtNum(l.gross, 2)}</td><td style="text-align:right">${fmtNum(l.tax, 2)}</td><td style="text-align:right">${fmtNum(l.net, 2)}</td></tr>`).join('')}
+              ${byLec.map((l, i) => `<tr><td style="text-align:center">${i + 1}</td><td>${escHtml(l.fullName)}</td><td>${escHtml(l.lecturerTypesText)}</td><td style="text-align:right">${l.count}</td><td style="text-align:right">${fmtNum(l.gross, 2)}</td></tr>`).join('')}
             </tbody>
-            <tfoot><tr><td colspan="4">รวมทั้งสิ้น (${escHtml(bahtText(sum.net))})</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td><td style="text-align:right">${fmtNum(sum.tax, 2)}</td><td style="text-align:right">${fmtNum(sum.net, 2)}</td></tr></tfoot>
+            <tfoot><tr><td colspan="4">รวมทั้งสิ้น (${escHtml(bahtText(sum.gross))})</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
           </table>
           <p style="font-size:12px;text-indent:36px;margin:12px 0;">จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติเบิกจ่ายต่อไปด้วย จักเป็นพระคุณยิ่ง</p>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px;text-align:center;font-size:11px;">
@@ -4072,7 +3946,7 @@
           </div>
         </div>
       `;
-      recordAudit('PRINT_MEMO', 'report', 'memo', `พิมพ์บันทึกข้อความขออนุมัติเบิกจ่าย ${list.length} รายการ (${fmtBaht(sum.net)})`);
+      recordAudit('PRINT_MEMO', 'report', 'memo', `พิมพ์บันทึกข้อความขออนุมัติเบิกจ่าย ${list.length} รายการ (${fmtBaht(sum.gross)})`);
       window.print();
     }
 
@@ -4091,16 +3965,15 @@
             <div><strong>วันที่:</strong> ${escHtml(today)}</div>
           </div>
           <div style="font-size:11.5px;margin-bottom:8px;">
-            เลขประจำตัวผู้เสียภาษี: ${escHtml(maskSensitive(m.taxId, 'tax'))} &nbsp;|&nbsp;
             บัญชีรับโอน: ${escHtml(m.bankName || '-')} ${escHtml(maskSensitive(m.bankAccount, 'bank'))}
           </div>
           <div style="font-size:12px;margin-bottom:8px;">ได้รับเงินจาก <strong>${escHtml(state.settings.facultyName)}</strong> ดังรายการต่อไปนี้:</div>
           <table>
-            <thead><tr><th style="text-align:center">ที่</th><th>ปี/ภาค</th><th>รายวิชา / รายละเอียดค่าตอบแทน</th><th>ประเภทอาจารย์</th><th style="text-align:right">การคำนวณ</th><th style="text-align:right">จำนวนเงิน (บาท)</th><th style="text-align:right">ภาษี (บาท)</th><th style="text-align:right">สุทธิ (บาท)</th></tr></thead>
+            <thead><tr><th style="text-align:center">ที่</th><th>ปี/ภาค</th><th>รายวิชา / รายละเอียดค่าตอบแทน</th><th>ประเภทอาจารย์</th><th style="text-align:right">การคำนวณ</th><th style="text-align:right">จำนวนเงิน (บาท)</th></tr></thead>
             <tbody>
-              ${items.map((e, i) => `<tr><td style="text-align:center">${i + 1}</td><td>${escHtml(e.academicYear)}/${escHtml(e.semester)}</td><td>${escHtml(e.courseCode)} ${escHtml(e.courseName)} (${escHtml(e.subType)})</td><td>${escHtml(e.lecturerType)}</td><td style="text-align:right">${e.calcMode === 'direct' ? 'ยอดตรง' : `${e.quantity} ${e.unit} × ${fmtNum(e.rate)}`}</td><td style="text-align:right">${fmtNum(e.amount, 2)}</td><td style="text-align:right">${fmtNum(calcTax(e), 2)}</td><td style="text-align:right">${fmtNum(calcNet(e), 2)}</td></tr>`).join('')}
+              ${items.map((e, i) => `<tr><td style="text-align:center">${i + 1}</td><td>${escHtml(e.academicYear)}/${escHtml(e.semester)}</td><td>${escHtml(e.courseCode)} ${escHtml(e.courseName)} (${escHtml(e.subType)})</td><td>${escHtml(e.lecturerType)}</td><td style="text-align:right">${e.calcMode === 'direct' ? 'ยอดตรง' : `${e.quantity} ${e.unit} × ${fmtNum(e.rate)}`}</td><td style="text-align:right">${fmtNum(e.amount, 2)}</td></tr>`).join('')}
             </tbody>
-            <tfoot><tr><td colspan="5">รวมจำนวนเงินรับสุทธิ (${escHtml(bahtText(sum.net))})</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td><td style="text-align:right">${fmtNum(sum.tax, 2)}</td><td style="text-align:right">${fmtNum(sum.net, 2)}</td></tr></tfoot>
+            <tfoot><tr><td colspan="5">รวมเป็นเงินทั้งสิ้น (${escHtml(bahtText(sum.gross))})</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
           </table>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px;text-align:center;font-size:12px;">
             <div><div style="margin-bottom:28px;">ลงชื่อ ...................................................... ผู้รับเงิน</div><div>(${escHtml(lecturerObj.fullName)})</div><div>วันที่ ........ / ................ / ............</div></div>
@@ -4108,34 +3981,7 @@
           </div>
         </div>
       `;
-      recordAudit('PRINT_RECEIPT', 'lecturer', lecturerObj.fullName, `พิมพ์ใบสำคัญรับเงิน ${lecturerObj.fullName} สุทธิ ${fmtBaht(sum.net)}`);
-      window.print();
-    }
-
-    // Template 4: 50 Tawi Tax Summary Printout
-    function print50TawiCertificate(row) {
-      const today = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
-      const sheet = document.getElementById('print-sheet');
-      sheet.innerHTML = `
-        <div style="font-family:'Sarabun', sans-serif; line-height:1.6; color:#111827;">
-          <div style="text-align:center;font-size:16px;font-weight:700;">เอกสารสรุปข้อมูลเงินได้และภาษีหัก ณ ที่จ่าย (ประกอบหนังสือรับรอง 50 ทวิ)</div>
-          <div style="text-align:center;font-size:12px;margin-bottom:12px;">ประจำปีภาษี พ.ศ. ${escHtml(row.calYearBE)} • ${escHtml(state.settings.programName)} ${escHtml(state.settings.facultyName)}</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;border:1px solid #9ca3af;padding:8px;margin-bottom:10px;">
-            <div><strong>ผู้มีเงินได้:</strong> ${escHtml(row.fullName)}</div>
-            <div><strong>เลขประจำตัวผู้เสียภาษี:</strong> ${escHtml(maskSensitive(row.taxId, 'tax'))}</div>
-            <div><strong>สังกัด:</strong> ${escHtml(row.affiliation || '-')}</div>
-            <div><strong>วันที่ออกสรุป:</strong> ${escHtml(today)}</div>
-          </div>
-          <table>
-            <thead><tr><th>วันที่จ่าย</th><th>ปี/ภาค</th><th>รายวิชา / รายละเอียด</th><th>ประเภทอาจารย์</th><th style="text-align:right">เงินได้พึงประเมิน (บาท)</th><th style="text-align:right">ภาษีหัก ณ ที่จ่าย (บาท)</th><th style="text-align:right">รับสุทธิ (บาท)</th></tr></thead>
-            <tbody>
-              ${row.items.map((e) => `<tr><td>${escHtml(fmtThaiDate(e.paymentDate))}</td><td>${escHtml(e.academicYear)}/${escHtml(e.semester)}</td><td>${escHtml(e.courseCode)} ${escHtml(e.courseName)} (${escHtml(e.subType)})</td><td>${escHtml(e.lecturerType)}</td><td style="text-align:right">${fmtNum(e.amount, 2)}</td><td style="text-align:right">${fmtNum(calcTax(e), 2)}</td><td style="text-align:right">${fmtNum(calcNet(e), 2)}</td></tr>`).join('')}
-            </tbody>
-            <tfoot><tr><td colspan="4">รวมปีภาษี พ.ศ. ${escHtml(row.calYearBE)} (ภาษีรวม: ${escHtml(bahtText(row.tax))})</td><td style="text-align:right">${fmtNum(row.gross, 2)}</td><td style="text-align:right">${fmtNum(row.tax, 2)}</td><td style="text-align:right">${fmtNum(row.net, 2)}</td></tr></tfoot>
-          </table>
-        </div>
-      `;
-      recordAudit('PRINT_50TAWI', 'tax50', row.key, `พิมพ์สรุป 50 ทวิ ปี ${row.calYearBE} ของ ${row.fullName}`);
+      recordAudit('PRINT_RECEIPT', 'lecturer', lecturerObj.fullName, `พิมพ์ใบสำคัญรับเงิน ${lecturerObj.fullName} จำนวน ${fmtBaht(sum.gross)}`);
       window.print();
     }
 
@@ -4144,25 +3990,25 @@
       if (state.activeTab === 'year') {
         const rows = aggregateByYear(filtered);
         return {
-          name: 'รายงานค่าตอบแทน_รายปีการศึกษา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายปีการศึกษา', grandNet: tot.net,
-          headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาค', align: 'right' }, { label: 'วิชา', align: 'right' }, { label: 'อาจารย์', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมก่อนภาษี', align: 'right' }, { label: 'งบประมาณ', align: 'right' }, { label: 'ยอดสุทธิ', align: 'right' }],
-          rows: rows.map((r) => [r.year, r.semesters.size, r.courses.size, r.lecturers.size, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2), r.budget ? r.budget.toFixed(2) : '-', r.net.toFixed(2)]),
-          footer: ['รวมทั้งหมด', tot.semesters.size, tot.courses.size, tot.lecturers.size, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2), '', tot.net.toFixed(2)]
+          name: 'รายงานค่าตอบแทน_รายปีการศึกษา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายปีการศึกษา', grandNet: tot.gross,
+          headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาค', align: 'right' }, { label: 'วิชา', align: 'right' }, { label: 'อาจารย์', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }, { label: 'งบประมาณ', align: 'right' }],
+          rows: rows.map((r) => [r.year, r.semesters.size, r.courses.size, r.lecturers.size, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2), r.budget ? r.budget.toFixed(2) : '-']),
+          footer: ['รวมทั้งหมด', tot.semesters.size, tot.courses.size, tot.lecturers.size, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2), '']
         };
       }
       if (state.activeTab === 'semester') {
         const rows = aggregateBySemester(filtered);
         return {
-          name: 'รายงานค่าตอบแทน_รายภาคการศึกษา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายภาคการศึกษา', grandNet: tot.net,
-          headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาคการศึกษา' }, { label: 'วิชา', align: 'right' }, { label: 'อาจารย์', align: 'right' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมก่อนภาษี', align: 'right' }, { label: 'ยอดสุทธิ', align: 'right' }],
-          rows: rows.map((r) => [r.academicYear, SEMESTER_LABELS[r.semester] || r.semester, r.courses.size, r.lecturers.size, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2), r.net.toFixed(2)]),
-          footer: ['รวมทั้งหมด', rows.length + ' ภาค', tot.courses.size, tot.lecturers.size, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2), tot.net.toFixed(2)]
+          name: 'รายงานค่าตอบแทน_รายภาคการศึกษา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายภาคการศึกษา', grandNet: tot.gross,
+          headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาคการศึกษา' }, { label: 'วิชา', align: 'right' }, { label: 'อาจารย์', align: 'right' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
+          rows: rows.map((r) => [r.academicYear, SEMESTER_LABELS[r.semester] || r.semester, r.courses.size, r.lecturers.size, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2)]),
+          footer: ['รวมทั้งหมด', rows.length + ' ภาค', tot.courses.size, tot.lecturers.size, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2)]
         };
       }
       if (state.activeTab === 'course') {
         const rows = aggregateByCourse(filtered);
         return {
-          name: 'รายงานค่าตอบแทน_รายวิชา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายวิชา (แยกตามปีและภาคการศึกษา)', grandNet: tot.net,
+          name: 'รายงานค่าตอบแทน_รายวิชา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายวิชา (แยกตามปีและภาคการศึกษา)', grandNet: tot.gross,
           headers: [{ label: 'ปี/ภาคการศึกษา' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา/กิจกรรม' }, { label: 'รายชื่ออาจารย์' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
           rows: rows.map((r) => [r.termLabel, r.courseCode, r.courseName, Array.from(r.lecturers).join(', '), r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), (r.byCat.exam_committee + r.byCat.direct).toFixed(2), r.gross.toFixed(2)]),
           footer: ['รวมทั้งหมด', rows.length + ' รอบวิชา', '', '', tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), (tot.byCat.exam_committee + tot.byCat.direct).toFixed(2), tot.gross.toFixed(2)]
@@ -4171,36 +4017,26 @@
       if (state.activeTab === 'lecturer') {
         const rows = aggregateByLecturer(filtered);
         return {
-          name: 'รายงานค่าตอบแทน_รายบุคคล', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายบุคคล', grandNet: tot.net,
-          headers: [{ label: 'ชื่อ-นามสกุลอาจารย์' }, { label: 'ประเภทอาจารย์' }, { label: 'วิชา', align: 'right' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมก่อนภาษี', align: 'right' }, { label: 'ภาษี', align: 'right' }, { label: 'ยอดรับสุทธิ', align: 'right' }],
-          rows: rows.map((r) => [r.fullName, r.lecturerTypesText, r.courses.size, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2), r.tax.toFixed(2), r.net.toFixed(2)]),
-          footer: ['รวมทั้งหมด', rows.length + ' ท่าน', tot.courses.size, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2), tot.tax.toFixed(2), tot.net.toFixed(2)]
+          name: 'รายงานค่าตอบแทน_รายบุคคล', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายบุคคล', grandNet: tot.gross,
+          headers: [{ label: 'ชื่อ-นามสกุลอาจารย์' }, { label: 'ประเภทอาจารย์' }, { label: 'วิชา', align: 'right' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
+          rows: rows.map((r) => [r.fullName, r.lecturerTypesText, r.courses.size, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2)]),
+          footer: ['รวมทั้งหมด', rows.length + ' ท่าน', tot.courses.size, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2)]
         };
       }
       if (state.activeTab === 'lecturer_type') {
         const rows = aggregateByLecturerType(filtered);
         return {
-          name: 'รายงานค่าตอบแทน_ตามประเภทอาจารย์', title: 'รายงานสรุปผลค่าตอบแทน แบ่งตามประเภทอาจารย์ (10 ประเภท)', grandNet: tot.net,
-          headers: [{ label: 'ลำดับ', align: 'right' }, { label: 'ประเภทอาจารย์' }, { label: 'อาจารย์', align: 'right' }, { label: 'รายการ', align: 'right' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมก่อนภาษี', align: 'right' }, { label: 'ยอดรับสุทธิ', align: 'right' }],
-          rows: rows.map((r) => [r.order <= 10 ? r.order : '-', r.lecturerType, r.lecturers.size, r.count, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2), r.net.toFixed(2)]),
-          footer: ['', 'รวมทั้งหมด', tot.lecturers.size, tot.count, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2), tot.net.toFixed(2)]
-        };
-      }
-      if (state.activeTab === 'tax50') {
-        const { rows } = aggregateTax50Tawi(filtered, state.tax50Year);
-        const g = rows.reduce((s, r) => s + r.gross, 0), t = rows.reduce((s, r) => s + r.tax, 0), n = rows.reduce((s, r) => s + r.net, 0);
-        return {
-          name: 'สรุปภาษี50ทวิ_พยม', title: 'สรุปเงินได้และภาษีหัก ณ ที่จ่าย (ประกอบ 50 ทวิ) รายปีปฏิทิน', grandNet: n,
-          headers: [{ label: 'ปีภาษี (พ.ศ.)' }, { label: 'ผู้มีเงินได้' }, { label: 'เลขประจำตัวผู้เสียภาษี' }, { label: 'จำนวนครั้ง', align: 'right' }, { label: 'เงินได้รวม', align: 'right' }, { label: 'ภาษีหัก ณ ที่จ่าย', align: 'right' }, { label: 'ยอดรับสุทธิ', align: 'right' }],
-          rows: rows.map((r) => [r.calYearBE, r.fullName, maskSensitive(r.taxId, 'tax'), r.count, r.gross.toFixed(2), r.tax.toFixed(2), r.net.toFixed(2)]),
-          footer: ['รวมทั้งหมด', rows.length + ' รายการ', '', '', g.toFixed(2), t.toFixed(2), n.toFixed(2)]
+          name: 'รายงานค่าตอบแทน_ตามประเภทอาจารย์', title: 'รายงานสรุปผลค่าตอบแทน แบ่งตามประเภทอาจารย์ (10 ประเภท)', grandNet: tot.gross,
+          headers: [{ label: 'ลำดับ', align: 'right' }, { label: 'ประเภทอาจารย์' }, { label: 'อาจารย์', align: 'right' }, { label: 'รายการ', align: 'right' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
+          rows: rows.map((r) => [r.order <= 10 ? r.order : '-', r.lecturerType, r.lecturers.size, r.count, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2)]),
+          footer: ['', 'รวมทั้งหมด', tot.lecturers.size, tot.count, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2)]
         };
       }
       return {
-        name: 'รายงานค่าตอบแทน_รายการทั้งหมด', title: 'รายงานรายละเอียดค่าตอบแทนอาจารย์ทั้งหมด', grandNet: tot.net,
-        headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาค' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา' }, { label: 'อาจารย์' }, { label: 'ประเภทอาจารย์' }, { label: 'ประเภทค่าตอบแทน' }, { label: 'รายละเอียด' }, { label: 'จำนวน', align: 'right' }, { label: 'หน่วย' }, { label: 'อัตรา', align: 'right' }, { label: 'จำนวนเงิน', align: 'right' }, { label: 'ภาษี(%)', align: 'right' }, { label: 'สุทธิ', align: 'right' }, { label: 'วันที่จ่าย' }, { label: 'สถานะ' }],
-        rows: filtered.map((e) => [e.academicYear, e.semester, e.courseCode, e.courseName, fullLecturer(e), e.lecturerType, CATEGORIES[e.category]?.label || e.category, e.subType, e.quantity, e.unit, e.rate, Number(e.amount).toFixed(2), e.taxRate, calcNet(e).toFixed(2), e.paymentDate || '', e.status]),
-        footer: ['รวมทั้งหมด', filtered.length + ' รายการ', '', '', '', '', '', '', '', '', '', tot.gross.toFixed(2), '', tot.net.toFixed(2), '', '']
+        name: 'รายงานค่าตอบแทน_รายการทั้งหมด', title: 'รายงานรายละเอียดค่าตอบแทนอาจารย์ทั้งหมด', grandNet: tot.gross,
+        headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาค' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา' }, { label: 'อาจารย์' }, { label: 'ประเภทอาจารย์' }, { label: 'ประเภทค่าตอบแทน' }, { label: 'รายละเอียด' }, { label: 'จำนวน', align: 'right' }, { label: 'หน่วย' }, { label: 'อัตรา', align: 'right' }, { label: 'จำนวนเงิน', align: 'right' }, { label: 'วันที่จ่าย' }, { label: 'สถานะ' }],
+        rows: filtered.map((e) => [e.academicYear, e.semester, e.courseCode, e.courseName, fullLecturer(e), e.lecturerType, CATEGORIES[e.category]?.label || e.category, e.subType, e.quantity, e.unit, e.rate, Number(e.amount).toFixed(2), e.paymentDate || '', e.status]),
+        footer: ['รวมทั้งหมด', filtered.length + ' รายการ', '', '', '', '', '', '', '', '', '', tot.gross.toFixed(2), '', '']
       };
     }
 
@@ -4272,21 +4108,19 @@
       const byCourse = aggregateByCourse(filtered);
       const byLec = aggregateByLecturer(filtered);
       const byLecType = aggregateByLecturerType(filtered);
-      const { rows: tax50 } = aggregateTax50Tawi(filtered, state.tax50Year);
 
       const blob = generateXlsxBlob([
-        { name: 'สรุปรายปีการศึกษา', headers: ['ปีการศึกษา', 'ภาค', 'วิชา', 'อาจารย์', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'งบประมาณ', 'คงเหลือ', 'ยอดสุทธิ'], rows: byYear.map((r) => [r.year, r.semesters.size, r.courses.size, r.lecturers.size, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.budget, r.remaining ?? 0, r.net]), colWidths: [13, 8, 8, 10, 14, 15, 15, 14, 15, 15, 15, 15] },
-        { name: 'สรุปรายภาคการศึกษา', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'วิชา', 'อาจารย์', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'ยอดรับสุทธิ'], rows: bySem.map((r) => [r.academicYear, SEMESTER_LABELS[r.semester] || r.semester, r.courses.size, r.lecturers.size, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.net]), colWidths: [12, 14, 9, 10, 11, 14, 15, 15, 14, 15, 15] },
+        { name: 'สรุปรายปีการศึกษา', headers: ['ปีการศึกษา', 'ภาค', 'วิชา', 'อาจารย์', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด', 'งบประมาณ', 'คงเหลือ'], rows: byYear.map((r) => [r.year, r.semesters.size, r.courses.size, r.lecturers.size, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.budget, r.remaining ?? 0]), colWidths: [13, 8, 8, 10, 14, 15, 15, 14, 15, 15, 15] },
+        { name: 'สรุปรายภาคการศึกษา', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'วิชา', 'อาจารย์', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด'], rows: bySem.map((r) => [r.academicYear, SEMESTER_LABELS[r.semester] || r.semester, r.courses.size, r.lecturers.size, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross]), colWidths: [12, 14, 9, 10, 11, 14, 15, 15, 14, 15] },
         { name: 'สรุปรายวิชา', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา/กิจกรรม', 'รายชื่ออาจารย์', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด'], rows: byCourse.map((r) => [r.academicYear, SEMESTER_LABELS[r.semester] || r.semester, r.courseCode, r.courseName, Array.from(r.lecturers).join(', '), r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross]), colWidths: [12, 14, 14, 34, 34, 11, 14, 15, 15, 14, 15] },
-        { name: 'สรุปรายบุคคล', headers: ['ชื่อ-นามสกุลอาจารย์', 'ประเภทอาจารย์', 'วิชา', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'ภาษี', 'ยอดรับสุทธิ'], rows: byLec.map((r) => [r.fullName, r.lecturerTypesText, r.courses.size, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.tax, r.net]), colWidths: [28, 36, 9, 11, 14, 15, 15, 14, 15, 14, 15] },
-        { name: 'สรุปตามประเภทอาจารย์', headers: ['ลำดับ', 'ประเภทอาจารย์', 'อาจารย์', 'รายการ', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'ภาษี', 'ยอดรับสุทธิ'], rows: byLecType.map((r) => [r.order <= 10 ? r.order : '-', r.lecturerType, r.lecturers.size, r.count, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.tax, r.net]), colWidths: [8, 42, 10, 10, 11, 14, 15, 15, 14, 15, 14, 15] },
-        { name: 'สรุปภาษี50ทวิ', headers: ['ปีภาษี (พ.ศ.)', 'ผู้มีเงินได้', 'เลขประจำตัวผู้เสียภาษี', 'จำนวนครั้ง', 'เงินได้พึงประเมินรวม', 'ภาษีหัก ณ ที่จ่ายรวม', 'ยอดรับสุทธิ'], rows: tax50.map((r) => [r.calYearBE, r.fullName, maskSensitive(r.taxId, 'tax'), r.count, r.gross, r.tax, r.net]), colWidths: [14, 28, 22, 11, 18, 18, 16] },
-        { name: 'รายการละเอียด', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา', 'ตำแหน่งวิชาการ', 'ชื่ออาจารย์', 'ประเภทอาจารย์', 'ประเภทค่าตอบแทน', 'รายละเอียด', 'จำนวน', 'หน่วย', 'อัตรา', 'จำนวนเงิน', 'ภาษี(%)', 'ยอดสุทธิ', 'วันที่จ่าย', 'สถานะ', 'หมายเหตุ'], rows: filtered.map((e) => [e.academicYear, e.semester, e.courseCode, e.courseName, e.academicRank, e.lecturerName, e.lecturerType, CATEGORIES[e.category]?.label || e.category, e.subType, Number(e.quantity), e.unit, Number(e.rate), Number(e.amount), Number(e.taxRate), calcNet(e), e.paymentDate || '', e.status, e.note || '']), colWidths: [11, 10, 11, 28, 12, 22, 34, 16, 26, 9, 10, 12, 14, 9, 14, 12, 12, 24] }
+        { name: 'สรุปรายบุคคล', headers: ['ชื่อ-นามสกุลอาจารย์', 'ประเภทอาจารย์', 'วิชา', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด'], rows: byLec.map((r) => [r.fullName, r.lecturerTypesText, r.courses.size, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross]), colWidths: [28, 36, 9, 11, 14, 15, 15, 14, 15] },
+        { name: 'สรุปตามประเภทอาจารย์', headers: ['ลำดับ', 'ประเภทอาจารย์', 'อาจารย์', 'รายการ', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด'], rows: byLecType.map((r) => [r.order <= 10 ? r.order : '-', r.lecturerType, r.lecturers.size, r.count, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross]), colWidths: [8, 42, 10, 10, 11, 14, 15, 15, 14, 15] },
+        { name: 'รายการละเอียด', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา', 'ตำแหน่งวิชาการ', 'ชื่ออาจารย์', 'ประเภทอาจารย์', 'ประเภทค่าตอบแทน', 'รายละเอียด', 'จำนวน', 'หน่วย', 'อัตรา', 'จำนวนเงิน', 'วันที่จ่าย', 'สถานะ', 'หมายเหตุ'], rows: filtered.map((e) => [e.academicYear, e.semester, e.courseCode, e.courseName, e.academicRank, e.lecturerName, e.lecturerType, CATEGORIES[e.category]?.label || e.category, e.subType, Number(e.quantity), e.unit, Number(e.rate), Number(e.amount), e.paymentDate || '', e.status, e.note || '']), colWidths: [11, 10, 11, 28, 12, 22, 34, 16, 26, 9, 10, 12, 14, 12, 12, 24] }
       ]);
       const stamp = new Date().toISOString().slice(0, 10);
       triggerDownload(blob, `รายงานค่าตอบแทนการสอน_พยม_${stamp}.xlsx`);
-      recordAudit('EXPORT_XLSX', 'report', 'xlsx', `ส่งออก Excel 7 ชีต (${filtered.length} รายการ)`);
-      showToast('ส่งออกไฟล์ Excel (.xlsx) ครบ 7 ชีตเรียบร้อยแล้ว');
+      recordAudit('EXPORT_XLSX', 'report', 'xlsx', `ส่งออก Excel 6 ชีต (${filtered.length} รายการ)`);
+      showToast('ส่งออกไฟล์ Excel (.xlsx) ครบ 6 ชีตเรียบร้อยแล้ว');
     }
 
     function exportCurrentViewCsv() {
@@ -4381,7 +4215,7 @@
       const iYear = fc(['ปีการศึกษา', 'year']), iSem = fc(['ภาคการศึกษา', 'ภาค', 'semester']), iCode = fc(['รหัสวิชา', 'code']), iCName = fc(['ชื่อวิชา', 'ชื่อรายวิชา', 'course']),
         iRank = fc(['ตำแหน่ง', 'rank']), iLec = fc(['ชื่ออาจารย์', 'อาจารย์', 'lecturer']), iLType = fc(['ประเภทอาจารย์', 'lecturer_type']),
         iCat = fc(['ประเภทค่าตอบแทน', 'category']), iSub = fc(['รายละเอียด', 'subtype']), iQty = fc(['จำนวน', 'qty']), iUnit = fc(['หน่วย', 'unit']),
-        iRate = fc(['อัตรา', 'rate']), iAmt = fc(['จำนวนเงิน', 'ยอดเงิน', 'amount']), iTax = fc(['ภาษี', 'tax']), iDate = fc(['วันที่จ่าย', 'payment']),
+        iRate = fc(['อัตรา', 'rate']), iAmt = fc(['จำนวนเงิน', 'ยอดเงิน', 'amount']), iDate = fc(['วันที่จ่าย', 'payment']),
         iStatus = fc(['สถานะ', 'status']), iNote = fc(['หมายเหตุ', 'note']);
 
       const result = [];
@@ -4408,7 +4242,7 @@
           id: 'imp_' + Date.now() + '_' + i, academicYear: year, semester: sem, courseCode: get(iCode, '-'), courseName: get(iCName, 'ไม่ระบุรายวิชา'),
           academicRank: rank, lecturerName: lecName, lecturerEmail: master?.email || '', lecturerType: get(iLType, 'อาจารย์ผู้สอน'),
           category: cat, subType: get(iSub, SUBTYPES_BY_CATEGORY[cat][0].value), calcMode, quantity: qty, unit: get(iUnit, cat === 'teaching' ? 'ชั่วโมง' : 'รายการ'),
-          rate: calcMode === 'direct' ? amt : rate, amount: amt, taxRate: parseFloat(get(iTax, '0').replace(/,/g, '')) || 0,
+          rate: calcMode === 'direct' ? amt : rate, amount: amt, taxRate: 0,
           paymentDate: get(iDate, ''), status, approvalNote: '', approvedBy: '', attachments: [], note: get(iNote, '')
         });
       }
@@ -4416,15 +4250,15 @@
     }
 
     function downloadTemplate(format) {
-      const headers = ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา', 'ตำแหน่งวิชาการ', 'ชื่ออาจารย์', 'ประเภทอาจารย์', 'ประเภทค่าตอบแทน', 'รายละเอียด', 'จำนวน', 'หน่วย', 'อัตรา', 'จำนวนเงิน', 'ภาษี(%)', 'วันที่จ่าย', 'สถานะ', 'หมายเหตุ'];
+      const headers = ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา', 'ตำแหน่งวิชาการ', 'ชื่ออาจารย์', 'ประเภทอาจารย์', 'ประเภทค่าตอบแทน', 'รายละเอียด', 'จำนวน', 'หน่วย', 'อัตรา', 'จำนวนเงิน', 'วันที่จ่าย', 'สถานะ', 'หมายเหตุ'];
       const sample = [
-        ['2569', '1', '0100500101', 'ระบบสุขภาพ ภาวะผู้นำทางการพยาบาล จริยธรรมและกฎหมายสุขภาพ', 'รศ.ดร.', 'สมหญิง ใจดี', 'อาจารย์ผู้รับผิดชอบรายวิชา', 'ค่าสอน', 'สอนบรรยาย', 45, 'ชั่วโมง', 1200, 54000, 5, '', 'รออนุมัติ', 'ตัวอย่างแบบคำนวณ'],
-        ['2569', '1', '0100500217', 'วิทยานิพนธ์', 'ผศ.ดร.', 'กิตติพงศ์ ธรรมรักษ์', 'อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์', 'ค่าที่ปรึกษา/สอบ', 'อาจารย์ที่ปรึกษาวิทยานิพนธ์', 2, 'เรื่อง', 15000, 30000, 3, '', 'อนุมัติแล้ว', ''],
-        ['2569', '2', '0100504107', 'ปฏิบัติการพยาบาลผู้ใหญ่และผู้สูงอายุ 1', 'อาจารย์พิเศษ', 'พว.ชุติมา รัตนไพศาล', 'อาจารย์ (พี่เลี้ยงแหล่งฝึก)', 'ค่าสอน', 'นิเทศ/พี่เลี้ยงแหล่งฝึกปฏิบัติการพยาบาล', 24, 'ชั่วโมง', 800, 19200, 5, '2026-08-20', 'จ่ายแล้ว', 'แหล่งฝึก รพ.ศูนย์'],
-        ['2569', '1', 'ADM-03', 'โครงการปฐมนิเทศนักศึกษา พย.ม.', 'อาจารย์พิเศษ', 'พว.ศิริพร เมธากุล', 'อาจารย์พิเศษ (ปฐมนิเทศ)', 'ยอดตรง/อื่นๆ', 'ค่าตอบแทนปฐมนิเทศ / โครงการพิเศษ', 1, 'รายการ', 0, 4500, 5, '2026-08-25', 'จ่ายแล้ว', 'ตัวอย่างยอดตรง']
+        ['2569', '1', '0100500101', 'ระบบสุขภาพ ภาวะผู้นำทางการพยาบาล จริยธรรมและกฎหมายสุขภาพ', 'รศ.ดร.', 'สมหญิง ใจดี', 'อาจารย์ผู้รับผิดชอบรายวิชา', 'ค่าสอน', 'สอนบรรยาย', 45, 'ชั่วโมง', 1200, 54000, '', 'รออนุมัติ', 'ตัวอย่างแบบคำนวณ'],
+        ['2569', '1', '0100500217', 'วิทยานิพนธ์', 'ผศ.ดร.', 'กิตติพงศ์ ธรรมรักษ์', 'อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์', 'ค่าที่ปรึกษา/สอบ', 'อาจารย์ที่ปรึกษาวิทยานิพนธ์', 2, 'เรื่อง', 15000, 30000, '', 'อนุมัติแล้ว', ''],
+        ['2569', '2', '0100504107', 'ปฏิบัติการพยาบาลผู้ใหญ่และผู้สูงอายุ 1', 'อาจารย์พิเศษ', 'พว.ชุติมา รัตนไพศาล', 'อาจารย์ (พี่เลี้ยงแหล่งฝึก)', 'ค่าสอน', 'นิเทศ/พี่เลี้ยงแหล่งฝึกปฏิบัติการพยาบาล', 24, 'ชั่วโมง', 800, 19200, '2026-08-20', 'จ่ายแล้ว', 'แหล่งฝึก รพ.ศูนย์'],
+        ['2569', '1', 'ADM-03', 'โครงการปฐมนิเทศนักศึกษา พย.ม.', 'อาจารย์พิเศษ', 'พว.ศิริพร เมธากุล', 'อาจารย์พิเศษ (ปฐมนิเทศ)', 'ยอดตรง/อื่นๆ', 'ค่าตอบแทนปฐมนิเทศ / โครงการพิเศษ', 1, 'รายการ', 0, 4500, '2026-08-25', 'จ่ายแล้ว', 'ตัวอย่างยอดตรง']
       ];
       if (format === 'xlsx') {
-        triggerDownload(generateXlsxBlob([{ name: 'รายการละเอียด', headers, rows: sample, colWidths: [11, 12, 11, 28, 13, 22, 34, 16, 26, 9, 10, 10, 12, 9, 12, 12, 24] }]), 'template_ค่าตอบแทนการสอน_พยม.xlsx');
+        triggerDownload(generateXlsxBlob([{ name: 'รายการละเอียด', headers, rows: sample, colWidths: [11, 12, 11, 28, 13, 22, 34, 16, 26, 9, 10, 10, 12, 12, 12, 24] }]), 'template_ค่าตอบแทนการสอน_พยม.xlsx');
       } else {
         const csvEsc = (v) => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
         triggerDownload(new Blob(['\uFEFF' + [headers, ...sample].map((r) => r.map(csvEsc).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }), 'template_ค่าตอบแทนการสอน_พยม.csv');
@@ -4444,11 +4278,11 @@
     }
 
     function downloadLecturerCsvTemplate() {
-      const headers = ['ตำแหน่งวิชาการ', 'ชื่อ-นามสกุล', 'ประเภทอาจารย์', 'สังกัด/แหล่งฝึก', 'อีเมล', 'ภาษี(%)', 'ธนาคาร', 'เลขบัญชีธนาคาร', 'เลขผู้เสียภาษี'];
+      const headers = ['ตำแหน่งวิชาการ', 'ชื่อ-นามสกุล', 'ประเภทอาจารย์', 'สังกัด/แหล่งฝึก', 'อีเมล', 'ธนาคาร', 'เลขบัญชีธนาคาร'];
       const sample = [
-        ['รศ.ดร.', 'สมหญิง ใจดี', 'อาจารย์ผู้รับผิดชอบหลักสูตร', 'คณะพยาบาลศาสตร์', 'somying.j@bcn.ac.th', '5', 'กรุงไทย', '123-0-45891-2', '1-1007-00123-45-6'],
-        ['ผศ.ดร.', 'กิตติชัย มั่นคง', 'อาจารย์ผู้สอน', 'คณะพยาบาลศาสตร์', 'kittichai.m@bcn.ac.th', '3', 'ไทยพาณิชย์', '405-2-91023-1', '1-1014-00987-12-3'],
-        ['อาจารย์พิเศษ', 'พว.สุภาพร รักษ์สุขภาพ', 'อาจารย์ (พี่เลี้ยงแหล่งฝึก)', 'กลุ่มการพยาบาล รพ.ศูนย์', 'supaporn.r@hospital.go.th', '5', 'กรุงไทย', '501-0-88341-5', '3-5099-00147-25-8']
+        ['รศ.ดร.', 'สมหญิง ใจดี', 'อาจารย์ผู้รับผิดชอบหลักสูตร', 'คณะพยาบาลศาสตร์', 'somying.j@bcn.ac.th', 'กรุงไทย', '123-0-45891-2'],
+        ['ผศ.ดร.', 'กิตติชัย มั่นคง', 'อาจารย์ผู้สอน', 'คณะพยาบาลศาสตร์', 'kittichai.m@bcn.ac.th', 'ไทยพาณิชย์', '405-2-91023-1'],
+        ['อาจารย์พิเศษ', 'พว.สุภาพร รักษ์สุขภาพ', 'อาจารย์ (พี่เลี้ยงแหล่งฝึก)', 'กลุ่มการพยาบาล รพ.ศูนย์', 'supaporn.r@hospital.go.th', 'กรุงไทย', '501-0-88341-5']
       ];
       const csvEsc = (v) => /[",\n\r]/.test(String(v ?? '')) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? '');
       const csvBody = '\uFEFF' + [headers, ...sample].map((r) => r.map(csvEsc).join(',')).join('\r\n');
@@ -4465,10 +4299,8 @@
       const iType = findCol(['ประเภทอาจารย์', 'บทบาท', 'ประเภท', 'type']);
       const iAff = findCol(['สังกัด', 'แหล่งฝึก', 'หน่วยงาน', 'affiliation']);
       const iEmail = findCol(['อีเมล', 'email', 'gmail', 'mail']);
-      const iTaxRate = findCol(['ภาษี(%)', 'อัตราภาษี', 'taxrate', 'tax_rate']);
       const iBank = findCol(['ธนาคาร', 'bankname', 'bank_name']);
       const iAcc = findCol(['เลขบัญชี', 'บัญชี', 'account']);
-      const iTaxId = findCol(['เลขผู้เสียภาษี', 'เลขประจำตัว', 'เลขบัตร', 'taxid', 'tax_id']);
 
       const out = [];
       for (let r = 1; r < rawRows.length; r++) {
@@ -4476,18 +4308,16 @@
         const get = (idx, fb = '') => (idx >= 0 && row[idx] !== undefined ? String(row[idx]).trim() : fb);
         const lecturerName = get(iName >= 0 ? iName : 1);
         if (!lecturerName) continue;
-        const rawTax = get(iTaxRate >= 0 ? iTaxRate : 5, '5').replace(/[^0-9.]/g, '');
-        const taxNum = rawTax === '' ? 5 : Math.min(35, Math.max(0, parseFloat(rawTax)));
         out.push({
           academicRank: get(iRank >= 0 ? iRank : 0, 'อ.ดร.') || 'อ.ดร.',
           lecturerName,
           defaultLecturerType: resolveLecturerTypeFromInput(get(iType >= 0 ? iType : 2)),
           affiliation: get(iAff >= 0 ? iAff : 3),
           email: get(iEmail >= 0 ? iEmail : 4).toLowerCase(),
-          defaultTaxRate: Number.isFinite(taxNum) ? taxNum : 5,
-          bankName: get(iBank >= 0 ? iBank : 6),
-          bankAccount: get(iAcc >= 0 ? iAcc : 7),
-          taxId: get(iTaxId >= 0 ? iTaxId : 8)
+          defaultTaxRate: 0,
+          bankName: get(iBank >= 0 ? iBank : 5),
+          bankAccount: get(iAcc >= 0 ? iAcc : 6),
+          taxId: ''
         });
       }
       return out;
@@ -4523,10 +4353,9 @@
             existing.defaultLecturerType = item.defaultLecturerType || existing.defaultLecturerType;
             if (item.affiliation) existing.affiliation = item.affiliation;
             if (item.email) existing.email = item.email;
-            existing.defaultTaxRate = item.defaultTaxRate;
+            existing.defaultTaxRate = 0;
             if (item.bankName) existing.bankName = item.bankName;
             if (item.bankAccount) existing.bankAccount = item.bankAccount;
-            if (item.taxId) existing.taxId = item.taxId;
             updated++;
           } else {
             state.lecturers.push({ id: 'lec_' + Date.now() + '_' + idx, ...item });
@@ -4547,9 +4376,9 @@
     // =========================================================================
     function togglePdpaMask() {
       if (!state.pdpaUnmasked) {
-        if (!confirm('ยืนยันการเปิดดูข้อมูลส่วนบุคคล (เลขประจำตัวผู้เสียภาษีและเลขบัญชีธนาคาร)? ระบบจะบันทึกประวัติใน Audit Log ตามมาตรฐาน PDPA')) return;
+        if (!confirm('ยืนยันการเปิดดูข้อมูลส่วนบุคคล (เลขบัญชีธนาคาร)? ระบบจะบันทึกประวัติใน Audit Log ตามมาตรฐาน PDPA')) return;
         state.pdpaUnmasked = true;
-        recordAudit('PDPA_UNMASK', 'privacy', 'mask', 'เปิดแสดงข้อมูลส่วนบุคคลชั่วคราว (เลขผู้เสียภาษี/บัญชีธนาคาร)');
+        recordAudit('PDPA_UNMASK', 'privacy', 'mask', 'เปิดแสดงข้อมูลส่วนบุคคลชั่วคราว (เลขบัญชีธนาคาร)');
         showToast('เปิดแสดงข้อมูลส่วนบุคคลแล้ว (บันทึกใน Audit Log)', 'warning');
       } else {
         state.pdpaUnmasked = false;
@@ -4638,7 +4467,7 @@
       const alerts = computeSystemAlerts();
       const filtered = getFilteredEntries();
       const sum = summarizeList(filtered);
-      const summaryText = `[สรุปสถานะ ${state.settings.programName}]\nยอดรวม: ${fmtBaht(sum.gross)} (สุทธิ ${fmtBaht(sum.net)})\n` +
+      const summaryText = `[สรุปสถานะ ${state.settings.programName}]\nยอดรวม: ${fmtBaht(sum.gross)}\n` +
         (alerts.length ? alerts.map((a) => `• ${a.title}: ${a.detail}`).join('\n') : '• สถานะปกติ ไม่มีรายการค้างอนุมัติ');
 
       if (!state.settings.webhookUrl) {
@@ -4727,7 +4556,7 @@
 
       document.getElementById('btn-copy-line-summary').addEventListener('click', () => {
         const alerts = computeSystemAlerts(), sum = summarizeList(getFilteredEntries());
-        const txt = `[แจ้งเตือน ${state.settings.programName}]\nยอดรวม: ${fmtBaht(sum.gross)} (สุทธิ ${fmtBaht(sum.net)})\n` + (alerts.length ? alerts.map((a) => `• ${a.title}: ${a.detail}`).join('\n') : '• ไม่มีรายการค้าง');
+        const txt = `[แจ้งเตือน ${state.settings.programName}]\nยอดรวม: ${fmtBaht(sum.gross)}\n` + (alerts.length ? alerts.map((a) => `• ${a.title}: ${a.detail}`).join('\n') : '• ไม่มีรายการค้าง');
         navigator.clipboard?.writeText(txt).then(() => showToast('คัดลอกข้อความแจ้งเตือนสำหรับ LINE แล้ว')).catch(() => prompt('คัดลอกข้อความ:', txt));
       });
       document.getElementById('btn-send-webhook-now').addEventListener('click', sendWebhookSummary);
@@ -4775,7 +4604,6 @@
         document.getElementById('entry-rank').value = l.academicRank;
         document.getElementById('entry-lecturer').value = l.lecturerName;
         document.getElementById('entry-lecturer-type').value = l.defaultLecturerType;
-        document.getElementById('entry-tax-rate').value = l.defaultTaxRate ?? 5;
         applyRoleStandardRate();
       });
       document.getElementById('entry-pick-course').addEventListener('change', (e) => {
@@ -4799,7 +4627,7 @@
       document.getElementById('btn-apply-role-rate').addEventListener('click', applyRoleStandardRate);
       document.getElementById('entry-lecturer-type').addEventListener('change', runLiveEntryValidation);
 
-      ['entry-qty','entry-rate','entry-direct-amount','entry-tax-rate','entry-year','entry-semester','entry-course-code','entry-lecturer','entry-unit'].forEach((id) => {
+      ['entry-qty','entry-rate','entry-direct-amount','entry-year','entry-semester','entry-course-code','entry-lecturer','entry-unit'].forEach((id) => {
         document.getElementById(id).addEventListener('input', updateEntryCalcPreview);
         document.getElementById(id).addEventListener('change', updateEntryCalcPreview);
       });
@@ -4856,7 +4684,7 @@
           category: document.getElementById('entry-category').value,
           subType: document.getElementById('entry-subtype').value,
           calcMode: mode, quantity: qty, unit: mode === 'direct' ? 'รายการ' : document.getElementById('entry-unit').value,
-          rate, amount, taxRate: Number(document.getElementById('entry-tax-rate').value) || 0,
+          rate, amount, taxRate: 0,
           paymentDate: payDate, status, approvalNote: '', approvedBy: status === 'อนุมัติแล้ว' || status === 'จ่ายแล้ว' ? getCurrentActor().name : '',
           attachments: structuredClone(state.draftAttachments),
           note: document.getElementById('entry-note').value.trim()
@@ -4887,8 +4715,8 @@
             id: id || ('lec_' + Date.now()),
             academicRank: fd.get('academicRank'), lecturerName: String(fd.get('lecturerName')).trim(),
             defaultLecturerType: fd.get('defaultLecturerType'), affiliation: String(fd.get('affiliation')).trim(),
-            email: String(fd.get('email')).trim(), defaultTaxRate: Number(fd.get('defaultTaxRate') || 5),
-            bankName: String(fd.get('bankName')).trim(), bankAccount: String(fd.get('bankAccount')).trim(), taxId: String(fd.get('taxId')).trim()
+            email: String(fd.get('email')).trim(), defaultTaxRate: 0,
+            bankName: String(fd.get('bankName')).trim(), bankAccount: String(fd.get('bankAccount')).trim(), taxId: '' 
           };
           if (id) { const idx = state.lecturers.findIndex((x) => x.id === id); if (idx >= 0) state.lecturers[idx] = obj; }
           else state.lecturers.push(obj);
@@ -5119,10 +4947,10 @@
         const tot = summarizeList(p.items);
         printOfficialReport(
           p.title, p.subtitle,
-          [{ label: 'ปี/ภาค' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา' }, { label: 'อาจารย์ / บทบาท' }, { label: 'รายละเอียดงาน' }, { label: 'การคำนวณ', align: 'right' }, { label: 'ก่อนภาษี', align: 'right' }, { label: 'ภาษี', align: 'right' }, { label: 'สุทธิ', align: 'right' }, { label: 'สถานะ' }],
-          p.items.map((e) => [`${e.academicYear}/${e.semester}`, e.courseCode, e.courseName, `${fullLecturer(e)} (${e.lecturerType})`, e.subType, e.calcMode === 'direct' ? 'ยอดตรง' : `${e.quantity} ${e.unit} × ${fmtNum(e.rate)}`, fmtBaht(e.amount), fmtBaht(calcTax(e)), fmtBaht(calcNet(e)), e.status]),
-          ['รวมทั้งสิ้น', `${p.items.length} รายการ`, '', '', '', '', fmtBaht(tot.gross), fmtBaht(tot.tax), fmtBaht(tot.net), ''],
-          tot.net
+          [{ label: 'ปี/ภาค' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา' }, { label: 'อาจารย์ / บทบาท' }, { label: 'รายละเอียดงาน' }, { label: 'การคำนวณ', align: 'right' }, { label: 'จำนวนเงิน', align: 'right' }, { label: 'สถานะ' }],
+          p.items.map((e) => [`${e.academicYear}/${e.semester}`, e.courseCode, e.courseName, `${fullLecturer(e)} (${e.lecturerType})`, e.subType, e.calcMode === 'direct' ? 'ยอดตรง' : `${e.quantity} ${e.unit} × ${fmtNum(e.rate)}`, fmtBaht(e.amount), e.status]),
+          ['รวมทั้งสิ้น', `${p.items.length} รายการ`, '', '', '', '', fmtBaht(tot.gross), ''],
+          tot.gross
         );
       });
       document.getElementById('btn-print-receipt-pdf').addEventListener('click', () => {
@@ -5166,7 +4994,7 @@
     }
 
     // Expose pure helpers & auth callback for standalone bridge / testing
-    window.__mnsHelpers = { bahtText, maskSensitive, resolveRoleByEmail, completeGmailLogin };
+    window.__mnsHelpers = { bahtText, maskSensitive, resolveRoleByEmail, completeGmailLogin, parseLecturerCsvRows, parseCsvText };
 
     // Boot
     loadState();

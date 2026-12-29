@@ -52,7 +52,7 @@ npx firebase-tools@latest deploy --only firestore:rules,firestore:indexes
 - `super_admin`: ผู้ดูแลระบบสูงสุด (ค่าเริ่มต้น: `watcharaphon.c@bcn.ac.th` — มีสิทธิ์สูงสุดครบทุกฟังก์ชัน รวมถึงอนุมัติ จัดการสิทธิ์ผู้ใช้ ตั้งค่า OAuth/Cloud และ PDPA)
 - `approver`: ประธานหลักสูตร / คณบดี (อนุมัติ ส่งกลับแก้ไข จัดการข้อมูลทั้งหมด)
 - `staff`: เจ้าหน้าที่หลักสูตร (บันทึก แก้ไข นำเข้า ส่งออก และบันทึกสถานะจ่ายแล้ว)
-- `lecturer`: อาจารย์ผู้สอน (ดูได้เฉพาะรายการและสรุปภาษี 50 ทวิ ของอีเมลตนเอง)
+- `lecturer`: อาจารย์ผู้สอน (ดูได้เฉพาะรายการค่าตอบแทนของอีเมลตนเอง)
 
 ## ขั้นตอนที่ 4: เชื่อมต่อจากหน้าเว็บแอป
 1. ใน Firebase Console → **Project Settings → Your apps → Web App (`</>`)** คัดลอกค่า `firebaseConfig` (`apiKey`, `authDomain`, `projectId`, `appId`)
