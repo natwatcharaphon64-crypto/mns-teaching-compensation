@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต</title>
-  <meta name="description" content="ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.) ครบระยะที่ 1–4: 10 ประเภทอาจารย์ ทะเบียน 21 รายวิชา งบประมาณ เอกสารเบิกจ่าย PDF ภาษี 50 ทวิ คิวอนุมัติ RBAC Audit Log PDPA และ Firebase Cloud Sync" />
+  <meta name="description" content="ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.) รองรับล็อกอินด้วย Gmail / Google Sign-In, 10 ประเภทอาจารย์, 21 รายวิชาจริง, คิวอนุมัติ, 50 ทวิ และ PDPA" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M16 7L5 12.5 16 18l11-5.5L16 7zm-7 8.5V21c0 2 3.1 4 7 4s7-2 7-4v-5.5l-7 3.5-7-3.5z' fill='white'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -199,7 +199,23 @@
     .staff-only-ctrl.hidden,
     .staff-or-approver-ctrl.hidden,
     #lecturer-isolation-banner.hidden,
-    #btn-print-receipt-pdf.hidden { display: none !important; }
+    #btn-print-receipt-pdf.hidden,
+    #btn-open-gmail-login.hidden,
+    #auth-user-wrap.hidden,
+    #auth-user-dropdown.hidden,
+    #gmail-oauth-setup-box.hidden,
+    #btn-close-gmail-login.hidden { display: none !important; }
+
+    .btn-google {
+      background-color: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-google:hover {
+      background-color: var(--content);
+      border-color: var(--primary);
+    }
 
     @media (min-width: 1024px) {
       .app-sidebar { transform: none !important; }
@@ -507,6 +523,19 @@
         </div>
       </div>
 
+      <!-- Sidebar Gmail Account Shortcut -->
+      <div class="pt-2 border-t border-[var(--card-border)]">
+        <button id="side-act-gmail-login" type="button" title="เข้าสู่ระบบ / บัญชี Gmail" class="side-nav-item">
+          <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.615 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.64 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span id="sidebar-gmail-label" class="sidebar-text truncate">เข้าสู่ระบบด้วย Gmail</span>
+        </button>
+      </div>
+
       <!-- Standalone Theme Switcher -->
       <div class="pt-2 border-t border-[var(--card-border)]">
         <button id="btn-toggle-theme" type="button" title="สลับโหมดสีสว่าง / มืด" class="side-nav-item">
@@ -547,8 +576,49 @@
           </div>
         </div>
 
-        <!-- Role Switcher + Notifications + Primary Actions -->
+        <!-- Gmail Auth + Role Switcher + Notifications + Primary Actions -->
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <!-- Gmail Sign-In Button (Signed Out) -->
+          <button id="btn-open-gmail-login" type="button" class="btn-google px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.615 24 12.255 24z"/>
+              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.64 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>เข้าสู่ระบบด้วย Gmail</span>
+          </button>
+
+          <!-- Signed-In Gmail User Chip + Dropdown -->
+          <div id="auth-user-wrap" class="hidden relative">
+            <button id="btn-auth-user-menu" type="button" class="btn-google px-2 py-1 rounded-lg text-xs inline-flex items-center gap-2 cursor-pointer max-w-[230px]">
+              <span id="auth-avatar" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden" style="background:var(--primary);color:var(--primary-foreground);">G</span>
+              <span class="min-w-0 text-left leading-tight">
+                <span id="auth-user-name" class="block font-semibold truncate max-w-[130px]">ผู้ใช้ Gmail</span>
+                <span id="auth-user-email-mini" class="block text-[10px] text-[var(--muted-foreground)] truncate max-w-[130px]">user@gmail.com</span>
+              </span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="auth-user-dropdown" class="hidden absolute right-0 mt-1.5 w-72 panel shadow-xl p-3 space-y-2.5 z-40">
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-[var(--card-border)]">
+                <span id="auth-drop-avatar" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 overflow-hidden" style="background:var(--primary);color:var(--primary-foreground);">G</span>
+                <div class="min-w-0">
+                  <div id="auth-drop-name" class="text-xs font-bold truncate">-</div>
+                  <div id="auth-drop-email" class="text-xs text-[var(--muted-foreground)] truncate">-</div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                    <span id="auth-drop-role" class="badge badge-primary">เจ้าหน้าที่</span>
+                    <span id="auth-drop-provider" class="badge badge-muted">Gmail</span>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <button id="btn-auth-switch-account" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-[var(--content)] cursor-pointer">สลับบัญชี Gmail</button>
+                <button id="btn-auth-manage-rbac" type="button" class="staff-or-approver-ctrl w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-[var(--content)] cursor-pointer">ตั้งค่าสิทธิ์อีเมล / Google OAuth</button>
+                <button id="btn-auth-signout" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-[var(--error)] hover:bg-[var(--content)] font-semibold cursor-pointer">ออกจากระบบ (Sign Out)</button>
+              </div>
+            </div>
+          </div>
+
           <!-- RBAC Role Switcher (Phase 2 & 4) -->
           <div class="flex items-center gap-1.5 panel-soft px-2 py-1">
             <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">บทบาท:</span>
@@ -1122,6 +1192,42 @@
         </div>
       </div>
 
+      <!-- Gmail Sign-In & Email RBAC Settings -->
+      <div class="panel-soft p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold">การเข้าสู่ระบบด้วย Gmail (Google Sign-In &amp; สิทธิ์ตามอีเมล)</div>
+            <div class="text-xs text-[var(--muted-foreground)]">รองรับล็อกอินจริงผ่าน Google OAuth 2.0 Client ID หรือ Firebase Auth และกำหนดบทบาทอัตโนมัติตามอีเมล</div>
+          </div>
+          <span id="gmail-auth-mode-badge" class="badge badge-primary">Gmail Ready</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="sm:col-span-2">
+            <label for="gmail-client-id" class="block text-xs font-medium mb-1">Google OAuth 2.0 Web Client ID (ใช้งานจริงบน GitHub Pages โดยไม่ต้องตั้งค่า Firestore)</label>
+            <input id="gmail-client-id" type="text" placeholder="เช่น 1234567890-xxxxxxxx.apps.googleusercontent.com" class="input-ctrl w-full font-mono text-xs" />
+          </div>
+          <div>
+            <label for="gmail-approver-emails" class="block text-xs font-medium mb-1">อีเมลผู้อนุมัติ (Approver) — คั่นด้วยจุลภาค</label>
+            <input id="gmail-approver-emails" type="text" placeholder="chair@gmail.com, wipada.s@nursing.ac.th" class="input-ctrl w-full text-xs" />
+          </div>
+          <div>
+            <label for="gmail-staff-emails" class="block text-xs font-medium mb-1">อีเมลเจ้าหน้าที่หลักสูตร (Staff) — คั่นด้วยจุลภาค</label>
+            <input id="gmail-staff-emails" type="text" placeholder="staff.mns@gmail.com" class="input-ctrl w-full text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="gmail-allowed-domains" class="block text-xs font-medium mb-1">จำกัดโดเมนอีเมลที่อนุญาต (เว้นว่าง = อนุญาตทุก @gmail.com / Google Account)</label>
+            <input id="gmail-allowed-domains" type="text" placeholder="เช่น gmail.com, nursing.ac.th" class="input-ctrl w-full text-xs" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs cursor-pointer">
+            <input id="gmail-require-login" type="checkbox" class="rounded" />
+            <span>เปิดหน้าต่างล็อกอิน Gmail อัตโนมัติทุกครั้งที่เข้าเว็บ (Require Login Gate)</span>
+          </label>
+          <button id="btn-save-gmail-auth-settings" type="button" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">บันทึกตั้งค่า Gmail</button>
+        </div>
+      </div>
+
       <!-- Firebase Cloud Sync Panel -->
       <div class="panel-soft p-3.5 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -1197,9 +1303,368 @@
     </div>
   </div>
 
+  <!-- Modal 7: Gmail / Google Sign-In -->
+  <div id="modal-gmail-login" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-gmail-title">
+    <div class="modal-box max-w-md p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-[var(--border)]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:var(--primary);color:var(--primary-foreground);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <h2 id="modal-gmail-title" class="text-base font-bold">เข้าสู่ระบบด้วย Gmail / Google</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">ระบบรายงานค่าตอบแทนการสอน พย.ม.</p>
+          </div>
+        </div>
+        <button id="btn-close-gmail-login" type="button" class="btn-ghost w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <!-- Real Google OAuth / Firebase Sign-In CTA -->
+      <div class="space-y-2.5">
+        <button id="btn-gmail-oauth-signin" type="button" class="btn-google w-full py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2.5 cursor-pointer shadow-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.615 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.64 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>ดำเนินการต่อด้วย Google (Gmail)</span>
+        </button>
+        <div id="gmail-oauth-mode-hint" class="text-xs text-[var(--muted-foreground)] text-center"></div>
+
+        <!-- Inline Quick OAuth Setup Accordion -->
+        <div class="text-center">
+          <button id="btn-toggle-oauth-setup" type="button" class="text-xs text-[var(--link)] hover:underline cursor-pointer">ตั้งค่า Google OAuth Client ID (สำหรับล็อกอิน Gmail จริงบนเว็บ)</button>
+        </div>
+        <div id="gmail-oauth-setup-box" class="hidden panel-soft p-3 space-y-2 text-xs">
+          <div class="font-semibold">เชื่อมต่อ Google OAuth 2.0 (ใช้งานได้ทันทีบน GitHub Pages)</div>
+          <input id="quick-gmail-client-id" type="text" placeholder="วาง Google Web Client ID (xxxx.apps.googleusercontent.com)" class="input-ctrl w-full font-mono text-xs" />
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">หรือเชื่อมต่อ Firebase ในเมนู Cloud &amp; PDPA</span>
+            <button id="btn-quick-save-client-id" type="button" class="btn-primary px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer">บันทึก Client ID</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+        <div class="flex-1 h-px bg-[var(--border)]"></div>
+        <span>หรือ ทดลองล็อกอินด้วยบัญชี Gmail (โหมด Local)</span>
+        <div class="flex-1 h-px bg-[var(--border)]"></div>
+      </div>
+
+      <!-- Local / Demo Gmail Sign-In Form -->
+      <form id="form-gmail-demo-login" class="space-y-3">
+        <div>
+          <label for="gmail-demo-email" class="block text-xs font-medium mb-1">อีเมล Gmail / Google Account *</label>
+          <input id="gmail-demo-email" type="email" required placeholder="yourname@gmail.com" class="input-ctrl w-full" />
+        </div>
+        <div>
+          <label for="gmail-demo-name" class="block text-xs font-medium mb-1">ชื่อ-สกุลที่แสดง (ไม่บังคับ)</label>
+          <input id="gmail-demo-name" type="text" placeholder="ระบบจะดึงจากทะเบียนอาจารย์ให้อัตโนมัติหากอีเมลตรงกัน" class="input-ctrl w-full" />
+        </div>
+        <div id="gmail-demo-role-preview" class="panel-soft px-3 py-2 text-xs text-[var(--muted-foreground)]">
+          กรอกอีเมลเพื่อดูสิทธิ์บทบาทที่จะได้รับอัตโนมัติ (RBAC + PDPA)
+        </div>
+        <button type="submit" class="btn-primary w-full py-2 rounded-xl text-xs font-semibold cursor-pointer">เข้าสู่ระบบด้วยอีเมลนี้</button>
+      </form>
+
+      <!-- Quick Role Demo Chips -->
+      <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
+        <div class="text-xs text-[var(--muted-foreground)]">ทดสอบล็อกอินด่วนตามบทบาท (1 คลิก):</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="wipada.s@nursing.ac.th" data-name="รศ.ดร. วิภาดา ศิริเจริญ">ประธานหลักสูตร (Approver)</button>
+          <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="staff.mns@gmail.com" data-name="เจ้าหน้าที่หลักสูตร พย.ม.">เจ้าหน้าที่ (Staff)</button>
+          <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="attapol.k@nursing.ac.th" data-name="ผศ. อรรถพล เกียรติไพบูลย์">อาจารย์ (PDPA Isolation)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Root -->
   <div id="toast-root"></div>
 
+  <script>
+  (function () {
+    window.__mnsIsStandaloneEnv = true;
+
+    let fbRuntime = null;
+    let gisScriptPromise = null;
+
+    function loadGisScript() {
+      if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+        return Promise.resolve();
+      }
+      if (gisScriptPromise) return gisScriptPromise;
+      gisScriptPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://accounts.google.com/gsi/client';
+        s.async = true;
+        s.defer = true;
+        s.onload = () => resolve();
+        s.onerror = () => { gisScriptPromise = null; reject(new Error('ไม่สามารถโหลด Google Identity Services (accounts.google.com/gsi/client) ได้')); };
+        document.head.appendChild(s);
+      });
+      return gisScriptPromise;
+    }
+
+    async function ensureFirebaseRuntime(cfg) {
+      if (fbRuntime && fbRuntime.projectId === cfg.projectId) return fbRuntime;
+      const [{ initializeApp, getApps, deleteApp }, authMod, fsMod] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js')
+      ]);
+      for (const existing of getApps()) {
+        if (existing.name === 'mns-cloud') await deleteApp(existing);
+      }
+      const app = initializeApp(cfg, 'mns-cloud');
+      const auth = authMod.getAuth(app);
+      const db = fsMod.getFirestore(app);
+      fbRuntime = { app, auth, db, user: auth.currentUser, authMod, fsMod, projectId: cfg.projectId };
+      return fbRuntime;
+    }
+
+    async function pullFirebaseRoleAndEntries(rt, appState) {
+      const { db, user, fsMod } = rt;
+      let forcedRole = null;
+      try {
+        const userSnap = await fsMod.getDoc(fsMod.doc(db, 'users', user.uid));
+        if (userSnap.exists()) {
+          const u = userSnap.data();
+          if (u.active && ['staff', 'approver', 'lecturer'].includes(u.role)) {
+            forcedRole = u.role;
+            appState.session.role = u.role;
+          }
+        }
+      } catch (roleErr) {
+        console.warn('Firestore users/{uid} check skipped:', roleErr?.message || roleErr);
+      }
+      try {
+        const isLec = (forcedRole || appState.session.role) === 'lecturer';
+        const entriesRef = fsMod.collection(db, 'entries');
+        const q = isLec && user.email
+          ? fsMod.query(entriesRef, fsMod.where('lecturerEmail', '==', user.email))
+          : entriesRef;
+        const snap = await fsMod.getDocs(q);
+        if (!snap.empty) {
+          appState.entries = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        }
+      } catch (pullErr) {
+        console.warn('Firestore entries pull warning:', pullErr?.message || pullErr);
+      }
+      return forcedRole;
+    }
+
+    // Real Gmail Sign-In (Priority 1: Firebase Auth GoogleAuthProvider | Priority 2: Google Identity Services OAuth 2.0)
+    window.__mnsGmailSignIn = async function (appState) {
+      if (appState.cloudConfig && appState.cloudConfig.apiKey && appState.cloudConfig.projectId) {
+        const rt = await ensureFirebaseRuntime(appState.cloudConfig);
+        const provider = new rt.authMod.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const cred = await rt.authMod.signInWithPopup(rt.auth, provider);
+        rt.user = cred.user;
+        appState.cloudConnected = true;
+        const forcedRole = await pullFirebaseRoleAndEntries(rt, appState);
+        return {
+          uid: cred.user.uid,
+          email: cred.user.email,
+          displayName: cred.user.displayName || '',
+          photoURL: cred.user.photoURL || '',
+          provider: 'firebase',
+          forcedRole
+        };
+      }
+
+      const clientId = appState.settings?.gmailAuth?.googleClientId;
+      if (clientId) {
+        await loadGisScript();
+        return await new Promise((resolve, reject) => {
+          try {
+            const tokenClient = window.google.accounts.oauth2.initTokenClient({
+              client_id: clientId,
+              scope: 'openid email profile',
+              prompt: 'select_account',
+              callback: async (tokenResp) => {
+                if (tokenResp.error) {
+                  reject(new Error(tokenResp.error_description || tokenResp.error));
+                  return;
+                }
+                try {
+                  const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                    headers: { Authorization: 'Bearer ' + tokenResp.access_token }
+                  });
+                  if (!r.ok) throw new Error('ไม่สามารถดึงข้อมูลบัญชี Google ได้ (HTTP ' + r.status + ')');
+                  const info = await r.json();
+                  resolve({
+                    uid: info.sub || '',
+                    email: info.email || '',
+                    displayName: info.name || '',
+                    photoURL: info.picture || '',
+                    provider: 'gis'
+                  });
+                } catch (err) { reject(err); }
+              },
+              error_callback: (err) => reject(new Error(err?.message || 'ยกเลิกหรือเปิดหน้าต่าง Google Sign-In ไม่สำเร็จ'))
+            });
+            tokenClient.requestAccessToken();
+          } catch (err) { reject(err); }
+        });
+      }
+
+      return { needsSetup: true };
+    };
+
+    window.__mnsGmailSignOut = async function () {
+      try {
+        if (fbRuntime && fbRuntime.auth && fbRuntime.authMod) {
+          await fbRuntime.authMod.signOut(fbRuntime.auth);
+          fbRuntime.user = null;
+        }
+      } catch (e) { console.warn('Firebase signOut warning:', e); }
+      try {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+          window.google.accounts.id.disableAutoSelect();
+        }
+      } catch (_) {}
+    };
+
+    window.__mnsInitAuth = function (appState, onLogin, onRefresh) {
+      if (appState.cloudConfig && appState.cloudConfig.apiKey && appState.cloudConfig.projectId) {
+        ensureFirebaseRuntime(appState.cloudConfig).then((rt) => {
+          rt.authMod.onAuthStateChanged(rt.auth, async (user) => {
+            rt.user = user;
+            if (user && user.email) {
+              appState.cloudConnected = true;
+              const forcedRole = await pullFirebaseRoleAndEntries(rt, appState);
+              if (!appState.authUser || appState.authUser.email !== user.email.toLowerCase()) {
+                onLogin({
+                  uid: user.uid,
+                  email: user.email,
+                  displayName: user.displayName || '',
+                  photoURL: user.photoURL || '',
+                  provider: 'firebase',
+                  forcedRole
+                });
+              } else if (typeof onRefresh === 'function') {
+                onRefresh();
+              }
+            }
+          });
+        }).catch((err) => console.warn('Auto Firebase auth check skipped:', err?.message || err));
+      }
+    };
+
+    window.__mnsConnectFirebase = async function (cfg, appState, onRefresh) {
+      try {
+        const rt = await ensureFirebaseRuntime(cfg);
+        let user = rt.auth.currentUser;
+        if (!user) {
+          const provider = new rt.authMod.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          const cred = await rt.authMod.signInWithPopup(rt.auth, provider);
+          user = cred.user;
+        }
+        rt.user = user;
+        appState.cloudConnected = true;
+        const forcedRole = await pullFirebaseRoleAndEntries(rt, appState);
+        if (user && user.email && window.__mnsHelpers?.completeGmailLogin) {
+          window.__mnsHelpers.completeGmailLogin({
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName || '',
+            photoURL: user.photoURL || '',
+            provider: 'firebase',
+            forcedRole
+          });
+        }
+        if (typeof onRefresh === 'function') onRefresh();
+      } catch (err) {
+        appState.cloudConnected = false;
+        console.error('Firebase Cloud connection error:', err);
+        alert('เชื่อมต่อ Firebase Cloud ไม่สำเร็จ: ' + (err?.message || err));
+      }
+    };
+
+    window.__mnsCloudSyncAll = async function (appState) {
+      if (!fbRuntime || !fbRuntime.user || !appState.cloudConnected || appState.session.role === 'lecturer') return;
+      const { db, user, fsMod } = fbRuntime;
+      try {
+        const batch = fsMod.writeBatch(db);
+        const now = fsMod.serverTimestamp();
+        batch.set(fsMod.doc(db, 'settings', 'program'), {
+          programName: appState.settings.programName || 'หลักสูตรพยาบาลศาสตรมหาบัณฑิต',
+          facultyName: appState.settings.facultyName || 'คณะพยาบาลศาสตร์',
+          rankRates: appState.settings.rankRates || {},
+          roleRates: appState.settings.roleRates || {},
+          fixedRates: appState.settings.fixedRates || {},
+          budgets: appState.settings.budgets || {},
+          teachingHourCap: Number(appState.settings.teachingHourCap) || 90,
+          updatedAt: now,
+          updatedBy: user.uid
+        }, { merge: true });
+        batch.set(fsMod.doc(db, 'settings', 'integrations'), {
+          webhookUrl: appState.settings.webhookUrl || '',
+          webhookEnabled: Boolean(appState.settings.webhookUrl),
+          updatedAt: now,
+          updatedBy: user.uid
+        }, { merge: true });
+
+        const maskFn = window.__mnsHelpers?.maskSensitive;
+        (appState.lecturers || []).slice(0, 100).forEach((l) => {
+          batch.set(fsMod.doc(db, 'lecturers', String(l.id)), {
+            lecturerName: String(l.lecturerName || ''),
+            academicRank: String(l.academicRank || ''),
+            email: String(l.email || ''),
+            defaultLecturerType: String(l.defaultLecturerType || ''),
+            affiliation: l.affiliation || '',
+            bankName: l.bankName || '',
+            bankAccountMasked: maskFn ? maskFn(l.bankAccount, 'bank', false) : '',
+            taxIdMasked: maskFn ? maskFn(l.taxId, 'tax', false) : '',
+            defaultTaxRate: Number(l.defaultTaxRate) || 0,
+            active: true,
+            updatedAt: now
+          }, { merge: true });
+        });
+        (appState.courses || []).slice(0, 100).forEach((c) => {
+          batch.set(fsMod.doc(db, 'courses', String(c.id)), {
+            courseCode: String(c.courseCode || ''),
+            courseName: String(c.courseName || ''),
+            credits: Number(c.credits) || 0,
+            defaultHours: Number(c.defaultHours) || 0,
+            semesterOffered: String(c.semesterOffered || '1,2'),
+            active: true,
+            updatedAt: now
+          }, { merge: true });
+        });
+        await batch.commit();
+      } catch (err) {
+        console.warn('Firestore sync warning:', err?.message || err);
+      }
+    };
+
+    window.__mnsCloudPushAudit = async function (log) {
+      if (!fbRuntime || !fbRuntime.user) return;
+      const { db, user, fsMod } = fbRuntime;
+      if (log.actorRole === 'lecturer') return;
+      try {
+        await fsMod.setDoc(fsMod.doc(db, 'audit_logs', String(log.id)), {
+          timestamp: fsMod.serverTimestamp(),
+          actorUid: user.uid,
+          actorEmail: user.email || '',
+          actorName: String(log.actorName || '').slice(0, 120),
+          actorRole: log.actorRole === 'approver' ? 'approver' : 'staff',
+          action: String(log.action || 'EVENT').slice(0, 64),
+          targetType: String(log.targetType || 'system').slice(0, 64),
+          targetId: String(log.targetId || '-').slice(0, 128),
+          summary: String(log.summary || '').slice(0, 500)
+        });
+      } catch (err) {
+        console.warn('Firestore audit push warning:', err?.message || err);
+      }
+    };
+  })();
+  </script>
   <script>
   (function () {
     'use strict';
@@ -1214,6 +1679,7 @@
       courses: 'mns_master_courses_v1',
       audit: 'mns_audit_logs_v1',
       cloud: 'mns_firebase_config_v1',
+      auth: 'mns_gmail_auth_v1',
       meta: 'mns_system_meta_v1'
     };
 
@@ -1294,6 +1760,13 @@
       docRefPrefix: 'อว 0601.14/',
       teachingHourCap: 90,
       webhookUrl: '',
+      gmailAuth: {
+        googleClientId: '',
+        requireLogin: false,
+        allowedDomains: '',
+        approverEmails: 'wipada.s@nursing.ac.th',
+        staffEmails: 'staff.mns@gmail.com'
+      },
       budgets: { '2567': 450000, '2568': 560000, '2569': 600000 },
       roleRates: structuredClone(DEFAULT_ROLE_RATES),
       rankRates: { 'ศ.ดร.': 1500, 'รศ.ดร.': 1200, 'ผศ.ดร.': 1000, 'อ.ดร.': 800, 'ผศ.': 900, 'อาจารย์พิเศษ': 1200 },
@@ -1431,6 +1904,7 @@
       settings: structuredClone(DEFAULT_SETTINGS),
       cloudConfig: null,
       cloudConnected: false,
+      authUser: null, // { uid, email, displayName, photoURL, provider: 'firebase'|'gis'|'demo', signedInAt }
       meta: { lastBackupAt: null },
       session: {
         role: 'staff', // 'staff' | 'approver' | 'lecturer'
@@ -1528,9 +2002,174 @@
     }
 
     function getCurrentActor() {
+      if (state.authUser && state.authUser.email) {
+        const label = state.authUser.displayName ? `${state.authUser.displayName} (${state.authUser.email})` : state.authUser.email;
+        return { name: label, role: state.session.role };
+      }
       if (state.session.role === 'approver') return { name: 'รศ.ดร. วิภาดา ศิริเจริญ', role: 'approver' };
       if (state.session.role === 'lecturer') return { name: state.session.selfLecturerName || 'อาจารย์', role: 'lecturer' };
       return { name: 'เจ้าหน้าที่หลักสูตร พย.ม.', role: 'staff' };
+    }
+
+    function parseEmailList(str) {
+      return String(str || '').split(/[,;\n]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+    }
+
+    function resolveRoleByEmail(email) {
+      const em = String(email || '').trim().toLowerCase();
+      const cfg = state.settings.gmailAuth || DEFAULT_SETTINGS.gmailAuth;
+      const domains = parseEmailList(cfg.allowedDomains);
+      if (domains.length) {
+        const dom = em.split('@')[1] || '';
+        if (!domains.includes(dom)) {
+          return { allowed: false, reason: `อนุญาตเฉพาะอีเมลโดเมน: ${domains.join(', ')}` };
+        }
+      }
+      const approvers = parseEmailList(cfg.approverEmails);
+      const staffs = parseEmailList(cfg.staffEmails);
+      const matchedLec = (state.lecturers || []).find((l) => String(l.email || '').trim().toLowerCase() === em);
+      if (approvers.includes(em)) {
+        return { allowed: true, role: 'approver', lecturer: matchedLec || null, reason: 'ตรงกับรายชื่ออีเมลผู้อนุมัติ (Approver)' };
+      }
+      if (staffs.includes(em)) {
+        return { allowed: true, role: 'staff', lecturer: matchedLec || null, reason: 'ตรงกับรายชื่ออีเมลเจ้าหน้าที่หลักสูตร (Staff)' };
+      }
+      if (matchedLec) {
+        return { allowed: true, role: 'lecturer', lecturer: matchedLec, reason: `ตรงกับทะเบียนอาจารย์: ${fullLecturer(matchedLec)} (โหมด PDPA Isolation)` };
+      }
+      return { allowed: true, role: 'staff', lecturer: null, reason: 'บัญชี Gmail ทั่วไป (ได้รับสิทธิ์เจ้าหน้าที่หลักสูตรในโหมด Local)' };
+    }
+
+    function updateGmailRolePreview() {
+      const box = document.getElementById('gmail-demo-role-preview');
+      const inp = document.getElementById('gmail-demo-email');
+      if (!box || !inp) return;
+      const em = inp.value.trim();
+      if (!em || !em.includes('@')) {
+        box.textContent = 'กรอกอีเมลเพื่อดูสิทธิ์บทบาทที่จะได้รับอัตโนมัติ (RBAC + PDPA)';
+        return;
+      }
+      const res = resolveRoleByEmail(em);
+      if (!res.allowed) {
+        box.innerHTML = `<span class="text-[var(--error)] font-semibold">ไม่อนุญาต:</span> ${escHtml(res.reason)}`;
+      } else {
+        box.innerHTML = `<span class="font-semibold text-[var(--primary)]">สิทธิ์ที่ตรวจพบ: ${escHtml(ROLE_LABELS[res.role])}</span> — ${escHtml(res.reason)}`;
+      }
+    }
+
+    function completeGmailLogin(profile) {
+      const em = String(profile?.email || '').trim().toLowerCase();
+      if (!em || !em.includes('@')) {
+        showToast('รูปแบบอีเมล Gmail ไม่ถูกต้อง', 'error');
+        return false;
+      }
+      const resolved = resolveRoleByEmail(em);
+      if (!resolved.allowed) {
+        showToast(resolved.reason, 'error');
+        return false;
+      }
+      const role = profile.forcedRole && ['staff', 'approver', 'lecturer'].includes(profile.forcedRole) ? profile.forcedRole : resolved.role;
+      const displayName = String(profile.displayName || '').trim()
+        || (resolved.lecturer ? fullLecturer(resolved.lecturer) : em.split('@')[0]);
+
+      state.authUser = {
+        uid: profile.uid || ('gmail_' + em.replace(/[^a-z0-9]/g, '_')),
+        email: em,
+        displayName,
+        photoURL: profile.photoURL || '',
+        provider: profile.provider || 'demo',
+        signedInAt: new Date().toISOString()
+      };
+      state.session.role = role;
+      if (role === 'lecturer' && resolved.lecturer) {
+        state.session.selfLecturerName = fullLecturer(resolved.lecturer);
+      }
+      saveKey(STORAGE_KEYS.auth, state.authUser);
+      recordAudit('LOGIN_GMAIL', 'auth', em, `เข้าสู่ระบบด้วย Gmail (${state.authUser.provider.toUpperCase()}): ${displayName} <${em}> สิทธิ์ ${ROLE_LABELS[role]}`);
+      document.getElementById('modal-gmail-login')?.classList.add('hidden');
+      renderApp();
+      showToast(`ยินดีต้อนรับ ${displayName} (${ROLE_LABELS[role]})`);
+      return true;
+    }
+
+    async function signOutGmail() {
+      const prev = state.authUser;
+      if (prev) {
+        recordAudit('LOGOUT_GMAIL', 'auth', prev.email, `ออกจากระบบบัญชี Gmail: ${prev.email}`);
+      }
+      state.authUser = null;
+      try { localStorage.removeItem(STORAGE_KEYS.auth); } catch (_) {}
+      if (typeof window.__mnsGmailSignOut === 'function') {
+        try { await window.__mnsGmailSignOut(state); } catch (_) {}
+      }
+      document.getElementById('auth-user-dropdown')?.classList.add('hidden');
+      state.session.role = 'staff';
+      renderApp();
+      showToast('ออกจากระบบบัญชี Gmail เรียบร้อยแล้ว');
+      if (state.settings.gmailAuth?.requireLogin) {
+        openGmailLoginModal(true);
+      }
+    }
+
+    function openGmailLoginModal(locked) {
+      const modal = document.getElementById('modal-gmail-login');
+      const closeBtn = document.getElementById('btn-close-gmail-login');
+      const hint = document.getElementById('gmail-oauth-mode-hint');
+      const quickCid = document.getElementById('quick-gmail-client-id');
+      if (quickCid) quickCid.value = state.settings.gmailAuth?.googleClientId || '';
+      if (closeBtn) closeBtn.classList.toggle('hidden', Boolean(locked && !state.authUser));
+      if (hint) {
+        if (state.cloudConfig?.apiKey && state.cloudConfig?.projectId) {
+          hint.textContent = `พร้อมล็อกอิน Gmail จริงผ่าน Firebase Auth (Project: ${state.cloudConfig.projectId})`;
+        } else if (state.settings.gmailAuth?.googleClientId) {
+          hint.textContent = 'พร้อมล็อกอิน Gmail จริงผ่าน Google OAuth 2.0 (Google Identity Services)';
+        } else if (window.__mnsIsStandaloneEnv) {
+          hint.textContent = 'ยังไม่ได้ใส่ Google Client ID / Firebase Config — ตั้งค่าด้านล่าง หรือใช้โหมดทดลองล็อกอินทันที';
+        } else {
+          hint.textContent = 'โหมดพรีวิวในแชท: ใช้แบบฟอร์มด้านล่างเพื่อทดสอบล็อกอิน Gmail และสิทธิ์ RBAC ได้ทันที (บน GitHub Pages รองรับ Google OAuth จริง)';
+        }
+      }
+      updateGmailRolePreview();
+      modal?.classList.remove('hidden');
+    }
+
+    function renderAvatarEl(el, user) {
+      if (!el) return;
+      if (user && user.photoURL && /^https?:\/\//i.test(user.photoURL)) {
+        el.innerHTML = `<img src="${escHtml(user.photoURL)}" alt="" class="w-full h-full object-cover" referrerpolicy="no-referrer" />`;
+      } else {
+        const ch = (user?.displayName || user?.email || 'G').trim().charAt(0).toUpperCase() || 'G';
+        el.textContent = ch;
+      }
+    }
+
+    function syncAuthUI() {
+      const user = state.authUser;
+      const loginBtn = document.getElementById('btn-open-gmail-login');
+      const userWrap = document.getElementById('auth-user-wrap');
+      const sideLbl = document.getElementById('sidebar-gmail-label');
+      const roleSel = document.getElementById('role-switcher');
+      const selfSel = document.getElementById('self-service-lecturer');
+
+      if (loginBtn) loginBtn.classList.toggle('hidden', Boolean(user));
+      if (userWrap) userWrap.classList.toggle('hidden', !user);
+      if (sideLbl) sideLbl.textContent = user ? `${user.displayName} (${user.email})` : 'เข้าสู่ระบบด้วย Gmail';
+
+      if (user) {
+        const provLabel = user.provider === 'firebase' ? 'Firebase Google' : (user.provider === 'gis' ? 'Google OAuth' : 'Local Gmail');
+        renderAvatarEl(document.getElementById('auth-avatar'), user);
+        renderAvatarEl(document.getElementById('auth-drop-avatar'), user);
+        document.getElementById('auth-user-name').textContent = user.displayName;
+        document.getElementById('auth-user-email-mini').textContent = user.email;
+        document.getElementById('auth-drop-name').textContent = user.displayName;
+        document.getElementById('auth-drop-email').textContent = user.email;
+        document.getElementById('auth-drop-role').textContent = ROLE_LABELS[state.session.role] || state.session.role;
+        document.getElementById('auth-drop-provider').textContent = provLabel;
+      }
+
+      const lockLecturer = Boolean(user && state.session.role === 'lecturer');
+      if (roleSel) roleSel.disabled = lockLecturer;
+      if (selfSel) selfSel.disabled = lockLecturer;
     }
 
     function recordAudit(action, targetType, targetId, summary) {
@@ -1580,6 +2219,7 @@
           state.settings = {
             ...structuredClone(DEFAULT_SETTINGS),
             ...s,
+            gmailAuth: { ...DEFAULT_SETTINGS.gmailAuth, ...(s.gmailAuth || {}) },
             budgets: { ...DEFAULT_SETTINGS.budgets, ...(s.budgets || {}) },
             roleRates: { ...structuredClone(DEFAULT_ROLE_RATES), ...(s.roleRates || {}) },
             rankRates: { ...DEFAULT_SETTINGS.rankRates, ...(s.rankRates || {}) },
@@ -1612,6 +2252,20 @@
       try {
         const cc = JSON.parse(localStorage.getItem(STORAGE_KEYS.cloud) || 'null');
         if (cc && cc.projectId) state.cloudConfig = cc;
+      } catch (_) {}
+
+      try {
+        const au = JSON.parse(localStorage.getItem(STORAGE_KEYS.auth) || 'null');
+        if (au && au.email) {
+          state.authUser = au;
+          const res = resolveRoleByEmail(au.email);
+          if (res.allowed) {
+            state.session.role = res.role;
+            if (res.role === 'lecturer' && res.lecturer) {
+              state.session.selfLecturerName = fullLecturer(res.lecturer);
+            }
+          }
+        }
       } catch (_) {}
 
       try {
@@ -2930,6 +3584,7 @@
     function renderApp() {
       populateStaticSelects();
       syncRoleUI();
+      syncAuthUI();
       document.getElementById('program-badge').textContent = state.settings.programName;
       document.getElementById('sidebar-program-label').textContent = state.settings.programName;
       document.getElementById('sidebar-sync-pill').textContent = state.cloudConnected ? 'Cloud' : 'Local';
@@ -3743,6 +4398,23 @@
       if (btn) btn.textContent = state.pdpaUnmasked ? 'กำลังแสดงข้อมูลจริง (คลิกเพื่อปิดบัง)' : 'ปิดบังข้อมูลอยู่ (คลิกเพื่อแสดงชั่วคราว)';
       const lbl = document.getElementById('last-backup-label');
       if (lbl) lbl.textContent = 'สำรองข้อมูลล่าสุด: ' + (state.meta.lastBackupAt ? fmtThaiDateTime(state.meta.lastBackupAt) : 'ยังไม่เคยสำรองข้อมูล');
+      const gCfg = state.settings.gmailAuth || DEFAULT_SETTINGS.gmailAuth;
+      const gCid = document.getElementById('gmail-client-id');
+      if (gCid) gCid.value = gCfg.googleClientId || '';
+      const gApp = document.getElementById('gmail-approver-emails');
+      if (gApp) gApp.value = gCfg.approverEmails || '';
+      const gStf = document.getElementById('gmail-staff-emails');
+      if (gStf) gStf.value = gCfg.staffEmails || '';
+      const gDom = document.getElementById('gmail-allowed-domains');
+      if (gDom) gDom.value = gCfg.allowedDomains || '';
+      const gReq = document.getElementById('gmail-require-login');
+      if (gReq) gReq.checked = Boolean(gCfg.requireLogin);
+      const gBadge = document.getElementById('gmail-auth-mode-badge');
+      if (gBadge) {
+        if (state.cloudConnected) { gBadge.textContent = 'Firebase Google'; gBadge.className = 'badge badge-success'; }
+        else if (gCfg.googleClientId) { gBadge.textContent = 'Google OAuth Ready'; gBadge.className = 'badge badge-success'; }
+        else { gBadge.textContent = 'Local Gmail Mode'; gBadge.className = 'badge badge-primary'; }
+      }
       if (state.cloudConfig) {
         document.getElementById('fb-api-key').value = state.cloudConfig.apiKey || '';
         document.getElementById('fb-auth-domain').value = state.cloudConfig.authDomain || '';
@@ -3815,6 +4487,7 @@
       document.getElementById('side-act-memo')?.addEventListener('click', () => { closeMobileSidebar(); printOfficialMemoPdf(getFilteredEntries()); });
       document.getElementById('side-act-settings')?.addEventListener('click', () => { closeMobileSidebar(); openSettingsModal('general'); });
       document.getElementById('side-act-governance')?.addEventListener('click', () => { closeMobileSidebar(); syncGovernanceModalUI(); document.getElementById('modal-governance').classList.remove('hidden'); });
+      document.getElementById('side-act-gmail-login')?.addEventListener('click', () => { closeMobileSidebar(); openGmailLoginModal(false); });
       document.getElementById('btn-open-governance-footer')?.addEventListener('click', () => { syncGovernanceModalUI(); document.getElementById('modal-governance').classList.remove('hidden'); });
 
       // RBAC Role Switcher
@@ -3829,11 +4502,25 @@
         renderApp();
       });
 
-      // Notifications Popover
+      // Gmail Auth Topbar & Dropdown Popover
+      const authDrop = document.getElementById('auth-user-dropdown');
       const notifDrop = document.getElementById('notif-dropdown'), exportDrop = document.getElementById('export-dropdown');
-      document.getElementById('btn-notifications').addEventListener('click', (e) => { e.stopPropagation(); exportDrop.classList.add('hidden'); notifDrop.classList.toggle('hidden'); });
-      document.getElementById('btn-export-menu').addEventListener('click', (e) => { e.stopPropagation(); notifDrop.classList.add('hidden'); exportDrop.classList.toggle('hidden'); });
-      document.addEventListener('click', () => { exportDrop.classList.add('hidden'); notifDrop.classList.add('hidden'); });
+      document.getElementById('btn-open-gmail-login')?.addEventListener('click', () => openGmailLoginModal(false));
+      document.getElementById('btn-auth-user-menu')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        exportDrop.classList.add('hidden');
+        notifDrop.classList.add('hidden');
+        authDrop.classList.toggle('hidden');
+      });
+      authDrop?.addEventListener('click', (e) => e.stopPropagation());
+      document.getElementById('btn-auth-switch-account')?.addEventListener('click', () => { authDrop.classList.add('hidden'); openGmailLoginModal(false); });
+      document.getElementById('btn-auth-manage-rbac')?.addEventListener('click', () => { authDrop.classList.add('hidden'); syncGovernanceModalUI(); document.getElementById('modal-governance').classList.remove('hidden'); });
+      document.getElementById('btn-auth-signout')?.addEventListener('click', signOutGmail);
+
+      // Notifications & Export Popovers
+      document.getElementById('btn-notifications').addEventListener('click', (e) => { e.stopPropagation(); exportDrop.classList.add('hidden'); authDrop?.classList.add('hidden'); notifDrop.classList.toggle('hidden'); });
+      document.getElementById('btn-export-menu').addEventListener('click', (e) => { e.stopPropagation(); notifDrop.classList.add('hidden'); authDrop?.classList.add('hidden'); exportDrop.classList.toggle('hidden'); });
+      document.addEventListener('click', () => { exportDrop.classList.add('hidden'); notifDrop.classList.add('hidden'); authDrop?.classList.add('hidden'); });
       notifDrop.addEventListener('click', (e) => e.stopPropagation());
 
       document.getElementById('btn-copy-line-summary').addEventListener('click', () => {
@@ -4146,6 +4833,79 @@
         showToast('สลับกลับสู่ Local Mode แล้ว');
       });
 
+      // Gmail Auth Settings (Governance Modal)
+      document.getElementById('btn-save-gmail-auth-settings')?.addEventListener('click', () => {
+        state.settings.gmailAuth = {
+          googleClientId: document.getElementById('gmail-client-id').value.trim(),
+          approverEmails: document.getElementById('gmail-approver-emails').value.trim(),
+          staffEmails: document.getElementById('gmail-staff-emails').value.trim(),
+          allowedDomains: document.getElementById('gmail-allowed-domains').value.trim(),
+          requireLogin: document.getElementById('gmail-require-login').checked
+        };
+        saveSettings();
+        recordAudit('UPDATE_GMAIL_AUTH', 'settings', 'gmailAuth', `อัปเดตการตั้งค่าล็อกอิน Gmail และสิทธิ์อีเมล (Require Login: ${state.settings.gmailAuth.requireLogin ? 'เปิด' : 'ปิด'})`);
+        syncGovernanceModalUI();
+        renderApp();
+        showToast('บันทึกการตั้งค่าการเข้าสู่ระบบด้วย Gmail เรียบร้อยแล้ว');
+      });
+
+      // Gmail Login Modal (Modal 7)
+      const gmailModal = document.getElementById('modal-gmail-login');
+      const canCloseGmailModal = () => !(state.settings.gmailAuth?.requireLogin && !state.authUser);
+      document.getElementById('btn-close-gmail-login')?.addEventListener('click', () => {
+        if (canCloseGmailModal()) gmailModal.classList.add('hidden');
+      });
+      document.getElementById('btn-toggle-oauth-setup')?.addEventListener('click', () => {
+        document.getElementById('gmail-oauth-setup-box')?.classList.toggle('hidden');
+      });
+      document.getElementById('btn-quick-save-client-id')?.addEventListener('click', () => {
+        const cid = document.getElementById('quick-gmail-client-id').value.trim();
+        if (!cid || !cid.includes('.apps.googleusercontent.com')) {
+          showToast('กรุณาวาง Google OAuth Web Client ID ที่ลงท้ายด้วย .apps.googleusercontent.com', 'warning');
+          return;
+        }
+        state.settings.gmailAuth = { ...(state.settings.gmailAuth || DEFAULT_SETTINGS.gmailAuth), googleClientId: cid };
+        saveSettings();
+        recordAudit('UPDATE_GMAIL_AUTH', 'settings', 'googleClientId', 'บันทึก Google OAuth 2.0 Web Client ID');
+        document.getElementById('gmail-oauth-setup-box')?.classList.add('hidden');
+        openGmailLoginModal(!canCloseGmailModal());
+        showToast('บันทึก Google Client ID แล้ว — กด "ดำเนินการต่อด้วย Google (Gmail)" ได้เลย');
+      });
+      document.getElementById('btn-gmail-oauth-signin')?.addEventListener('click', async () => {
+        if (typeof window.__mnsGmailSignIn === 'function') {
+          const btn = document.getElementById('btn-gmail-oauth-signin');
+          btn.disabled = true;
+          try {
+            const res = await window.__mnsGmailSignIn(state);
+            if (res && res.email) {
+              completeGmailLogin(res);
+            } else if (res && res.needsSetup) {
+              document.getElementById('gmail-oauth-setup-box')?.classList.remove('hidden');
+              showToast('กรุณาใส่ Google OAuth Client ID ด้านล่าง หรือใช้แบบฟอร์มทดลองล็อกอิน Gmail', 'warning');
+            }
+          } catch (err) {
+            showToast('เข้าสู่ระบบด้วย Google ไม่สำเร็จ: ' + (err?.message || err), 'error');
+          } finally {
+            btn.disabled = false;
+          }
+        } else {
+          document.getElementById('gmail-demo-email')?.focus();
+          showToast('ในหน้าพรีวิวนี้ใช้แบบฟอร์ม Gmail ด้านล่างได้เลย (บน GitHub Pages จะเปิดหน้าต่าง Google OAuth จริง)', 'warning');
+        }
+      });
+      document.getElementById('gmail-demo-email')?.addEventListener('input', updateGmailRolePreview);
+      document.getElementById('form-gmail-demo-login')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('gmail-demo-email').value.trim();
+        const displayName = document.getElementById('gmail-demo-name').value.trim();
+        completeGmailLogin({ email, displayName, provider: 'demo' });
+      });
+      document.querySelectorAll('.btn-quick-gmail').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          completeGmailLogin({ email: btn.dataset.email, displayName: btn.dataset.name, provider: 'demo' });
+        });
+      });
+
       // Detail Modal Print Buttons
       const detailModal = document.getElementById('modal-detail');
       document.getElementById('btn-close-detail').addEventListener('click', () => detailModal.classList.add('hidden'));
@@ -4169,10 +4929,12 @@
       [document.getElementById('modal-entry'), importModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => {
         m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
       });
+      gmailModal?.addEventListener('click', (e) => { if (e.target === gmailModal && canCloseGmailModal()) gmailModal.classList.add('hidden'); });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeMobileSidebar();
           [document.getElementById('modal-entry'), importModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => m.classList.add('hidden'));
+          if (canCloseGmailModal()) gmailModal?.classList.add('hidden');
         }
       });
 
@@ -4198,13 +4960,19 @@
       window.addEventListener('themechange', () => renderApp());
     }
 
-    // Expose pure helpers for testing if needed
-    window.__mnsHelpers = { bahtText, maskSensitive };
+    // Expose pure helpers & auth callback for standalone bridge / testing
+    window.__mnsHelpers = { bahtText, maskSensitive, resolveRoleByEmail, completeGmailLogin };
 
     // Boot
     loadState();
     bindEvents();
     renderApp();
+    if (typeof window.__mnsInitAuth === 'function') {
+      window.__mnsInitAuth(state, completeGmailLogin, () => renderApp());
+    }
+    if (state.settings.gmailAuth?.requireLogin && !state.authUser) {
+      openGmailLoginModal(true);
+    }
   })();
   </script>
   <script>
@@ -4227,145 +4995,6 @@
       localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
       applyTheme(nextDark);
     });
-
-    let fbRuntime = null;
-    window.__mnsConnectFirebase = async function (cfg, appState, onRefresh) {
-      try {
-        const [{ initializeApp, getApps, deleteApp }, authMod, fsMod] = await Promise.all([
-          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js'),
-          import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js')
-        ]);
-        for (const existing of getApps()) {
-          if (existing.name === 'mns-cloud') await deleteApp(existing);
-        }
-        const app = initializeApp(cfg, 'mns-cloud');
-        const auth = authMod.getAuth(app);
-        const db = fsMod.getFirestore(app);
-        const provider = new authMod.GoogleAuthProvider();
-        let user = auth.currentUser;
-        if (!user) {
-          const cred = await authMod.signInWithPopup(auth, provider);
-          user = cred.user;
-        }
-        fbRuntime = { app, auth, db, user, fsMod };
-        appState.cloudConnected = true;
-
-        try {
-          const userSnap = await fsMod.getDoc(fsMod.doc(db, 'users', user.uid));
-          if (userSnap.exists()) {
-            const u = userSnap.data();
-            if (u.active && ['staff', 'approver', 'lecturer'].includes(u.role)) {
-              appState.session.role = u.role;
-              if (u.role === 'lecturer' && u.email) {
-                const matchLec = (appState.lecturers || []).find((l) => (l.email || '').toLowerCase() === u.email.toLowerCase());
-                if (matchLec) appState.session.selfLecturerName = matchLec.lecturerName;
-              }
-            }
-          }
-        } catch (roleErr) {
-          console.warn('User role doc check skipped:', roleErr?.message || roleErr);
-        }
-
-        try {
-          const isLec = appState.session.role === 'lecturer';
-          const entriesRef = fsMod.collection(db, 'entries');
-          const q = isLec && user.email
-            ? fsMod.query(entriesRef, fsMod.where('lecturerEmail', '==', user.email))
-            : entriesRef;
-          const snap = await fsMod.getDocs(q);
-          if (!snap.empty) {
-            appState.entries = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          }
-        } catch (pullErr) {
-          console.warn('Initial Firestore pull warning:', pullErr?.message || pullErr);
-        }
-
-        if (typeof onRefresh === 'function') onRefresh();
-      } catch (err) {
-        appState.cloudConnected = false;
-        console.error('Firebase Cloud connection error:', err);
-        alert('เชื่อมต่อ Firebase Cloud ไม่สำเร็จ: ' + (err?.message || err));
-      }
-    };
-
-    window.__mnsCloudSyncAll = async function (appState) {
-      if (!fbRuntime || !appState.cloudConnected || appState.session.role === 'lecturer') return;
-      const { db, user, fsMod } = fbRuntime;
-      try {
-        const batch = fsMod.writeBatch(db);
-        const now = fsMod.serverTimestamp();
-        batch.set(fsMod.doc(db, 'settings', 'program'), {
-          programName: appState.settings.programName || 'หลักสูตรพยาบาลศาสตรมหาบัณฑิต',
-          facultyName: appState.settings.facultyName || 'คณะพยาบาลศาสตร์',
-          rankRates: appState.settings.rankRates || {},
-          roleRates: appState.settings.roleRates || {},
-          fixedRates: appState.settings.fixedRates || {},
-          budgets: appState.settings.budgets || {},
-          teachingHourCap: Number(appState.settings.teachingHourCap) || 90,
-          updatedAt: now,
-          updatedBy: user.uid
-        }, { merge: true });
-        batch.set(fsMod.doc(db, 'settings', 'integrations'), {
-          webhookUrl: appState.settings.webhookUrl || '',
-          webhookEnabled: Boolean(appState.settings.webhookUrl),
-          updatedAt: now,
-          updatedBy: user.uid
-        }, { merge: true });
-
-        const maskFn = window.__mnsHelpers?.maskSensitive;
-        (appState.lecturers || []).slice(0, 100).forEach((l) => {
-          batch.set(fsMod.doc(db, 'lecturers', String(l.id)), {
-            lecturerName: String(l.lecturerName || ''),
-            academicRank: String(l.academicRank || ''),
-            email: String(l.email || ''),
-            defaultLecturerType: String(l.defaultLecturerType || ''),
-            affiliation: l.affiliation || '',
-            bankName: l.bankName || '',
-            bankAccountMasked: maskFn ? maskFn(l.bankAccount, 'bank', false) : '',
-            taxIdMasked: maskFn ? maskFn(l.taxId, 'tax', false) : '',
-            defaultTaxRate: Number(l.defaultTaxRate) || 0,
-            active: true,
-            updatedAt: now
-          }, { merge: true });
-        });
-        (appState.courses || []).slice(0, 100).forEach((c) => {
-          batch.set(fsMod.doc(db, 'courses', String(c.id)), {
-            courseCode: String(c.courseCode || ''),
-            courseName: String(c.courseName || ''),
-            credits: Number(c.credits) || 0,
-            defaultHours: Number(c.defaultHours) || 0,
-            semesterOffered: String(c.semesterOffered || '1,2'),
-            active: true,
-            updatedAt: now
-          }, { merge: true });
-        });
-        await batch.commit();
-      } catch (err) {
-        console.warn('Firestore sync warning:', err?.message || err);
-      }
-    };
-
-    window.__mnsCloudPushAudit = async function (log) {
-      if (!fbRuntime || !fbRuntime.user) return;
-      const { db, user, fsMod } = fbRuntime;
-      if (log.actorRole === 'lecturer') return;
-      try {
-        await fsMod.setDoc(fsMod.doc(db, 'audit_logs', String(log.id)), {
-          timestamp: fsMod.serverTimestamp(),
-          actorUid: user.uid,
-          actorEmail: user.email || '',
-          actorName: String(log.actorName || '').slice(0, 120),
-          actorRole: log.actorRole === 'approver' ? 'approver' : 'staff',
-          action: String(log.action || 'EVENT').slice(0, 64),
-          targetType: String(log.targetType || 'system').slice(0, 64),
-          targetId: String(log.targetId || '-').slice(0, 128),
-          summary: String(log.summary || '').slice(0, 500)
-        });
-      } catch (err) {
-        console.warn('Firestore audit push warning:', err?.message || err);
-      }
-    };
   })();
   </script>
 </body>

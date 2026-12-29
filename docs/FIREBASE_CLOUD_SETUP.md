@@ -1,12 +1,29 @@
-# คู่มือเชื่อมต่อระบบ Cloud (Firebase Auth + Firestore) และ LINE Webhook — ระยะที่ 2–4
+# คู่มือตั้งค่าล็อกอินผ่าน Gmail (Google OAuth 2.0 / Firebase Auth) และ LINE Webhook
 
-ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต ทำงานได้ทันทีแบบ **Local Mode** บนเบราว์เซอร์ และรองรับการอัปเกรดเป็น **Cloud Mode (ใช้งานร่วมกันหลายคนแบบเรียลไทม์)** ผ่าน Firebase ฟรี (Spark Plan) โดยใช้ไฟล์ Security Rules ระดับ PDPA ที่เตรียมไว้ใน Repository นี้แล้ว
+ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต รองรับการล็อกอินผ่าน **บัญชี Gmail / Google Account** ได้ 2 วิธีบน GitHub Pages (https://natwatcharaphon64-crypto.github.io/mns-teaching-compensation/):
+
+- **วิธีที่ 1 (เร็วที่สุด — ไม่ต้องตั้งค่าฐานข้อมูล)**: ใส่เฉพาะ **Google OAuth 2.0 Web Client ID**
+- **วิธีที่ 2 (ใช้งานร่วมกันหลายเครื่องแบบเรียลไทม์)**: เชื่อมต่อ **Firebase Auth + Cloud Firestore** พร้อม Security Rules ระดับ PDPA
 
 ---
 
-## ขั้นตอนที่ 1: สร้างโปรเจกต์ Firebase
+## วิธีที่ 1: เปิดล็อกอิน Gmail จริงด้วย Google OAuth 2.0 Client ID (3 นาที)
+1. ไปที่ [Google Cloud Console → APIs & Services → Credentials](https://console.cloud.google.com/apis/credentials)
+2. กด **+ Create Credentials → OAuth client ID** → เลือก Application type: **Web application**
+3. ในช่อง **Authorized JavaScript origins** ให้เพิ่ม:
+   - `https://natwatcharaphon64-crypto.github.io`
+4. คัดลอก **Client ID** (`xxxx.apps.googleusercontent.com`)
+5. เปิดเว็บแอป → กดปุ่ม **เข้าสู่ระบบด้วย Gmail → ตั้งค่า Google OAuth Client ID** (หรือเมนู **สำรองข้อมูล / Cloud & PDPA**) → วาง Client ID และกำหนดอีเมลผู้อนุมัติ / เจ้าหน้าที่ → กดบันทึก
+6. จากนั้นกด **ดำเนินการต่อด้วย Google (Gmail)** เพื่อล็อกอินด้วยบัญชี Gmail จริงได้ทันที (ระบบจะจับคู่สิทธิ์ `Approver` / `Staff` / `Lecturer` ให้อัตโนมัติตามอีเมล)
+
+---
+
+## วิธีที่ 2: เชื่อมต่อ Firebase Auth + Firestore (Cloud Mode)
+
+### ขั้นตอนที่ 1: สร้างโปรเจกต์ Firebase
 1. ไปที่ [Firebase Console](https://console.firebase.google.com/) และสร้างโปรเจกต์ใหม่ (เช่น `mns-compensation`)
 2. เปิดใช้งาน **Authentication** → เลือก Sign-in method: **Google** และ/หรือ **Email/Password**
+   - เพิ่มโดเมน `natwatcharaphon64-crypto.github.io` ใน **Authentication → Settings → Authorized domains**
 3. เปิดใช้งาน **Cloud Firestore** → เลือกภูมิภาค `asia-southeast1 (Singapore)`
 
 ## ขั้นตอนที่ 2: ติดตั้ง Security Rules และ Indexes
