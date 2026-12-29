@@ -5163,10 +5163,19 @@
       });
       document.getElementById('btn-export-memo-pdf').addEventListener('click', () => { exportDrop.classList.add('hidden'); printOfficialMemoPdf(getFilteredEntries()); });
 
-      // Entry Modal
+      // Entry Modal (with cancel/close confirmation)
+      const entryModal = document.getElementById('modal-entry');
+      function requestCloseEntryModal() {
+        if (!entryModal || entryModal.classList.contains('hidden')) return;
+        const isEdit = Boolean(document.getElementById('entry-id')?.value);
+        const msg = isEdit
+          ? 'ยืนยันการยกเลิกการแก้ไขรายการค่าตอบแทน? ข้อมูลที่แก้ไขไว้จะไม่ถูกบันทึก'
+          : 'ยืนยันการยกเลิกการเพิ่มรายการค่าตอบแทนใหม่? ข้อมูลที่กรอกไว้จะไม่ถูกบันทึก';
+        if (confirm(msg)) entryModal.classList.add('hidden');
+      }
       document.getElementById('btn-add-entry').addEventListener('click', () => openEntryModal(null));
-      document.getElementById('btn-close-entry').addEventListener('click', () => document.getElementById('modal-entry').classList.add('hidden'));
-      document.getElementById('btn-cancel-entry').addEventListener('click', () => document.getElementById('modal-entry').classList.add('hidden'));
+      document.getElementById('btn-close-entry').addEventListener('click', requestCloseEntryModal);
+      document.getElementById('btn-cancel-entry').addEventListener('click', requestCloseEntryModal);
       document.getElementById('mode-formula-btn').addEventListener('click', () => setEntryMode('formula'));
       document.getElementById('mode-direct-btn').addEventListener('click', () => setEntryMode('direct'));
 
@@ -5576,14 +5585,16 @@
       });
 
       // Backdrops & Escape
-      [document.getElementById('modal-entry'), importModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => {
+      entryModal.addEventListener('click', (e) => { if (e.target === entryModal) requestCloseEntryModal(); });
+      [importModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => {
         m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
       });
       gmailModal?.addEventListener('click', (e) => { if (e.target === gmailModal && canCloseGmailModal()) gmailModal.classList.add('hidden'); });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeMobileSidebar();
-          [document.getElementById('modal-entry'), importModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => m.classList.add('hidden'));
+          if (!entryModal.classList.contains('hidden')) requestCloseEntryModal();
+          [importModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => m.classList.add('hidden'));
           if (canCloseGmailModal()) gmailModal?.classList.add('hidden');
         }
       });
