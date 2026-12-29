@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -204,6 +205,7 @@
     #auth-user-wrap.hidden,
     #auth-user-dropdown.hidden,
     #gmail-oauth-setup-box.hidden,
+    #gmail-oauth-setup-toggle-wrap.hidden,
     #btn-close-gmail-login.hidden { display: none !important; }
 
     .btn-google {
@@ -1337,8 +1339,8 @@
         </button>
         <div id="gmail-oauth-mode-hint" class="text-xs text-[var(--muted-foreground)] text-center"></div>
 
-        <!-- Inline Quick OAuth Setup Accordion -->
-        <div class="text-center">
+        <!-- Inline Quick OAuth Setup Accordion (auto-hidden when Client ID is embedded) -->
+        <div id="gmail-oauth-setup-toggle-wrap" class="text-center">
           <button id="btn-toggle-oauth-setup" type="button" class="text-xs text-[var(--link)] hover:underline cursor-pointer">ตั้งค่า Google OAuth Client ID (สำหรับล็อกอิน Gmail จริงบนเว็บ)</button>
         </div>
         <div id="gmail-oauth-setup-box" class="hidden panel-soft p-3 space-y-2 text-xs">
@@ -1351,39 +1353,39 @@
         </div>
       </div>
 
-      <!-- Divider -->
-      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-        <div class="flex-1 h-px bg-[var(--border)]"></div>
-        <span>หรือ ทดลองล็อกอินด้วยบัญชี Gmail (โหมด Local)</span>
-        <div class="flex-1 h-px bg-[var(--border)]"></div>
-      </div>
+      <!-- Local / Offline Demo Sign-In (collapsed by default on live GitHub Pages once OAuth is active) -->
+      <details id="gmail-local-demo-details" open class="pt-1 border-t border-[var(--card-border)]">
+        <summary class="text-xs text-[var(--muted-foreground)] cursor-pointer select-none py-1.5 text-center hover:text-[var(--foreground)]">
+          ตัวเลือกทดลองล็อกอินออฟไลน์ (สำหรับทดสอบบทบาท / โหมด Local)
+        </summary>
+        <div class="space-y-3 pt-2">
+          <form id="form-gmail-demo-login" class="space-y-3">
+            <div>
+              <label for="gmail-demo-email" class="block text-xs font-medium mb-1">อีเมล Gmail / Google Account *</label>
+              <input id="gmail-demo-email" type="email" required placeholder="yourname@gmail.com" class="input-ctrl w-full" />
+            </div>
+            <div>
+              <label for="gmail-demo-name" class="block text-xs font-medium mb-1">ชื่อ-สกุลที่แสดง (ไม่บังคับ)</label>
+              <input id="gmail-demo-name" type="text" placeholder="ระบบจะดึงจากทะเบียนอาจารย์ให้อัตโนมัติหากอีเมลตรงกัน" class="input-ctrl w-full" />
+            </div>
+            <div id="gmail-demo-role-preview" class="panel-soft px-3 py-2 text-xs text-[var(--muted-foreground)]">
+              กรอกอีเมลเพื่อดูสิทธิ์บทบาทที่จะได้รับอัตโนมัติ (RBAC + PDPA)
+            </div>
+            <button type="submit" class="btn-primary w-full py-2 rounded-xl text-xs font-semibold cursor-pointer">เข้าสู่ระบบด้วยอีเมลนี้</button>
+          </form>
 
-      <!-- Local / Demo Gmail Sign-In Form -->
-      <form id="form-gmail-demo-login" class="space-y-3">
-        <div>
-          <label for="gmail-demo-email" class="block text-xs font-medium mb-1">อีเมล Gmail / Google Account *</label>
-          <input id="gmail-demo-email" type="email" required placeholder="yourname@gmail.com" class="input-ctrl w-full" />
+          <!-- Quick Role Demo Chips -->
+          <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
+            <div class="text-xs text-[var(--muted-foreground)]">ทดสอบล็อกอินด่วนตามบทบาท (1 คลิก):</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="btn-primary px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer btn-quick-gmail" data-email="watcharaphon.c@bcn.ac.th" data-name="Super Admin (Watcharaphon)">Super Admin (watcharaphon.c@bcn.ac.th)</button>
+              <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="wipada.s@nursing.ac.th" data-name="รศ.ดร. วิภาดา ศิริเจริญ">ประธานหลักสูตร (Approver)</button>
+              <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="staff.mns@gmail.com" data-name="เจ้าหน้าที่หลักสูตร พย.ม.">เจ้าหน้าที่ (Staff)</button>
+              <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="attapol.k@nursing.ac.th" data-name="ผศ. อรรถพล เกียรติไพบูลย์">อาจารย์ (PDPA Isolation)</button>
+            </div>
+          </div>
         </div>
-        <div>
-          <label for="gmail-demo-name" class="block text-xs font-medium mb-1">ชื่อ-สกุลที่แสดง (ไม่บังคับ)</label>
-          <input id="gmail-demo-name" type="text" placeholder="ระบบจะดึงจากทะเบียนอาจารย์ให้อัตโนมัติหากอีเมลตรงกัน" class="input-ctrl w-full" />
-        </div>
-        <div id="gmail-demo-role-preview" class="panel-soft px-3 py-2 text-xs text-[var(--muted-foreground)]">
-          กรอกอีเมลเพื่อดูสิทธิ์บทบาทที่จะได้รับอัตโนมัติ (RBAC + PDPA)
-        </div>
-        <button type="submit" class="btn-primary w-full py-2 rounded-xl text-xs font-semibold cursor-pointer">เข้าสู่ระบบด้วยอีเมลนี้</button>
-      </form>
-
-      <!-- Quick Role Demo Chips -->
-      <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
-        <div class="text-xs text-[var(--muted-foreground)]">ทดสอบล็อกอินด่วนตามบทบาท (1 คลิก):</div>
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" class="btn-primary px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer btn-quick-gmail" data-email="watcharaphon.c@bcn.ac.th" data-name="Super Admin (Watcharaphon)">Super Admin (watcharaphon.c@bcn.ac.th)</button>
-          <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="wipada.s@nursing.ac.th" data-name="รศ.ดร. วิภาดา ศิริเจริญ">ประธานหลักสูตร (Approver)</button>
-          <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="staff.mns@gmail.com" data-name="เจ้าหน้าที่หลักสูตร พย.ม.">เจ้าหน้าที่ (Staff)</button>
-          <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="attapol.k@nursing.ac.th" data-name="ผศ. อรรถพล เกียรติไพบูลย์">อาจารย์ (PDPA Isolation)</button>
-        </div>
-      </div>
+      </details>
     </div>
   </div>
 
@@ -1394,6 +1396,7 @@
   (function () {
     window.__mnsIsStandaloneEnv = true;
     const PRIMARY_SUPER_ADMIN = 'watcharaphon.c@bcn.ac.th';
+    const EMBEDDED_GOOGLE_CLIENT_ID = '540754476685-2o1i50o0iimbhnq7mnund6eekqpkb1qq.apps.googleusercontent.com';
 
     let fbRuntime = null;
     let gisScriptPromise = null;
@@ -1402,6 +1405,15 @@
       if (window.google && window.google.accounts && window.google.accounts.oauth2) return Promise.resolve();
       if (gisScriptPromise) return gisScriptPromise;
       gisScriptPromise = new Promise((resolve, reject) => {
+        const existing = document.querySelector('script[src*="accounts.google.com/gsi/client"]');
+        if (existing) {
+          let tries = 0;
+          const t = setInterval(() => {
+            if (window.google && window.google.accounts && window.google.accounts.oauth2) { clearInterval(t); resolve(); }
+            else if (++tries > 40) { clearInterval(t); gisScriptPromise = null; reject(new Error('โหลด Google Identity Services ไม่ทันเวลา กรุณาลองคลิกอีกครั้ง')); }
+          }, 150);
+          return;
+        }
         const s = document.createElement('script');
         s.src = 'https://accounts.google.com/gsi/client';
         s.async = true;
@@ -1411,6 +1423,37 @@
         document.head.appendChild(s);
       });
       return gisScriptPromise;
+    }
+
+    function launchGisTokenPopup(clientId) {
+      return new Promise((resolve, reject) => {
+        try {
+          const tokenClient = window.google.accounts.oauth2.initTokenClient({
+            client_id: clientId,
+            scope: 'openid email profile',
+            prompt: 'select_account',
+            callback: async (tokenResp) => {
+              if (tokenResp.error) { reject(new Error(tokenResp.error_description || tokenResp.error)); return; }
+              try {
+                const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                  headers: { Authorization: 'Bearer ' + tokenResp.access_token }
+                });
+                if (!r.ok) throw new Error('ไม่สามารถดึงข้อมูลบัญชี Google ได้ (HTTP ' + r.status + ')');
+                const info = await r.json();
+                resolve({
+                  uid: info.sub || '',
+                  email: info.email || '',
+                  displayName: info.name || '',
+                  photoURL: info.picture || '',
+                  provider: 'gis'
+                });
+              } catch (err) { reject(err); }
+            },
+            error_callback: (err) => reject(new Error(err?.message || 'ยกเลิกหรือเปิดหน้าต่าง Google Sign-In ไม่สำเร็จ'))
+          });
+          tokenClient.requestAccessToken();
+        } catch (err) { reject(err); }
+      });
     }
 
     async function ensureFirebaseRuntime(cfg) {
@@ -1462,58 +1505,36 @@
       return forcedRole;
     }
 
-    window.__mnsGmailSignIn = async function (appState) {
+    // Synchronous-first GIS invocation prevents browser popup blockers when gsi/client is preloaded
+    window.__mnsGmailSignIn = function (appState) {
       if (appState.cloudConfig && appState.cloudConfig.apiKey && appState.cloudConfig.projectId) {
-        const rt = await ensureFirebaseRuntime(appState.cloudConfig);
-        const provider = new rt.authMod.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        const cred = await rt.authMod.signInWithPopup(rt.auth, provider);
-        rt.user = cred.user;
-        appState.cloudConnected = true;
-        const forcedRole = await pullFirebaseRoleAndEntries(rt, appState);
-        return {
-          uid: cred.user.uid,
-          email: cred.user.email,
-          displayName: cred.user.displayName || '',
-          photoURL: cred.user.photoURL || '',
-          provider: 'firebase',
-          forcedRole
-        };
+        return (async () => {
+          const rt = await ensureFirebaseRuntime(appState.cloudConfig);
+          const provider = new rt.authMod.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          const cred = await rt.authMod.signInWithPopup(rt.auth, provider);
+          rt.user = cred.user;
+          appState.cloudConnected = true;
+          const forcedRole = await pullFirebaseRoleAndEntries(rt, appState);
+          return {
+            uid: cred.user.uid,
+            email: cred.user.email,
+            displayName: cred.user.displayName || '',
+            photoURL: cred.user.photoURL || '',
+            provider: 'firebase',
+            forcedRole
+          };
+        })();
       }
 
-      const clientId = appState.settings?.gmailAuth?.googleClientId;
+      const clientId = (appState.settings?.gmailAuth?.googleClientId || '').trim() || EMBEDDED_GOOGLE_CLIENT_ID;
       if (clientId) {
-        await loadGisScript();
-        return await new Promise((resolve, reject) => {
-          try {
-            const tokenClient = window.google.accounts.oauth2.initTokenClient({
-              client_id: clientId,
-              scope: 'openid email profile',
-              prompt: 'select_account',
-              callback: async (tokenResp) => {
-                if (tokenResp.error) { reject(new Error(tokenResp.error_description || tokenResp.error)); return; }
-                try {
-                  const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                    headers: { Authorization: 'Bearer ' + tokenResp.access_token }
-                  });
-                  if (!r.ok) throw new Error('ไม่สามารถดึงข้อมูลบัญชี Google ได้ (HTTP ' + r.status + ')');
-                  const info = await r.json();
-                  resolve({
-                    uid: info.sub || '',
-                    email: info.email || '',
-                    displayName: info.name || '',
-                    photoURL: info.picture || '',
-                    provider: 'gis'
-                  });
-                } catch (err) { reject(err); }
-              },
-              error_callback: (err) => reject(new Error(err?.message || 'ยกเลิกหรือเปิดหน้าต่าง Google Sign-In ไม่สำเร็จ'))
-            });
-            tokenClient.requestAccessToken();
-          } catch (err) { reject(err); }
-        });
+        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+          return launchGisTokenPopup(clientId);
+        }
+        return loadGisScript().then(() => launchGisTokenPopup(clientId));
       }
-      return { needsSetup: true };
+      return Promise.resolve({ needsSetup: true });
     };
 
     window.__mnsGmailSignOut = async function () {
@@ -1737,6 +1758,7 @@
     };
 
     const PRIMARY_SUPER_ADMIN_EMAIL = 'watcharaphon.c@bcn.ac.th';
+    const DEFAULT_GOOGLE_CLIENT_ID = '540754476685-2o1i50o0iimbhnq7mnund6eekqpkb1qq.apps.googleusercontent.com';
     const SEMESTER_LABELS = { '1': 'ภาค 1', '2': 'ภาค 2', '3': 'ภาคฤดูร้อน' };
     const ROLE_LABELS = {
       super_admin: 'ผู้ดูแลระบบสูงสุด (Super Admin)',
@@ -1765,7 +1787,7 @@
       teachingHourCap: 90,
       webhookUrl: '',
       gmailAuth: {
-        googleClientId: '',
+        googleClientId: DEFAULT_GOOGLE_CLIENT_ID,
         requireLogin: false,
         allowedDomains: '',
         superAdminEmails: PRIMARY_SUPER_ADMIN_EMAIL,
@@ -2126,17 +2148,27 @@
       const closeBtn = document.getElementById('btn-close-gmail-login');
       const hint = document.getElementById('gmail-oauth-mode-hint');
       const quickCid = document.getElementById('quick-gmail-client-id');
+      const setupToggleWrap = document.getElementById('gmail-oauth-setup-toggle-wrap');
+      const setupBox = document.getElementById('gmail-oauth-setup-box');
+      const demoDetails = document.getElementById('gmail-local-demo-details');
+      const hasFirebase = Boolean(state.cloudConfig?.apiKey && state.cloudConfig?.projectId);
+      const hasClientId = Boolean(state.settings.gmailAuth?.googleClientId);
+      const isLiveOAuthReady = Boolean(window.__mnsIsStandaloneEnv && (hasFirebase || hasClientId));
+
       if (quickCid) quickCid.value = state.settings.gmailAuth?.googleClientId || '';
       if (closeBtn) closeBtn.classList.toggle('hidden', Boolean(locked && !state.authUser));
+      if (setupToggleWrap) setupToggleWrap.classList.toggle('hidden', isLiveOAuthReady);
+      if (setupBox && isLiveOAuthReady) setupBox.classList.add('hidden');
+      if (demoDetails) demoDetails.open = !isLiveOAuthReady;
       if (hint) {
-        if (state.cloudConfig?.apiKey && state.cloudConfig?.projectId) {
-          hint.textContent = `พร้อมล็อกอิน Gmail จริงผ่าน Firebase Auth (Project: ${state.cloudConfig.projectId})`;
-        } else if (state.settings.gmailAuth?.googleClientId) {
-          hint.textContent = 'พร้อมล็อกอิน Gmail จริงผ่าน Google OAuth 2.0 (Google Identity Services)';
+        if (hasFirebase && window.__mnsIsStandaloneEnv) {
+          hint.innerHTML = `<span class="text-[var(--success)] font-medium">● พร้อมเข้าสู่ระบบด้วย Google / Gmail ผ่าน Firebase Auth (${escHtml(state.cloudConfig.projectId)})</span>`;
+        } else if (hasClientId && window.__mnsIsStandaloneEnv) {
+          hint.innerHTML = '<span class="text-[var(--success)] font-medium">● เชื่อมต่อ Google OAuth พร้อมใช้งานแล้ว — กดปุ่มด้านบนเพื่อเลือกบัญชี Gmail ได้ทันที</span>';
         } else if (window.__mnsIsStandaloneEnv) {
           hint.textContent = 'ยังไม่ได้ใส่ Google Client ID / Firebase Config — ตั้งค่าด้านล่าง หรือใช้โหมดทดลองล็อกอินทันที';
         } else {
-          hint.textContent = 'โหมดพรีวิวในแชท: ใช้แบบฟอร์มด้านล่างเพื่อทดสอบล็อกอิน Gmail และสิทธิ์ RBAC ได้ทันที (บน GitHub Pages รองรับ Google OAuth จริง)';
+          hint.textContent = 'โหมดพรีวิวในแชท: ใช้แบบฟอร์มด้านล่างเพื่อทดสอบล็อกอิน Gmail และสิทธิ์ RBAC ได้ทันที (บน GitHub Pages เชื่อมต่อ Google OAuth จริงพร้อมใช้งานแล้ว)';
         }
       }
       updateGmailRolePreview();
@@ -2227,6 +2259,9 @@
           if (s.programName === 'หลักสูตรบริหารธุรกิจมหาบัณฑิต (M.B.A.)') s.programName = DEFAULT_SETTINGS.programName;
           if (s.facultyName === 'คณะวิทยาการจัดการและบัณฑิตวิทยาลัย') s.facultyName = DEFAULT_SETTINGS.facultyName;
           const mergedGmailAuth = { ...DEFAULT_SETTINGS.gmailAuth, ...(s.gmailAuth || {}) };
+          if (!String(mergedGmailAuth.googleClientId || '').trim()) {
+            mergedGmailAuth.googleClientId = DEFAULT_GOOGLE_CLIENT_ID;
+          }
           const saList = parseEmailList(mergedGmailAuth.superAdminEmails);
           if (!saList.includes(PRIMARY_SUPER_ADMIN_EMAIL)) {
             saList.unshift(PRIMARY_SUPER_ADMIN_EMAIL);
