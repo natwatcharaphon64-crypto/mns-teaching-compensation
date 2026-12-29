@@ -10,7 +10,9 @@ rules_version = '2';
 // Collection: users
 // Document ID: {uid} (Firebase Authentication UID)
 // Fields:
-//   - role: string (required, enum: ['staff', 'approver', 'lecturer'])
+//   - role: string (required, enum: ['super_admin', 'approver', 'staff', 'lecturer'])
+//     Note: watcharaphon.c@bcn.ac.th (verified email) is bootstrapped as permanent Super Admin
+//     unless explicitly deactivated via active == false.
 //   - active: bool (required) - account activation flag; inactive users lose access
 //   - email: string (required, valid email, max 254 chars, immutable on update)
 //   - displayName: string (required, 1..120 chars)
@@ -109,7 +111,7 @@ rules_version = '2';
 //   - actorUid: string (required, must equal request.auth.uid)
 //   - actorEmail: string (required, max 254 chars, must match auth token email when present)
 //   - actorName: string (required, 1..120 chars)
-//   - actorRole: string (required, enum: ['staff', 'approver'], must match caller role)
+//   - actorRole: string (required, enum: ['super_admin', 'approver', 'staff'], must match caller role)
 //   - action: string (required, 1..64 chars)
 //   - targetType: string (required, 1..64 chars)
 //   - targetId: string (required, 1..128 chars)
@@ -161,8 +163,36 @@ service cloud.firestore {
       return get(userDocPath(request.auth.uid)).data;
     }
 
+    function userRole() {
+      return getUserProfile().role;
+    }
+
     function isActiveUser() {
       return hasUserProfile() && getUserProfile().active == true;
+    }
+
+    function isPermanentSuperAdminEmail(email) {
+      return email is string && email.lower() == 'watcharaphon.c@bcn.ac.th';
+    }
+
+    function isProtectedSuperAdminDoc(userData) {
+      return ('role' in userData && userData.role == 'super_admin') ||
+        ('email' in userData && isPermanentSuperAdminEmail(userData.email));
+    }
+
+    // Bootstraps watcharaphon.c@bcn.ac.th (verified email) as permanent Super Admin
+    // while still respecting explicit deactivation if their users/{uid} doc has active == false.
+    function isBootstrapSuperAdmin() {
+      return hasAuthEmail() &&
+        isPermanentSuperAdminEmail(request.auth.token.email) &&
+        'email_verified' in request.auth.token &&
+        request.auth.token.email_verified == true &&
+        (!exists(userDocPath(request.auth.uid)) || getUserProfile().active == true);
+    }
+
+    function isSuperAdmin() {
+      return isBootstrapSuperAdmin() ||
+        (isActiveUser() && userRole() == 'super_admin');
     }
 
     // Allows server-minted custom claim role=='approver' to bootstrap the first approver account
@@ -175,16 +205,17 @@ service cloud.firestore {
     }
 
     function isApprover() {
-      return isBootstrapApprover() ||
-        (isActiveUser() && getUserProfile().role == 'approver');
+      return isSuperAdmin() ||
+        isBootstrapApprover() ||
+        (isActiveUser() && userRole() == 'approver');
     }
 
     function isStaff() {
-      return isActiveUser() && getUserProfile().role == 'staff';
+      return isActiveUser() && userRole() == 'staff';
     }
 
     function isLecturer() {
-      return isActiveUser() && getUserProfile().role == 'lecturer';
+      return isActiveUser() && userRole() == 'lecturer';
     }
 
     function isStaffOrApprover() {
@@ -279,26 +310,29 @@ service cloud.firestore {
         (list.size() < 3 || list[2] in ['1', '2', '3']);
     }
 
-    function isValidAttachmentItem(item) {
-      return (item is string && item.size() >= 1 && isValidUrl(item)) ||
-        (item is map &&
-          item.keys().hasOnly(['name', 'url', 'type', 'size', 'uploadedAt']) &&
-          item.keys().hasAll(['name', 'url']) &&
-          isValidStringRange(item.name, 1, 150) &&
-          isValidUrl(item.url) &&
-          (!('type' in item) || item.type == null || isValidStringRange(item.type, 0, 100)) &&
-          (!('size' in item) || item.size == null || isValidNumberRange(item.size, 0, 20971520)) &&
-          (!('uploadedAt' in item) || item.uploadedAt == null || item.uploadedAt is timestamp || isValidIsoDateString(item.uploadedAt)));
+    function isValidAttachmentUrl(url) {
+      return url is string && url.size() >= 1 && isValidUrl(url);
+    }
+
+    function isValidAttachmentMap(meta) {
+      return meta is map &&
+        meta.keys().hasOnly(['name', 'url', 'type', 'size', 'uploadedAt']) &&
+        meta.keys().hasAll(['name', 'url']) &&
+        isValidStringRange(meta.name, 1, 150) &&
+        isValidUrl(meta.url) &&
+        (!('type' in meta) || meta.type == null || isValidStringRange(meta.type, 0, 100)) &&
+        (!('size' in meta) || meta.size == null || isValidNumberRange(meta.size, 0, 20971520)) &&
+        (!('uploadedAt' in meta) || meta.uploadedAt == null || meta.uploadedAt is timestamp || isValidIsoDateString(meta.uploadedAt));
     }
 
     function isValidAttachments(list) {
       return list is list &&
         list.size() <= 5 &&
-        (list.size() < 1 || isValidAttachmentItem(list[0])) &&
-        (list.size() < 2 || isValidAttachmentItem(list[1])) &&
-        (list.size() < 3 || isValidAttachmentItem(list[2])) &&
-        (list.size() < 4 || isValidAttachmentItem(list[3])) &&
-        (list.size() < 5 || isValidAttachmentItem(list[4]));
+        (list.size() < 1 || isValidAttachmentUrl(list[0]) || isValidAttachmentMap(list[0])) &&
+        (list.size() < 2 || isValidAttachmentUrl(list[1]) || isValidAttachmentMap(list[1])) &&
+        (list.size() < 3 || isValidAttachmentUrl(list[2]) || isValidAttachmentMap(list[2])) &&
+        (list.size() < 4 || isValidAttachmentUrl(list[3]) || isValidAttachmentMap(list[3])) &&
+        (list.size() < 5 || isValidAttachmentUrl(list[4]) || isValidAttachmentMap(list[4]));
     }
 
     // Ensures staff cannot forge approval fields that were unset or alter existing approval metadata
@@ -315,7 +349,7 @@ service cloud.firestore {
     function isValidUser(data) {
       return hasOnlyAllowedFields(['role', 'active', 'email', 'displayName', 'lecturerId', 'createdAt', 'updatedAt']) &&
         hasRequiredFields(['role', 'active', 'email', 'displayName', 'createdAt', 'updatedAt']) &&
-        data.role in ['staff', 'approver', 'lecturer'] &&
+        data.role in ['super_admin', 'approver', 'staff', 'lecturer'] &&
         data.active is bool &&
         isValidEmail(data.email) &&
         isValidStringRange(data.displayName, 1, 120) &&
@@ -485,11 +519,14 @@ service cloud.firestore {
         isRecent(data.timestamp) &&
         data.actorUid is string && data.actorUid == request.auth.uid &&
         data.actorEmail is string && (data.actorEmail == '' || isValidEmail(data.actorEmail)) &&
-        (!hasAuthEmail() || data.actorEmail == request.auth.token.email) &&
+        (!hasAuthEmail() || data.actorEmail.lower() == request.auth.token.email.lower()) &&
         isValidStringRange(data.actorName, 1, 120) &&
-        data.actorRole in ['staff', 'approver'] &&
-        ((hasUserProfile() && data.actorRole == getUserProfile().role) ||
-          (!hasUserProfile() && isBootstrapApprover() && data.actorRole == 'approver')) &&
+        data.actorRole in ['super_admin', 'approver', 'staff'] &&
+        (
+          (isBootstrapSuperAdmin() && data.actorRole == 'super_admin') ||
+          (hasUserProfile() && data.actorRole == userRole()) ||
+          (!hasUserProfile() && isBootstrapApprover() && data.actorRole == 'approver')
+        ) &&
         isValidStringRange(data.action, 1, 64) &&
         isValidStringRange(data.targetType, 1, 64) &&
         isValidStringRange(data.targetId, 1, 128) &&
@@ -502,11 +539,12 @@ service cloud.firestore {
 
     // Users & RBAC profiles (contains PII: email)
     match /users/{uid} {
-      // Owner can read own profile; active staff/approver can read all users for administration.
+      // Owner can read own profile; active staff/approver/super_admin can read all users for administration.
       allow read: if isOwner(uid) || isStaffOrApprover();
 
       // Self-registration strictly locked to role=='lecturer' and active==true (prevents privilege escalation).
-      // Active approver (or bootstrap approver) may also provision accounts.
+      // Super Admin may bootstrap own users/{uid} doc with role=='super_admin' & active==true, or provision users.
+      // Regular Approver may only provision non-super_admin roles and cannot pre-create the permanent Super Admin email.
       allow create: if isValidUser(request.resource.data) &&
         uidUnchanged() &&
         isRecent(request.resource.data.createdAt) &&
@@ -516,12 +554,26 @@ service cloud.firestore {
             request.resource.data.role == 'lecturer' &&
             request.resource.data.active == true &&
             hasAuthEmail() &&
-            request.resource.data.email == request.auth.token.email) ||
-          isApprover()
+            request.resource.data.email.lower() == request.auth.token.email.lower()) ||
+          (isSuperAdmin() &&
+            isOwner(uid) &&
+            request.resource.data.role == 'super_admin' &&
+            request.resource.data.active == true &&
+            hasAuthEmail() &&
+            request.resource.data.email.lower() == request.auth.token.email.lower()) ||
+          (isSuperAdmin() &&
+            uid != request.auth.uid &&
+            !isPermanentSuperAdminEmail(request.resource.data.email)) ||
+          (isApprover() &&
+            !isSuperAdmin() &&
+            request.resource.data.role in ['approver', 'staff', 'lecturer'] &&
+            !isPermanentSuperAdminEmail(request.resource.data.email))
         );
 
       // Users may only update their own displayName & updatedAt (never role, active, email, lecturerId, createdAt).
-      // Only active approvers may update another user's role, active flag, or lecturerId.
+      // Only Super Admin may assign/revoke 'super_admin' or modify a 'super_admin' user; permanent Super Admin
+      // profile (watcharaphon.c@bcn.ac.th) cannot be modified by other users.
+      // Regular Approvers may manage non-super_admin users only and cannot assign 'super_admin' or alter own role/active.
       allow update: if isValidUser(request.resource.data) &&
         uidNotModified() &&
         areImmutableFieldsUnchanged(['createdAt', 'email']) &&
@@ -532,7 +584,18 @@ service cloud.firestore {
             request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'updatedAt']) &&
             request.resource.data.role == resource.data.role &&
             request.resource.data.active == resource.data.active) ||
+          (isSuperAdmin() &&
+            uid == request.auth.uid &&
+            request.resource.data.active == resource.data.active &&
+            (request.resource.data.role == resource.data.role ||
+              (isBootstrapSuperAdmin() && request.resource.data.role == 'super_admin'))) ||
+          (isSuperAdmin() &&
+            uid != request.auth.uid &&
+            !('email' in resource.data && isPermanentSuperAdminEmail(resource.data.email))) ||
           (isApprover() &&
+            !isSuperAdmin() &&
+            !isProtectedSuperAdminDoc(resource.data) &&
+            request.resource.data.role in ['approver', 'staff', 'lecturer'] &&
             (uid != request.auth.uid ||
               (request.resource.data.role == resource.data.role &&
                request.resource.data.active == resource.data.active)))
@@ -544,7 +607,7 @@ service cloud.firestore {
 
     // Non-sensitive program rates & curriculum configuration
     match /settings/program {
-      allow read: if isActiveUser();
+      allow read: if isActiveUser() || isApprover();
       allow create, update: if isStaffOrApprover() &&
         isValidProgramSettings(request.resource.data);
       allow delete: if false;
@@ -578,7 +641,7 @@ service cloud.firestore {
 
     // Master course catalog (non-PII)
     match /courses/{courseId} {
-      allow read: if isActiveUser();
+      allow read: if isActiveUser() || isApprover();
 
       allow create: if isStaffOrApprover() &&
         isValidCourse(request.resource.data) &&
