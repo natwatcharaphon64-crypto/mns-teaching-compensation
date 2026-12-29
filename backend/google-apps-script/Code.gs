@@ -40,7 +40,8 @@ const HEADERS = {
     'ตำแหน่งวิชาการ', 'ชื่ออาจารย์', 'อีเมลอาจารย์', 'ประเภทอาจารย์',
     'หมวดค่าตอบแทน', 'รายละเอียดลักษณะงาน', 'รูปแบบคำนวณ', 'จำนวน', 'หน่วย',
     'อัตรา', 'จำนวนเงิน', 'วันที่จ่าย', 'สถานะ', 'ผู้อนุมัติ',
-    'หมายเหตุอนุมัติ', 'หลักฐานแนบ(JSON)', 'หมายเหตุ', 'อัปเดตล่าสุด'
+    'หมายเหตุอนุมัติ', 'หลักฐานแนบ(JSON)', 'หมายเหตุ', 'อัปเดตล่าสุด',
+    'วันที่สอน/สอบ', 'เวลาเริ่ม', 'เวลาสิ้นสุด'
   ],
   lecturers: [
     'id', 'ตำแหน่งวิชาการ', 'ชื่อ-นามสกุล', 'ประเภทอาจารย์',
@@ -167,6 +168,9 @@ function readEntries_(ss) {
       amount: amount || 0,
       taxRate: 0,
       paymentDate: formatDateCell_(r[16]),
+      activityDate: formatDateCell_(r[23]),
+      activityTimeStart: formatTimeCell_(r[24]),
+      activityTimeEnd: formatTimeCell_(r[25]),
       status: String(r[17] || 'รออนุมัติ').trim(),
       approvedBy: String(r[18] || '').trim(),
       approvalNote: String(r[19] || '').trim(),
@@ -181,6 +185,14 @@ function formatDateCell_(val) {
   if (!val) return '';
   if (Object.prototype.toString.call(val) === '[object Date]' && !isNaN(val.getTime())) {
     return Utilities.formatDate(val, Session.getScriptTimeZone() || 'Asia/Bangkok', 'yyyy-MM-dd');
+  }
+  return String(val).trim();
+}
+
+function formatTimeCell_(val) {
+  if (!val) return '';
+  if (Object.prototype.toString.call(val) === '[object Date]' && !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, Session.getScriptTimeZone() || 'Asia/Bangkok', 'HH:mm');
   }
   return String(val).trim();
 }
@@ -452,7 +464,10 @@ function doPost(e) {
             String(en.approvalNote || ''),
             JSON.stringify(Array.isArray(en.attachments) ? en.attachments : []),
             String(en.note || ''),
-            nowIso
+            nowIso,
+            asText_(en.activityDate || ''),
+            asText_(en.activityTimeStart || ''),
+            asText_(en.activityTimeEnd || '')
           ];
         });
         writeTableRows_(shE, HEADERS.entries, rowsE);

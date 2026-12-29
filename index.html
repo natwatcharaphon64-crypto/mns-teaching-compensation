@@ -876,16 +876,10 @@
           </div>
         </div>
 
-        <!-- Quick Pick from Master Data -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 panel-soft p-3">
-          <div>
-            <label for="entry-pick-lecturer" class="block text-xs font-semibold mb-1">เลือกอาจารย์จากทะเบียน (Auto-fill)</label>
-            <select id="entry-pick-lecturer" class="input-ctrl w-full"><option value="">-- พิมพ์เอง หรือเลือกจากทะเบียนอาจารย์ --</option></select>
-          </div>
-          <div>
-            <label for="entry-pick-course" class="block text-xs font-semibold mb-1">เลือกรายวิชาจากทะเบียน พย.ม. (Auto-fill)</label>
-            <select id="entry-pick-course" class="input-ctrl w-full"><option value="">-- พิมพ์เอง หรือเลือกจากทะเบียนรายวิชา --</option></select>
-          </div>
+        <!-- Quick Pick Lecturer from Master Data -->
+        <div class="panel-soft p-3">
+          <label for="entry-pick-lecturer" class="block text-xs font-semibold mb-1">เลือกอาจารย์จากทะเบียน (Auto-fill ข้อมูลอาจารย์และเกณฑ์อัตรา)</label>
+          <select id="entry-pick-lecturer" class="input-ctrl w-full"><option value="">-- พิมพ์เอง หรือเลือกจากทะเบียนอาจารย์ --</option></select>
         </div>
 
         <!-- Lecturer Info -->
@@ -912,17 +906,47 @@
           </div>
         </div>
 
-        <!-- Course & Category -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Unified Course / Activity Dropdown -->
+        <div class="space-y-2">
           <div>
-            <label for="entry-course-code" class="block text-xs font-medium mb-1">รหัสวิชา / รหัสงาน *</label>
-            <input id="entry-course-code" type="text" required placeholder="เช่น 0100500101" list="list-course-codes" class="input-ctrl w-full" />
-            <datalist id="list-course-codes"></datalist>
+            <label for="entry-course-select" class="block text-xs font-medium mb-1">รายวิชา / กิจกรรม (รหัสวิชา — ชื่อรายวิชา) *</label>
+            <select id="entry-course-select" required class="input-ctrl w-full">
+              <option value="">-- กรุณาเลือกรายวิชาหรือกิจกรรม --</option>
+            </select>
           </div>
-          <div class="sm:col-span-2">
-            <label for="entry-course-name" class="block text-xs font-medium mb-1">ชื่อรายวิชา / ชื่อกิจกรรม *</label>
-            <input id="entry-course-name" type="text" required placeholder="เช่น ทฤษฎีและแนวคิดทางการพยาบาล" list="list-course-names" class="input-ctrl w-full" />
-            <datalist id="list-course-names"></datalist>
+          <div id="custom-course-wrap" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 panel-soft p-3">
+            <div>
+              <label for="entry-course-code" class="block text-xs font-medium mb-1">ระบุรหัสวิชา / รหัสงาน *</label>
+              <input id="entry-course-code" type="text" placeholder="เช่น 0100500101 หรือ ADM-04" list="list-course-codes" class="input-ctrl w-full" />
+              <datalist id="list-course-codes"></datalist>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="entry-course-name" class="block text-xs font-medium mb-1">ระบุชื่อรายวิชา / ชื่อกิจกรรม *</label>
+              <input id="entry-course-name" type="text" placeholder="เช่น ทฤษฎีและแนวคิดทางการพยาบาล" list="list-course-names" class="input-ctrl w-full" />
+              <datalist id="list-course-names"></datalist>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teaching / Exam Date & Time -->
+        <div class="panel-soft p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold">วัน-เดือน-ปี และเวลาในการสอน / สอบ</span>
+            <span id="activity-duration-badge" class="hidden badge badge-primary tabular-nums">0 ชม.</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="entry-activity-date" class="block text-xs text-[var(--muted-foreground)] mb-1">วันที่สอน / สอบ (วัน/เดือน/ปี)</label>
+              <input id="entry-activity-date" type="date" class="input-ctrl w-full" />
+            </div>
+            <div>
+              <label for="entry-time-start" class="block text-xs text-[var(--muted-foreground)] mb-1">เวลาเริ่ม</label>
+              <input id="entry-time-start" type="time" class="input-ctrl w-full tabular-nums" />
+            </div>
+            <div>
+              <label for="entry-time-end" class="block text-xs text-[var(--muted-foreground)] mb-1">เวลาสิ้นสุด</label>
+              <input id="entry-time-end" type="time" class="input-ctrl w-full tabular-nums" />
+            </div>
           </div>
         </div>
 
@@ -1953,6 +1977,9 @@
         status: r[15],
         note: r[16],
         paymentDate: r[17] || '',
+        activityDate: '',
+        activityTimeStart: '',
+        activityTimeEnd: '',
         approvalNote: '',
         approvedBy: r[15] === 'อนุมัติแล้ว' || r[15] === 'จ่ายแล้ว' ? 'รศ.ดร. วิภาดา ศิริเจริญ' : '',
         attachments: i === 3 ? [{ name: 'คำสั่งแต่งตั้งอาจารย์พิเศษ_2567.pdf', url: '' }] : []
@@ -2377,7 +2404,7 @@
         updateSheetsMetaFromResponse(data);
         if (Array.isArray(data.entries)) {
           state.entries = data.entries.map((x) => ({
-            paymentDate: '', approvalNote: '', approvedBy: '', attachments: [], taxRate: 0, ...x, taxRate: 0
+            paymentDate: '', activityDate: '', activityTimeStart: '', activityTimeEnd: '', approvalNote: '', approvedBy: '', attachments: [], taxRate: 0, ...x, taxRate: 0
           }));
         }
         if (Array.isArray(data.lecturers) && data.lecturers.length > 0) {
@@ -2602,6 +2629,9 @@
           if (!isUntouchedOld) {
             state.entries = e.map((x) => ({
               paymentDate: '',
+              activityDate: '',
+              activityTimeStart: '',
+              activityTimeEnd: '',
               approvalNote: '',
               approvedBy: '',
               attachments: [],
@@ -2652,6 +2682,29 @@
       if (Number.isNaN(d.getTime())) return iso;
       return d.toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' });
     };
+    const fmtActivityTimeRange = (start, end) => {
+      const s = String(start || '').trim(), en = String(end || '').trim();
+      if (s && en) return `${s}–${en} น.`;
+      if (s) return `${s} น.`;
+      if (en) return `ถึง ${en} น.`;
+      return '';
+    };
+    const fmtActivitySchedule = (e) => {
+      const dStr = e?.activityDate ? fmtThaiDate(e.activityDate) : '';
+      const tStr = fmtActivityTimeRange(e?.activityTimeStart, e?.activityTimeEnd);
+      if (dStr && tStr) return `${dStr} • ${tStr}`;
+      return dStr || tStr || '';
+    };
+    function computeHoursFromTimeRange(start, end) {
+      if (!start || !end) return null;
+      const m1 = String(start).match(/^(\d{1,2}):(\d{2})$/);
+      const m2 = String(end).match(/^(\d{1,2}):(\d{2})$/);
+      if (!m1 || !m2) return null;
+      const mins1 = Number(m1[1]) * 60 + Number(m1[2]);
+      const mins2 = Number(m2[1]) * 60 + Number(m2[2]);
+      if (mins2 <= mins1) return null;
+      return Math.round(((mins2 - mins1) / 60) * 100) / 100;
+    }
 
     function getThemeColor(cssVar, fallback) {
       const val = getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim();
@@ -3403,6 +3456,7 @@
                     <td>
                       <div class="font-medium"><span class="font-mono text-[var(--primary)] mr-1">${escHtml(e.courseCode)}</span>${escHtml(e.courseName)}</div>
                       <div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.subType)} • ${e.calcMode === 'direct' ? 'ยอดตรง' : `${e.quantity} ${e.unit} × ${fmtNum(e.rate)}`}</div>
+                      ${fmtActivitySchedule(e) ? `<div class="text-xs text-[var(--primary)] tabular-nums mt-0.5">📅 ${escHtml(fmtActivitySchedule(e))}</div>` : ''}
                       ${(e.attachments && e.attachments.length) ? `<div class="text-xs text-[var(--link)] mt-0.5">📎 แนบหลักฐาน ${e.attachments.length} ไฟล์</div>` : ''}
                     </td>
                     <td><div class="font-medium">${escHtml(fullLecturer(e))}</div><div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.lecturerType)}</div></td>
@@ -3685,6 +3739,7 @@
                     <td class="whitespace-nowrap font-medium tabular-nums">${escHtml(e.academicYear)} / ${escHtml(e.semester)}</td>
                     <td>
                       <div class="font-medium"><span class="font-mono text-[var(--primary)] mr-1">${escHtml(e.courseCode)}</span>${escHtml(e.courseName)}</div>
+                      ${fmtActivitySchedule(e) ? `<div class="text-xs text-[var(--primary)] tabular-nums mt-0.5">📅 ${escHtml(fmtActivitySchedule(e))}</div>` : ''}
                       ${e.note ? `<div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.note)}</div>` : ''}
                       ${(e.attachments && e.attachments.length) ? `<div class="flex flex-wrap gap-1 mt-0.5">${e.attachments.map((at) => `<span class="badge badge-muted">📎 ${escHtml(at.name)}</span>`).join('')}</div>` : ''}
                     </td>
@@ -3973,13 +4028,17 @@
       const cat = document.getElementById('entry-category').value;
       const unit = document.getElementById('entry-unit').value;
       const qty = Number(document.getElementById('entry-qty').value || 0);
+      const actDate = document.getElementById('entry-activity-date')?.value || '';
+      const actStart = document.getElementById('entry-time-start')?.value || '';
 
       const warnings = [];
       if (year && code && lec) {
         const dup = state.entries.find((e) =>
           e.id !== id && e.academicYear === year && e.semester === sem &&
           e.courseCode.toLowerCase() === code && e.lecturerName === lec &&
-          e.lecturerType === ltype && e.subType === sub
+          e.lecturerType === ltype && e.subType === sub &&
+          (e.activityDate || '') === actDate &&
+          (e.activityTimeStart || '') === actStart
         );
         if (dup) {
           warnings.push(`⚠ พบรายการที่ซ้ำกัน: ${fullLecturer(dup)} ในวิชา ${dup.courseCode} (${year}/${sem}) บทบาท "${ltype}" ยอด ${fmtBaht(dup.amount)} — กรุณาตรวจสอบก่อนบันทึก`);
@@ -4030,14 +4089,109 @@
       }));
     }
 
+    const STANDARD_ACTIVITIES = [
+      { courseCode: 'ADM-01', courseName: 'งานบริหารหลักสูตร พย.ม.', defaultHours: 0 },
+      { courseCode: 'ADM-03', courseName: 'โครงการปฐมนิเทศนักศึกษา พย.ม.', defaultHours: 0 }
+    ];
+
+    function buildCourseDropdownOptions() {
+      const seen = new Set();
+      const opts = [];
+      state.courses.forEach((c) => {
+        const key = `${c.courseCode}||${c.courseName}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          opts.push({ value: key, code: c.courseCode, name: c.courseName, defaultHours: Number(c.defaultHours || 0), group: 'รายวิชาหลักสูตร พย.ม.' });
+        }
+      });
+      STANDARD_ACTIVITIES.forEach((a) => {
+        const key = `${a.courseCode}||${a.courseName}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          opts.push({ value: key, code: a.courseCode, name: a.courseName, defaultHours: 0, group: 'กิจกรรม / งานบริหารหลักสูตร' });
+        }
+      });
+      return opts;
+    }
+
+    function syncCourseSelectionUI(autoUpdateHours = false) {
+      const sel = document.getElementById('entry-course-select');
+      const wrap = document.getElementById('custom-course-wrap');
+      const codeInput = document.getElementById('entry-course-code');
+      const nameInput = document.getElementById('entry-course-name');
+      if (!sel || !wrap || !codeInput || !nameInput) return;
+
+      const val = sel.value;
+      if (val === '__custom__') {
+        wrap.classList.remove('hidden');
+        codeInput.required = true;
+        nameInput.required = true;
+      } else {
+        wrap.classList.add('hidden');
+        codeInput.required = false;
+        nameInput.required = false;
+        if (val && val.includes('||')) {
+          const [code, ...rest] = val.split('||');
+          const name = rest.join('||');
+          codeInput.value = code;
+          nameInput.value = name;
+          if (autoUpdateHours) {
+            const c = state.courses.find((x) => x.courseCode === code && x.courseName === name);
+            const hasTimeRange = Boolean(computeHoursFromTimeRange(
+              document.getElementById('entry-time-start')?.value,
+              document.getElementById('entry-time-end')?.value
+            ));
+            if (c && c.defaultHours > 0 && document.getElementById('entry-unit').value === 'ชั่วโมง' && !hasTimeRange) {
+              document.getElementById('entry-qty').value = c.defaultHours;
+            }
+          }
+        } else {
+          codeInput.value = '';
+          nameInput.value = '';
+        }
+      }
+      updateEntryCalcPreview();
+    }
+
+    function syncActivityTimeDuration(autoApplyToQty = false) {
+      const s = document.getElementById('entry-time-start')?.value || '';
+      const en = document.getElementById('entry-time-end')?.value || '';
+      const badge = document.getElementById('activity-duration-badge');
+      const hrs = computeHoursFromTimeRange(s, en);
+      if (badge) {
+        if (hrs !== null) {
+          badge.textContent = `ระยะเวลา ${fmtNum(hrs, hrs % 1 ? 1 : 0)} ชม.`;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+      if (autoApplyToQty && hrs !== null && state.entryMode === 'formula' && document.getElementById('entry-unit')?.value === 'ชั่วโมง') {
+        document.getElementById('entry-qty').value = hrs;
+      }
+      updateEntryCalcPreview();
+    }
+
     function openEntryModal(entry) {
-      // Populate quick-pick dropdowns from Master Data
+      // Populate Lecturer Quick-Pick from Master Data
       const pickLec = document.getElementById('entry-pick-lecturer');
       pickLec.innerHTML = '<option value="">-- เลือกอาจารย์จากทะเบียน --</option>' +
         state.lecturers.map((l) => `<option value="${escHtml(l.id)}">${escHtml(l.academicRank)} ${escHtml(l.lecturerName)} (${escHtml(l.defaultLecturerType)})</option>`).join('');
-      const pickCrs = document.getElementById('entry-pick-course');
-      pickCrs.innerHTML = '<option value="">-- เลือกรายวิชาจากทะเบียน พย.ม. --</option>' +
-        state.courses.map((c) => `<option value="${escHtml(c.id)}">${escHtml(c.courseCode)} ${escHtml(c.courseName)}</option>`).join('');
+
+      // Populate Unified Course / Activity Dropdown
+      const crsSel = document.getElementById('entry-course-select');
+      const opts = buildCourseDropdownOptions();
+      const courseOpts = opts.filter((o) => o.group === 'รายวิชาหลักสูตร พย.ม.');
+      const actOpts = opts.filter((o) => o.group !== 'รายวิชาหลักสูตร พย.ม.');
+      crsSel.innerHTML =
+        '<option value="">-- กรุณาเลือกรายวิชาหรือกิจกรรม (รหัสวิชา — ชื่อรายวิชา) --</option>' +
+        `<optgroup label="รายวิชาหลักสูตรพยาบาลศาสตรมหาบัณฑิต (${courseOpts.length} วิชา)">` +
+        courseOpts.map((o) => `<option value="${escHtml(o.value)}">${escHtml(o.code)} — ${escHtml(o.name)}</option>`).join('') +
+        '</optgroup>' +
+        '<optgroup label="กิจกรรม / งานบริหารหลักสูตร">' +
+        actOpts.map((o) => `<option value="${escHtml(o.value)}">${escHtml(o.code)} — ${escHtml(o.name)}</option>`).join('') +
+        '</optgroup>' +
+        '<option value="__custom__">+ อื่นๆ (ระบุรหัสวิชาและชื่อกิจกรรมเอง)</option>';
 
       document.getElementById('modal-entry-title').textContent = entry ? 'แก้ไขรายการค่าตอบแทน' : 'เพิ่มรายการค่าตอบแทนใหม่';
       document.getElementById('entry-id').value = entry?.id || '';
@@ -4047,6 +4201,9 @@
       document.getElementById('entry-status').value = entry?.status || 'รออนุมัติ';
       document.getElementById('entry-rank').value = entry?.academicRank || 'รศ.ดร.';
       document.getElementById('entry-lecturer').value = entry?.lecturerName || '';
+      document.getElementById('entry-activity-date').value = entry?.activityDate || '';
+      document.getElementById('entry-time-start').value = entry?.activityTimeStart || '';
+      document.getElementById('entry-time-end').value = entry?.activityTimeEnd || '';
 
       const lecTypeSel = document.getElementById('entry-lecturer-type');
       const targetLecType = entry?.lecturerType || (state.filters.lecturerType !== 'all' ? state.filters.lecturerType : LECTURER_TYPES[0]);
@@ -4055,8 +4212,25 @@
       }
       lecTypeSel.value = targetLecType;
 
-      document.getElementById('entry-course-code').value = entry?.courseCode || '';
-      document.getElementById('entry-course-name').value = entry?.courseName || '';
+      // Match existing entry to unified course dropdown (or fallback to custom)
+      if (entry && (entry.courseCode || entry.courseName)) {
+        const exactKey = `${entry.courseCode || ''}||${entry.courseName || ''}`;
+        const byCode = opts.find((o) => o.value === exactKey) || opts.find((o) => o.code === entry.courseCode);
+        if (byCode && byCode.value === exactKey) {
+          crsSel.value = byCode.value;
+          document.getElementById('entry-course-code').value = byCode.code;
+          document.getElementById('entry-course-name').value = byCode.name;
+        } else {
+          crsSel.value = '__custom__';
+          document.getElementById('entry-course-code').value = entry.courseCode || '';
+          document.getElementById('entry-course-name').value = entry.courseName || '';
+        }
+      } else {
+        crsSel.value = '';
+        document.getElementById('entry-course-code').value = '';
+        document.getElementById('entry-course-name').value = '';
+      }
+
       const cat = entry?.category || 'teaching';
       document.getElementById('entry-category').value = cat;
       populateSubtypeOptions(cat, entry?.subType || null);
@@ -4080,6 +4254,8 @@
       }
       renderDraftAttachments();
       setEntryMode(mode);
+      syncCourseSelectionUI(false);
+      syncActivityTimeDuration(false);
       document.getElementById('modal-entry').classList.remove('hidden');
     }
 
@@ -4161,7 +4337,7 @@
       document.getElementById('modal-detail-tbody').innerHTML = sorted.map((e) => `
         <tr>
           <td class="whitespace-nowrap tabular-nums">${escHtml(e.academicYear)}/${escHtml(e.semester)}</td>
-          <td><div class="font-medium"><span class="font-mono text-[var(--primary)] mr-1">${escHtml(e.courseCode)}</span>${escHtml(e.courseName)}</div>${e.note ? `<div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.note)}</div>` : ''}</td>
+          <td><div class="font-medium"><span class="font-mono text-[var(--primary)] mr-1">${escHtml(e.courseCode)}</span>${escHtml(e.courseName)}</div>${fmtActivitySchedule(e) ? `<div class="text-xs text-[var(--primary)] tabular-nums">📅 ${escHtml(fmtActivitySchedule(e))}</div>` : ''}${e.note ? `<div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.note)}</div>` : ''}</td>
           <td><div class="whitespace-nowrap font-medium">${escHtml(fullLecturer(e))}</div><div class="text-xs text-[var(--muted-foreground)]">${escHtml(e.lecturerType)}</div></td>
           <td><div>${categoryBadgeHtml(e.category)}</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escHtml(e.subType)}</div></td>
           <td class="text-right tabular-nums text-xs text-[var(--muted-foreground)] whitespace-nowrap">${e.calcMode === 'direct' ? 'ยอดตรง' : `${fmtNum(e.quantity, e.quantity % 1 ? 1 : 0)} ${escHtml(e.unit)} × ${fmtNum(e.rate)}`}</td>
@@ -4274,7 +4450,7 @@
           <table>
             <thead><tr><th style="text-align:center">ที่</th><th>ปี/ภาค</th><th>รายวิชา / รายละเอียดค่าตอบแทน</th><th>ประเภทอาจารย์</th><th style="text-align:right">การคำนวณ</th><th style="text-align:right">จำนวนเงิน (บาท)</th></tr></thead>
             <tbody>
-              ${items.map((e, i) => `<tr><td style="text-align:center">${i + 1}</td><td>${escHtml(e.academicYear)}/${escHtml(e.semester)}</td><td>${escHtml(e.courseCode)} ${escHtml(e.courseName)} (${escHtml(e.subType)})</td><td>${escHtml(e.lecturerType)}</td><td style="text-align:right">${e.calcMode === 'direct' ? 'ยอดตรง' : `${e.quantity} ${e.unit} × ${fmtNum(e.rate)}`}</td><td style="text-align:right">${fmtNum(e.amount, 2)}</td></tr>`).join('')}
+              ${items.map((e, i) => `<tr><td style="text-align:center">${i + 1}</td><td>${escHtml(e.academicYear)}/${escHtml(e.semester)}</td><td>${escHtml(e.courseCode)} ${escHtml(e.courseName)} (${escHtml(e.subType)})${fmtActivitySchedule(e) ? ` [${escHtml(fmtActivitySchedule(e))}]` : ''}</td><td>${escHtml(e.lecturerType)}</td><td style="text-align:right">${e.calcMode === 'direct' ? 'ยอดตรง' : `${e.quantity} ${e.unit} × ${fmtNum(e.rate)}`}</td><td style="text-align:right">${fmtNum(e.amount, 2)}</td></tr>`).join('')}
             </tbody>
             <tfoot><tr><td colspan="5">รวมเป็นเงินทั้งสิ้น (${escHtml(bahtText(sum.gross))})</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
           </table>
@@ -4337,9 +4513,9 @@
       }
       return {
         name: 'รายงานค่าตอบแทน_รายการทั้งหมด', title: 'รายงานรายละเอียดค่าตอบแทนอาจารย์ทั้งหมด', grandNet: tot.gross,
-        headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาค' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา' }, { label: 'อาจารย์' }, { label: 'ประเภทอาจารย์' }, { label: 'ประเภทค่าตอบแทน' }, { label: 'รายละเอียด' }, { label: 'จำนวน', align: 'right' }, { label: 'หน่วย' }, { label: 'อัตรา', align: 'right' }, { label: 'จำนวนเงิน', align: 'right' }, { label: 'วันที่จ่าย' }, { label: 'สถานะ' }],
-        rows: filtered.map((e) => [e.academicYear, e.semester, e.courseCode, e.courseName, fullLecturer(e), e.lecturerType, CATEGORIES[e.category]?.label || e.category, e.subType, e.quantity, e.unit, e.rate, Number(e.amount).toFixed(2), e.paymentDate || '', e.status]),
-        footer: ['รวมทั้งหมด', filtered.length + ' รายการ', '', '', '', '', '', '', '', '', '', tot.gross.toFixed(2), '', '']
+        headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาค' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา' }, { label: 'วัน-เวลาสอน/สอบ' }, { label: 'อาจารย์' }, { label: 'ประเภทอาจารย์' }, { label: 'ประเภทค่าตอบแทน' }, { label: 'รายละเอียด' }, { label: 'จำนวน', align: 'right' }, { label: 'หน่วย' }, { label: 'อัตรา', align: 'right' }, { label: 'จำนวนเงิน', align: 'right' }, { label: 'วันที่จ่าย' }, { label: 'สถานะ' }],
+        rows: filtered.map((e) => [e.academicYear, e.semester, e.courseCode, e.courseName, fmtActivitySchedule(e), fullLecturer(e), e.lecturerType, CATEGORIES[e.category]?.label || e.category, e.subType, e.quantity, e.unit, e.rate, Number(e.amount).toFixed(2), e.paymentDate || '', e.status]),
+        footer: ['รวมทั้งหมด', filtered.length + ' รายการ', '', '', '', '', '', '', '', '', '', '', tot.gross.toFixed(2), '', '']
       };
     }
 
@@ -4418,7 +4594,7 @@
         { name: 'สรุปรายวิชา', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา/กิจกรรม', 'รายชื่ออาจารย์', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด'], rows: byCourse.map((r) => [r.academicYear, SEMESTER_LABELS[r.semester] || r.semester, r.courseCode, r.courseName, Array.from(r.lecturers).join(', '), r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross]), colWidths: [12, 14, 14, 34, 34, 11, 14, 15, 15, 14, 15] },
         { name: 'สรุปรายบุคคล', headers: ['ชื่อ-นามสกุลอาจารย์', 'ประเภทอาจารย์', 'วิชา', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด'], rows: byLec.map((r) => [r.fullName, r.lecturerTypesText, r.courses.size, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross]), colWidths: [28, 36, 9, 11, 14, 15, 15, 14, 15] },
         { name: 'สรุปตามประเภทอาจารย์', headers: ['ลำดับ', 'ประเภทอาจารย์', 'อาจารย์', 'รายการ', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด'], rows: byLecType.map((r) => [r.order <= 10 ? r.order : '-', r.lecturerType, r.lecturers.size, r.count, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross]), colWidths: [8, 42, 10, 10, 11, 14, 15, 15, 14, 15] },
-        { name: 'รายการละเอียด', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา', 'ตำแหน่งวิชาการ', 'ชื่ออาจารย์', 'ประเภทอาจารย์', 'ประเภทค่าตอบแทน', 'รายละเอียด', 'จำนวน', 'หน่วย', 'อัตรา', 'จำนวนเงิน', 'วันที่จ่าย', 'สถานะ', 'หมายเหตุ'], rows: filtered.map((e) => [e.academicYear, e.semester, e.courseCode, e.courseName, e.academicRank, e.lecturerName, e.lecturerType, CATEGORIES[e.category]?.label || e.category, e.subType, Number(e.quantity), e.unit, Number(e.rate), Number(e.amount), e.paymentDate || '', e.status, e.note || '']), colWidths: [11, 10, 11, 28, 12, 22, 34, 16, 26, 9, 10, 12, 14, 12, 12, 24] }
+        { name: 'รายการละเอียด', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา', 'วันที่สอน/สอบ', 'เวลาสอน/สอบ', 'ตำแหน่งวิชาการ', 'ชื่ออาจารย์', 'ประเภทอาจารย์', 'ประเภทค่าตอบแทน', 'รายละเอียด', 'จำนวน', 'หน่วย', 'อัตรา', 'จำนวนเงิน', 'วันที่จ่าย', 'สถานะ', 'หมายเหตุ'], rows: filtered.map((e) => [e.academicYear, e.semester, e.courseCode, e.courseName, e.activityDate || '', fmtActivityTimeRange(e.activityTimeStart, e.activityTimeEnd), e.academicRank, e.lecturerName, e.lecturerType, CATEGORIES[e.category]?.label || e.category, e.subType, Number(e.quantity), e.unit, Number(e.rate), Number(e.amount), e.paymentDate || '', e.status, e.note || '']), colWidths: [11, 10, 11, 28, 13, 15, 12, 22, 34, 16, 26, 9, 10, 12, 14, 12, 12, 24] }
       ]);
       const stamp = new Date().toISOString().slice(0, 10);
       triggerDownload(blob, `รายงานค่าตอบแทนการสอน_พยม_${stamp}.xlsx`);
@@ -4518,7 +4694,7 @@
       const iYear = fc(['ปีการศึกษา', 'year']), iSem = fc(['ภาคการศึกษา', 'ภาค', 'semester']), iCode = fc(['รหัสวิชา', 'code']), iCName = fc(['ชื่อวิชา', 'ชื่อรายวิชา', 'course']),
         iRank = fc(['ตำแหน่ง', 'rank']), iLec = fc(['ชื่ออาจารย์', 'อาจารย์', 'lecturer']), iLType = fc(['ประเภทอาจารย์', 'lecturer_type']),
         iCat = fc(['ประเภทค่าตอบแทน', 'category']), iSub = fc(['รายละเอียด', 'subtype']), iQty = fc(['จำนวน', 'qty']), iUnit = fc(['หน่วย', 'unit']),
-        iRate = fc(['อัตรา', 'rate']), iAmt = fc(['จำนวนเงิน', 'ยอดเงิน', 'amount']), iDate = fc(['วันที่จ่าย', 'payment']),
+        iRate = fc(['อัตรา', 'rate']), iAmt = fc(['จำนวนเงิน', 'ยอดเงิน', 'amount']), iDate = fc(['วันที่จ่าย', 'payment']), iActDate = fc(['วันที่สอน', 'วันที่สอบ', 'activity_date']), iActTime = fc(['เวลาสอน', 'เวลาสอบ', 'เวลา', 'activity_time']),
         iStatus = fc(['สถานะ', 'status']), iNote = fc(['หมายเหตุ', 'note']);
 
       const result = [];
@@ -4546,7 +4722,7 @@
           academicRank: rank, lecturerName: lecName, lecturerEmail: master?.email || '', lecturerType: get(iLType, 'อาจารย์ผู้สอน'),
           category: cat, subType: get(iSub, SUBTYPES_BY_CATEGORY[cat][0].value), calcMode, quantity: qty, unit: get(iUnit, cat === 'teaching' ? 'ชั่วโมง' : 'รายการ'),
           rate: calcMode === 'direct' ? amt : rate, amount: amt, taxRate: 0,
-          paymentDate: get(iDate, ''), status, approvalNote: '', approvedBy: '', attachments: [], note: get(iNote, '')
+          paymentDate: get(iDate, ''), activityDate: get(iActDate, ''), activityTimeStart: (get(iActTime, '').match(/(\d{1,2}:\d{2})/) || [])[1] || '', activityTimeEnd: (get(iActTime, '').match(/\d{1,2}:\d{2}\s*[-–]\s*(\d{1,2}:\d{2})/) || [])[1] || '', status, approvalNote: '', approvedBy: '', attachments: [], note: get(iNote, '')
         });
       }
       return result;
@@ -4942,16 +5118,14 @@
         document.getElementById('entry-lecturer-type').value = l.defaultLecturerType;
         applyRoleStandardRate();
       });
-      document.getElementById('entry-pick-course').addEventListener('change', (e) => {
-        const c = state.courses.find((x) => x.id === e.target.value);
-        if (!c) return;
-        document.getElementById('entry-course-code').value = c.courseCode;
-        document.getElementById('entry-course-name').value = c.courseName;
-        if (c.defaultHours > 0 && document.getElementById('entry-unit').value === 'ชั่วโมง') {
-          document.getElementById('entry-qty').value = c.defaultHours;
-        }
-        updateEntryCalcPreview();
+      document.getElementById('entry-course-select').addEventListener('change', () => {
+        syncCourseSelectionUI(true);
       });
+      ['entry-time-start', 'entry-time-end'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', () => syncActivityTimeDuration(true));
+        document.getElementById(id).addEventListener('input', () => syncActivityTimeDuration(true));
+      });
+      document.getElementById('entry-activity-date').addEventListener('change', runLiveEntryValidation);
 
       document.getElementById('entry-category').addEventListener('change', (e) => {
         populateSubtypeOptions(e.target.value);
@@ -5007,12 +5181,26 @@
         let payDate = document.getElementById('entry-payment-date').value;
         if (status === 'จ่ายแล้ว' && !payDate) payDate = new Date().toISOString().slice(0, 10);
 
+        const cCode = document.getElementById('entry-course-code').value.trim();
+        const cName = document.getElementById('entry-course-name').value.trim();
+        if (!cCode || !cName) {
+          showToast('กรุณาเลือกรายวิชา/กิจกรรม หรือระบุรหัสวิชาและชื่อรายวิชาให้ครบถ้วน', 'warning');
+          return;
+        }
+        const actDate = document.getElementById('entry-activity-date').value;
+        const actStart = document.getElementById('entry-time-start').value;
+        const actEnd = document.getElementById('entry-time-end').value;
+        if (actStart && actEnd && computeHoursFromTimeRange(actStart, actEnd) === null) {
+          showToast('เวลาสิ้นสุดต้องมากกว่าเวลาเริ่ม', 'warning');
+          return;
+        }
+
         const record = {
           id: id || ('ent_' + Date.now()),
           academicYear: document.getElementById('entry-year').value.trim(),
           semester: document.getElementById('entry-semester').value,
-          courseCode: document.getElementById('entry-course-code').value.trim(),
-          courseName: document.getElementById('entry-course-name').value.trim(),
+          courseCode: cCode,
+          courseName: cName,
           academicRank: document.getElementById('entry-rank').value,
           lecturerName: lecName,
           lecturerEmail: master?.email || '',
@@ -5021,7 +5209,11 @@
           subType: document.getElementById('entry-subtype').value,
           calcMode: mode, quantity: qty, unit: mode === 'direct' ? 'รายการ' : document.getElementById('entry-unit').value,
           rate, amount, taxRate: 0,
-          paymentDate: payDate, status, approvalNote: '', approvedBy: status === 'อนุมัติแล้ว' || status === 'จ่ายแล้ว' ? getCurrentActor().name : '',
+          paymentDate: payDate,
+          activityDate: actDate,
+          activityTimeStart: actStart,
+          activityTimeEnd: actEnd,
+          status, approvalNote: '', approvedBy: status === 'อนุมัติแล้ว' || status === 'จ่ายแล้ว' ? getCurrentActor().name : '',
           attachments: structuredClone(state.draftAttachments),
           note: document.getElementById('entry-note').value.trim()
         };
@@ -5359,7 +5551,7 @@
     }
 
     // Expose pure helpers & auth callback for standalone bridge / testing
-    window.__mnsHelpers = { bahtText, maskSensitive, resolveRoleByEmail, completeGmailLogin, parseLecturerCsvRows, parseCsvText, pullFromGoogleSheets, pushToGoogleSheets, connectGoogleSheetsDb };
+    window.__mnsHelpers = { bahtText, maskSensitive, resolveRoleByEmail, completeGmailLogin, parseLecturerCsvRows, parseCsvText, pullFromGoogleSheets, pushToGoogleSheets, connectGoogleSheetsDb, computeHoursFromTimeRange, fmtActivitySchedule };
 
     // Boot
     loadState();
