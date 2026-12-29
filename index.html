@@ -206,7 +206,9 @@
     #auth-user-dropdown.hidden,
     #gmail-oauth-setup-box.hidden,
     #gmail-oauth-setup-toggle-wrap.hidden,
-    #btn-close-gmail-login.hidden { display: none !important; }
+    #btn-close-gmail-login.hidden,
+    #dashboard-section.hidden,
+    #main-content.hidden { display: none !important; }
 
     .btn-google {
       background-color: var(--card);
@@ -415,7 +417,7 @@
         <div>
           <div class="sidebar-group-title">ภาพรวม</div>
           <div class="space-y-1">
-            <button id="side-nav-dashboard" type="button" title="แดชบอร์ดภาพรวม" class="side-nav-item">
+            <button id="side-nav-dashboard" data-side-tab="dashboard" type="button" title="แดชบอร์ดภาพรวม" class="side-nav-item active">
               <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
               <span class="sidebar-text truncate">แดชบอร์ดภาพรวม</span>
             </button>
@@ -707,15 +709,13 @@
         </div>
       </div>
 
-      <!-- Always-Visible Top Dashboard -->
-      <section id="dashboard-section" aria-label="ภาพรวม Dashboard" class="space-y-3 min-w-0"></section>
-
-      <!-- Report Breakdown & Management Section -->
-      <section id="report-section" aria-label="รายงานแบบจำแนกและตัวกรอง" class="space-y-3 pt-2 border-t border-[var(--border)] min-w-0">
+      <!-- Main Navigation Tabs, Filters, Dashboard & Report Views -->
+      <section id="report-section" aria-label="รายงานแบบจำแนกและตัวกรอง" class="space-y-3 min-w-0">
         <!-- Breakdown Navigation Tabs -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <nav aria-label="มุมมองรายงานจำแนก" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <button id="tab-year" data-tab="year" type="button" class="tab-btn active px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายปีการศึกษา</button>
+            <button id="tab-dashboard" data-tab="dashboard" type="button" class="tab-btn active px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">แดชบอร์ดภาพรวม</button>
+            <button id="tab-year" data-tab="year" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายปีการศึกษา</button>
             <button id="tab-semester" data-tab="semester" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายภาคการศึกษา</button>
             <button id="tab-course" data-tab="course" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายวิชา</button>
             <button id="tab-lecturer" data-tab="lecturer" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายบุคคล</button>
@@ -798,8 +798,11 @@
           </div>
         </div>
 
-        <!-- Main View Content -->
-        <main id="main-content" class="space-y-4 min-w-0"></main>
+        <!-- Dashboard Overview (shown only on 'dashboard' tab) -->
+        <section id="dashboard-section" aria-label="ภาพรวม Dashboard" class="space-y-3 min-w-0"></section>
+
+        <!-- Main View Content (shown on non-dashboard tabs) -->
+        <main id="main-content" class="hidden space-y-4 min-w-0"></main>
       </section>
 
       <!-- Footer -->
@@ -1505,7 +1508,6 @@
       return forcedRole;
     }
 
-    // Synchronous-first GIS invocation prevents browser popup blockers when gsi/client is preloaded
     window.__mnsGmailSignIn = function (appState) {
       if (appState.cloudConfig && appState.cloudConfig.apiKey && appState.cloudConfig.projectId) {
         return (async () => {
@@ -1938,7 +1940,7 @@
         selfLecturerName: ''
       },
       pdpaUnmasked: false,
-      activeTab: 'year',
+      activeTab: 'dashboard',
       tax50Year: 'all',
       chartsExpanded: true,
       filters: {
@@ -3646,14 +3648,20 @@
       updateFilterStrip(filtered);
       updateNotificationsUI();
 
-      // Always pin Dashboard at the very top
-      renderDashboardView(filtered);
+      const isDash = state.activeTab === 'dashboard';
+      document.getElementById('dashboard-section').classList.toggle('hidden', !isDash);
+      document.getElementById('main-content').classList.toggle('hidden', isDash);
 
       document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === state.activeTab));
       document.querySelectorAll('[data-side-tab]').forEach((btn) => btn.classList.toggle('active', btn.dataset.sideTab === state.activeTab));
 
       const hideFilterFor = ['master_lecturers', 'master_courses', 'audit'].includes(state.activeTab);
       document.getElementById('global-filter-bar').classList.toggle('hidden', hideFilterFor);
+
+      if (isDash) {
+        renderDashboardView(filtered);
+        return;
+      }
 
       switch (state.activeTab) {
         case 'year': renderYearView(filtered); break;
@@ -4524,14 +4532,11 @@
       });
 
       // Sidebar Nav & Shortcuts
-      document.getElementById('side-nav-dashboard')?.addEventListener('click', () => {
-        closeMobileSidebar();
-        if (!state.chartsExpanded) { state.chartsExpanded = true; renderDashboardView(getFilteredEntries()); }
-        document.getElementById('dashboard-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
       document.querySelectorAll('[data-side-tab]').forEach((btn) => btn.addEventListener('click', () => {
         closeMobileSidebar();
-        setActiveTab(btn.dataset.sideTab);
+        const targetTab = btn.dataset.sideTab;
+        if (targetTab === 'dashboard' && !state.chartsExpanded) state.chartsExpanded = true;
+        setActiveTab(targetTab);
         document.getElementById('report-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }));
       document.getElementById('side-act-add')?.addEventListener('click', () => { closeMobileSidebar(); openEntryModal(null); });
