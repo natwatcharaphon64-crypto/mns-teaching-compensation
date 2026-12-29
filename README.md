@@ -47,9 +47,10 @@
 - **ศูนย์การแจ้งเตือน (Notification Center) + LINE / Webhook**: แจ้งเตือนรายการรออนุมัติ รายการส่งกลับแก้ไข และชั่วโมงสอนเกินเพดาน พร้อมปุ่มคัดลอกข้อความสำหรับวางใน LINE และส่ง POST ไปยัง Webhook URL
 - **ส่งออก Excel 6 ชีต (ไม่มีการหักภาษี ณ ที่จ่าย)**: สร้างไฟล์ `.xlsx` ครบ 6 ชีต (`สรุปรายปีการศึกษา`, `สรุปรายภาคการศึกษา`, `สรุปรายวิชา`, `สรุปรายบุคคล`, `สรุปตามประเภทอาจารย์`, `รายการละเอียด`) โดยคำนวณและแสดงยอดเต็มจำนวนโดยตรง
 
-### ระยะที่ 4: คุ้มครองข้อมูลส่วนบุคคล (PDPA) และการสำรอง/กู้คืนระบบ
+### ระยะที่ 4: ฐานข้อมูลกลาง (Google Sheets / Firebase), PDPA และการสำรอง/กู้คืนระบบ
+- **ฐานข้อมูลกลาง Google Sheets + Apps Script (แนะนำ)**: เก็บข้อมูลลง Google Sheets 5 แผ่นงาน (`รายการค่าตอบแทน`, `ทะเบียนอาจารย์`, `ทะเบียนรายวิชา`, `ตั้งค่าระบบ`, `ประวัติการใช้งาน`) ใน Google Drive ของคณะโดยตรง เปิดดู/แก้ไขเป็นตารางได้ ซิงก์อัตโนมัติและดึงข้อมูลล่าสุดกลับเข้าเว็บได้ทันที
 - **PDPA Masking & Audit Trail**: ปิดบังเลขที่บัญชีธนาคาร (`xxx-x-xxXXX-X`) เป็นค่าเริ่มต้น การเปิดดูข้อมูลเต็มต้องกดปลดล็อกชั่วคราวซึ่งจะถูกบันทึกใน Audit Log ทุกครั้ง
-- **Row-Level Isolation**: ทั้งในระดับ UI (โหมดอาจารย์) และระดับฐานข้อมูลใน `firestore.rules`
+- **Row-Level Isolation**: ทั้งในระดับ UI (โหมดอาจารย์) และระดับฐานข้อมูลใน Apps Script และ `firestore.rules`
 - **สำรองและกู้คืนข้อมูลทั้งระบบ (JSON Snapshot Backup & Restore)**: ดาวน์โหลดไฟล์ `.json` ครบทั้งรายการ ทะเบียนอาจารย์ ทะเบียนรายวิชา เกณฑ์อัตรา และ Audit Log เพื่อนำกลับมากู้คืนได้ทุกเมื่อ
 
 ---
@@ -58,8 +59,10 @@
 
 | ไฟล์ | รายละเอียด |
 | :--- | :--- |
-| `index.html` | เว็บแอปพลิเคชันหลักแบบ Standalone (โหมดสว่าง/มืด + ฟอนต์ Sarabun + Firebase Cloud Sync Bridge) |
-| `firestore.rules` | กฎความปลอดภัย Cloud Firestore ระดับ Production (RBAC 3 บทบาท, PDPA Row-Level Isolation, State Machine คิวอนุมัติ, Immutable Audit Log) |
+| `index.html` | เว็บแอปพลิเคชันหลักแบบ Standalone (โหมดสว่าง/มืด + ฟอนต์ Sarabun + Google Sheets & Firebase Sync) |
+| `backend/google-apps-script/Code.gs` | โค้ด Google Apps Script Web App สำหรับใช้ Google Sheets เป็นฐานข้อมูลกลาง (สร้าง 5 ชีตไทยอัตโนมัติ + `LockService` + RBAC/PDPA) |
+| `docs/GOOGLE_SHEETS_SETUP.md` | คู่มือเชื่อมต่อ Google Sheets + Apps Script ทีละขั้น (ใช้เวลา ~3 นาที) |
+| `firestore.rules` | กฎความปลอดภัย Cloud Firestore ระดับ Production (RBAC 4 บทบาท, PDPA Row-Level Isolation, State Machine คิวอนุมัติ, Immutable Audit Log) |
 | `firestore.indexes.json` | ดัชนี Composite Indexes สำหรับคิวอนุมัติ รายงาน และการกรองตามอีเมลอาจารย์ |
 | `firebase.json` | การตั้งค่า Firebase Firestore และ Hosting |
 | `docs/FIREBASE_CLOUD_SETUP.md` | คู่มือขั้นตอนการเชื่อมต่อ Firebase Auth, Firestore และ LINE Webhook ภาษาไทย |
@@ -69,4 +72,5 @@
 ## การเริ่มต้นใช้งาน
 
 1. **ใช้งานทันที (Local Mode)**: เปิดผ่าน [GitHub Pages](https://natwatcharaphon64-crypto.github.io/mns-teaching-compensation/) หรือดาวน์โหลด `index.html` ไปเปิดในเบราว์เซอร์ได้ทันที
-2. **อัปเกรดเป็นระบบใช้งานร่วมกันหลายเครื่อง (Cloud Mode)**: ดูรายละเอียดขั้นตอนใน [docs/FIREBASE_CLOUD_SETUP.md](docs/FIREBASE_CLOUD_SETUP.md)
+2. **เชื่อมฐานข้อมูลกลาง Google Sheets + Apps Script (แนะนำ)**: ทำตามขั้นตอนใน [docs/GOOGLE_SHEETS_SETUP.md](docs/GOOGLE_SHEETS_SETUP.md)
+3. **หรือเชื่อมฐานข้อมูลกลาง Firebase Cloud**: ดูรายละเอียดขั้นตอนใน [docs/FIREBASE_CLOUD_SETUP.md](docs/FIREBASE_CLOUD_SETUP.md)
