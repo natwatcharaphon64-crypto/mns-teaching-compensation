@@ -940,12 +940,20 @@
               <input id="entry-activity-date" type="date" class="input-ctrl w-full" />
             </div>
             <div>
-              <label for="entry-time-start" class="block text-xs text-[var(--muted-foreground)] mb-1">เวลาเริ่ม</label>
-              <input id="entry-time-start" type="time" class="input-ctrl w-full tabular-nums" />
+              <label for="entry-time-start-hour" class="block text-xs text-[var(--muted-foreground)] mb-1">เวลาเริ่ม</label>
+              <input id="entry-time-start" type="hidden" />
+              <div class="grid grid-cols-2 gap-1.5">
+                <select id="entry-time-start-hour" aria-label="ชั่วโมงเริ่ม" class="input-ctrl w-full tabular-nums"><option value="">-- ชม. --</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option></select>
+                <select id="entry-time-start-min" aria-label="นาทีเริ่ม" class="input-ctrl w-full tabular-nums"><option value="00">.00 น.</option><option value="30">.30 น.</option></select>
+              </div>
             </div>
             <div>
-              <label for="entry-time-end" class="block text-xs text-[var(--muted-foreground)] mb-1">เวลาสิ้นสุด</label>
-              <input id="entry-time-end" type="time" class="input-ctrl w-full tabular-nums" />
+              <label for="entry-time-end-hour" class="block text-xs text-[var(--muted-foreground)] mb-1">เวลาสิ้นสุด</label>
+              <input id="entry-time-end" type="hidden" />
+              <div class="grid grid-cols-2 gap-1.5">
+                <select id="entry-time-end-hour" aria-label="ชั่วโมงสิ้นสุด" class="input-ctrl w-full tabular-nums"><option value="">-- ชม. --</option><option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option></select>
+                <select id="entry-time-end-min" aria-label="นาทีสิ้นสุด" class="input-ctrl w-full tabular-nums"><option value="00">.00 น.</option><option value="30">.30 น.</option></select>
+              </div>
             </div>
           </div>
         </div>
@@ -4174,7 +4182,39 @@
       updateEntryCalcPreview();
     }
 
+    function syncTimeHiddenFromPair(which) {
+      const hEl = document.getElementById(`entry-time-${which}-hour`);
+      const mEl = document.getElementById(`entry-time-${which}-min`);
+      const hiddenEl = document.getElementById(`entry-time-${which}`);
+      if (!hEl || !mEl || !hiddenEl) return '';
+      const h = hEl.value;
+      const m = mEl.value === '30' ? '30' : '00';
+      hiddenEl.value = h ? `${h}:${m}` : '';
+      return hiddenEl.value;
+    }
+
+    function setTimeSelectPair(which, timeStr) {
+      const hEl = document.getElementById(`entry-time-${which}-hour`);
+      const mEl = document.getElementById(`entry-time-${which}-min`);
+      const hiddenEl = document.getElementById(`entry-time-${which}`);
+      if (!hEl || !mEl || !hiddenEl) return;
+      const m = String(timeStr || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (m) {
+        const hh = String(Math.min(23, Math.max(0, Number(m[1])))).padStart(2, '0');
+        const mm = Number(m[2]) >= 15 && Number(m[2]) < 45 ? '30' : '00';
+        hEl.value = hh;
+        mEl.value = mm;
+        hiddenEl.value = `${hh}:${mm}`;
+      } else {
+        hEl.value = '';
+        mEl.value = '00';
+        hiddenEl.value = '';
+      }
+    }
+
     function syncActivityTimeDuration(autoApplyToQty = false) {
+      syncTimeHiddenFromPair('start');
+      syncTimeHiddenFromPair('end');
       const s = document.getElementById('entry-time-start')?.value || '';
       const en = document.getElementById('entry-time-end')?.value || '';
       const badge = document.getElementById('activity-duration-badge');
@@ -4223,8 +4263,8 @@
       document.getElementById('entry-rank').value = entry?.academicRank || 'รศ.ดร.';
       document.getElementById('entry-lecturer').value = entry?.lecturerName || '';
       document.getElementById('entry-activity-date').value = entry?.activityDate || '';
-      document.getElementById('entry-time-start').value = entry?.activityTimeStart || '';
-      document.getElementById('entry-time-end').value = entry?.activityTimeEnd || '';
+      setTimeSelectPair('start', entry?.activityTimeStart || '');
+      setTimeSelectPair('end', entry?.activityTimeEnd || '');
 
       const lecTypeSel = document.getElementById('entry-lecturer-type');
       const targetLecType = entry?.lecturerType || (state.filters.lecturerType !== 'all' ? state.filters.lecturerType : LECTURER_TYPES[0]);
@@ -5142,9 +5182,8 @@
       document.getElementById('entry-course-select').addEventListener('change', () => {
         syncCourseSelectionUI(true);
       });
-      ['entry-time-start', 'entry-time-end'].forEach((id) => {
+      ['entry-time-start-hour', 'entry-time-start-min', 'entry-time-end-hour', 'entry-time-end-min'].forEach((id) => {
         document.getElementById(id).addEventListener('change', () => syncActivityTimeDuration(true));
-        document.getElementById(id).addEventListener('input', () => syncActivityTimeDuration(true));
       });
       document.getElementById('entry-activity-date').addEventListener('change', runLiveEntryValidation);
 
