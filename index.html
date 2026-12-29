@@ -2573,13 +2573,27 @@
     function aggregateByCourse(list) {
       const map = new Map();
       for (const e of list) {
-        const key = `${e.courseCode}||${e.courseName}`;
-        if (!map.has(key)) map.set(key, { courseCode: e.courseCode, courseName: e.courseName, items: [] });
+        const key = `${e.academicYear}||${e.semester}||${e.courseCode}||${e.courseName}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            academicYear: e.academicYear,
+            semester: e.semester,
+            termLabel: `${SEMESTER_LABELS[e.semester] || ('ภาค ' + e.semester)}/${e.academicYear}`,
+            courseCode: e.courseCode,
+            courseName: e.courseName,
+            items: []
+          });
+        }
         map.get(key).items.push(e);
       }
       return Array.from(map.values())
-        .map((g) => ({ key: `${g.courseCode}||${g.courseName}`, ...g, ...summarizeList(g.items) }))
-        .sort((a, b) => b.gross - a.gross);
+        .map((g) => ({ ...g, ...summarizeList(g.items) }))
+        .sort((a, b) =>
+          Number(b.academicYear) - Number(a.academicYear) ||
+          Number(b.semester) - Number(a.semester) ||
+          b.gross - a.gross
+        );
     }
 
     function aggregateByLecturer(list) {
@@ -2994,23 +3008,27 @@
 
     function renderCourseView(filtered) {
       const rows = aggregateByCourse(filtered);
+      const uniqueCourseCount = new Set(rows.map((r) => `${r.courseCode}||${r.courseName}`)).size;
       const tot = summarizeList(filtered);
       const main = document.getElementById('main-content');
       main.innerHTML = `
         <section class="panel p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 class="text-base font-bold">รายงานสรุปค่าตอบแทน — แบ่งตามรายวิชา / กิจกรรม</h2><p class="text-xs text-[var(--muted-foreground)]">รวมค่าสอน ค่าที่ปรึกษา ค่าสอบ และค่าตอบแทนอื่นๆ ของแต่ละรายวิชา</p></div>
-            <span class="badge badge-muted tabular-nums">พบ ${rows.length} รายวิชา/กิจกรรม</span>
+            <div>
+              <h2 class="text-base font-bold">รายงานสรุปค่าตอบแทน — แบ่งตามรายวิชา / กิจกรรม (แยกตามภาคและปีการศึกษา)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">แยกรายวิชาเดียวกันตามแต่ละปีการศึกษาและภาคการศึกษา เพื่อแสดงยอดค่าใช้จ่ายจริงต่อรอบการเปิดสอน</p>
+            </div>
+            <span class="badge badge-muted tabular-nums">พบ ${rows.length} รอบรายวิชา (${uniqueCourseCount} รหัสวิชา)</span>
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>รหัสวิชา / ชื่อรายวิชา</th><th>ภาคที่เปิดสอน</th><th>อาจารย์ผู้รับผิดชอบ</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ/อื่นๆ</th><th class="text-right">รวมทั้งหมด</th><th class="text-center">รายละเอียด</th></tr></thead>
+              <thead><tr><th>ปี/ภาคการศึกษา</th><th>รหัสวิชา / ชื่อรายวิชา</th><th>อาจารย์ผู้รับผิดชอบ / ผู้สอน</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ/อื่นๆ</th><th class="text-right">รวมทั้งหมด</th><th class="text-center">รายละเอียด</th></tr></thead>
               <tbody>
                 ${rows.length ? rows.map((r) => {
-                  const lecList = Array.from(r.lecturers), semList = Array.from(r.semesters).sort();
+                  const lecList = Array.from(r.lecturers);
                   return `<tr class="cursor-pointer view-detail-row" data-key="${escHtml(r.key)}">
+                    <td class="whitespace-nowrap"><span class="badge badge-primary tabular-nums">${escHtml(r.termLabel)}</span></td>
                     <td><div class="font-semibold"><span class="font-mono text-[var(--primary)] mr-1.5">${escHtml(r.courseCode)}</span>${escHtml(r.courseName)}</div><div class="text-xs text-[var(--muted-foreground)]">${r.count} รายการ</div></td>
-                    <td><div class="flex flex-wrap gap-1">${semList.map((s) => `<span class="badge badge-muted">${escHtml(s)}</span>`).join('')}</div></td>
                     <td><div class="text-xs max-w-[220px] truncate" title="${escHtml(lecList.join(', '))}">${escHtml(lecList.slice(0, 2).join(', '))}${lecList.length > 2 ? ` +${lecList.length - 2}` : ''}</div></td>
                     <td class="text-right tabular-nums">${r.hours > 0 ? fmtNum(r.hours, 1) : '-'}</td>
                     <td class="text-right tabular-nums">${fmtBaht(r.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.exam_committee + r.byCat.direct)}</td>
@@ -3019,14 +3037,14 @@
                   </tr>`;
                 }).join('') : '<tr><td colspan="9" class="text-center py-8 text-[var(--muted-foreground)]">ไม่พบข้อมูล</td></tr>'}
               </tbody>
-              ${rows.length ? `<tfoot><tr><td colspan="3">รวมทั้งหมด (${rows.length} รายวิชา/กิจกรรม)</td><td class="text-right tabular-nums">${fmtNum(tot.hours, 1)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee + tot.byCat.direct)}</td><td class="text-right tabular-nums">${fmtBaht(tot.gross)}</td><td></td></tr></tfoot>` : ''}
+              ${rows.length ? `<tfoot><tr><td colspan="3">รวมทั้งหมด (${rows.length} รอบรายวิชา)</td><td class="text-right tabular-nums">${fmtNum(tot.hours, 1)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(tot.byCat.exam_committee + tot.byCat.direct)}</td><td class="text-right tabular-nums">${fmtBaht(tot.gross)}</td><td></td></tr></tfoot>` : ''}
             </table>
           </div>
         </section>
       `;
       main.querySelectorAll('.view-detail-row').forEach((tr) => tr.addEventListener('click', () => {
         const item = rows.find((r) => r.key === tr.dataset.key);
-        if (item) openDetailModal(`รายงานรายวิชา: ${item.courseCode} ${item.courseName}`, `อาจารย์ผู้สอน/กรรมการ ${item.lecturers.size} ท่าน • ${item.count} รายการ`, item.items);
+        if (item) openDetailModal(`รายงานรายวิชา: ${item.courseCode} ${item.courseName} (${item.termLabel})`, `อาจารย์ผู้สอน/กรรมการ ${item.lecturers.size} ท่าน • ${item.count} รายการ`, item.items);
       }));
     }
 
@@ -4129,10 +4147,10 @@
       if (state.activeTab === 'course') {
         const rows = aggregateByCourse(filtered);
         return {
-          name: 'รายงานค่าตอบแทน_รายวิชา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายวิชา', grandNet: tot.net,
-          headers: [{ label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา/กิจกรรม' }, { label: 'ภาคที่เปิดสอน' }, { label: 'รายชื่ออาจารย์' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
-          rows: rows.map((r) => [r.courseCode, r.courseName, Array.from(r.semesters).join(', '), Array.from(r.lecturers).join(', '), r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), (r.byCat.exam_committee + r.byCat.direct).toFixed(2), r.gross.toFixed(2)]),
-          footer: ['รวมทั้งหมด', rows.length + ' วิชา', '', '', tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), (tot.byCat.exam_committee + tot.byCat.direct).toFixed(2), tot.gross.toFixed(2)]
+          name: 'รายงานค่าตอบแทน_รายวิชา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายวิชา (แยกตามปีและภาคการศึกษา)', grandNet: tot.net,
+          headers: [{ label: 'ปี/ภาคการศึกษา' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา/กิจกรรม' }, { label: 'รายชื่ออาจารย์' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
+          rows: rows.map((r) => [r.termLabel, r.courseCode, r.courseName, Array.from(r.lecturers).join(', '), r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), (r.byCat.exam_committee + r.byCat.direct).toFixed(2), r.gross.toFixed(2)]),
+          footer: ['รวมทั้งหมด', rows.length + ' รอบวิชา', '', '', tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), (tot.byCat.exam_committee + tot.byCat.direct).toFixed(2), tot.gross.toFixed(2)]
         };
       }
       if (state.activeTab === 'lecturer') {
@@ -4244,7 +4262,7 @@
       const blob = generateXlsxBlob([
         { name: 'สรุปรายปีการศึกษา', headers: ['ปีการศึกษา', 'ภาค', 'วิชา', 'อาจารย์', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'งบประมาณ', 'คงเหลือ', 'ยอดสุทธิ'], rows: byYear.map((r) => [r.year, r.semesters.size, r.courses.size, r.lecturers.size, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.budget, r.remaining ?? 0, r.net]), colWidths: [13, 8, 8, 10, 14, 15, 15, 14, 15, 15, 15, 15] },
         { name: 'สรุปรายภาคการศึกษา', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'วิชา', 'อาจารย์', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'ยอดรับสุทธิ'], rows: bySem.map((r) => [r.academicYear, SEMESTER_LABELS[r.semester] || r.semester, r.courses.size, r.lecturers.size, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.net]), colWidths: [12, 14, 9, 10, 11, 14, 15, 15, 14, 15, 15] },
-        { name: 'สรุปรายวิชา', headers: ['รหัสวิชา', 'ชื่อรายวิชา/กิจกรรม', 'ภาคที่เปิดสอน', 'รายชื่ออาจารย์', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด'], rows: byCourse.map((r) => [r.courseCode, r.courseName, Array.from(r.semesters).join(', '), Array.from(r.lecturers).join(', '), r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross]), colWidths: [12, 32, 18, 34, 11, 14, 15, 15, 14, 15] },
+        { name: 'สรุปรายวิชา', headers: ['ปีการศึกษา', 'ภาคการศึกษา', 'รหัสวิชา', 'ชื่อรายวิชา/กิจกรรม', 'รายชื่ออาจารย์', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมทั้งหมด'], rows: byCourse.map((r) => [r.academicYear, SEMESTER_LABELS[r.semester] || r.semester, r.courseCode, r.courseName, Array.from(r.lecturers).join(', '), r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross]), colWidths: [12, 14, 14, 34, 34, 11, 14, 15, 15, 14, 15] },
         { name: 'สรุปรายบุคคล', headers: ['ชื่อ-นามสกุลอาจารย์', 'ประเภทอาจารย์', 'วิชา', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'ภาษี', 'ยอดรับสุทธิ'], rows: byLec.map((r) => [r.fullName, r.lecturerTypesText, r.courses.size, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.tax, r.net]), colWidths: [28, 36, 9, 11, 14, 15, 15, 14, 15, 14, 15] },
         { name: 'สรุปตามประเภทอาจารย์', headers: ['ลำดับ', 'ประเภทอาจารย์', 'อาจารย์', 'รายการ', 'ชม.สอนรวม', 'ค่าสอน', 'ที่ปรึกษา/สอบ', 'สอบ/กรรมการ', 'ยอดตรง/อื่นๆ', 'รวมก่อนภาษี', 'ภาษี', 'ยอดรับสุทธิ'], rows: byLecType.map((r) => [r.order <= 10 ? r.order : '-', r.lecturerType, r.lecturers.size, r.count, r.hours, r.byCat.teaching, r.byCat.advising, r.byCat.exam_committee, r.byCat.direct, r.gross, r.tax, r.net]), colWidths: [8, 42, 10, 10, 11, 14, 15, 15, 14, 15, 14, 15] },
         { name: 'สรุปภาษี50ทวิ', headers: ['ปีภาษี (พ.ศ.)', 'ผู้มีเงินได้', 'เลขประจำตัวผู้เสียภาษี', 'จำนวนครั้ง', 'เงินได้พึงประเมินรวม', 'ภาษีหัก ณ ที่จ่ายรวม', 'ยอดรับสุทธิ'], rows: tax50.map((r) => [r.calYearBE, r.fullName, maskSensitive(r.taxId, 'tax'), r.count, r.gross, r.tax, r.net]), colWidths: [14, 28, 22, 11, 18, 18, 16] },
