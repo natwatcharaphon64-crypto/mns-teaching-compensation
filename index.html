@@ -1457,7 +1457,7 @@
   (function () {
     window.__mnsIsStandaloneEnv = true;
     const PRIMARY_SUPER_ADMIN = 'watcharaphon.c@bcn.ac.th';
-    window.__mnsEmbeddedSheetsUrl = ''; // วาง Apps Script Web App URL (ลงท้าย /exec) ที่นี่หากต้องการฝังถาวร
+    window.__mnsEmbeddedSheetsUrl = 'https://script.google.com/macros/s/AKfycbxwTUygQcXgxgWcyFqajQv-NaApVWpBDKNQgFKxWW3QmuqJMJ-8TZMbW8_JiCaz94RC/exec';
     window.__mnsEmbeddedSheetsApiKey = '';
     const EMBEDDED_GOOGLE_CLIENT_ID = '540754476685-2o1i50o0iimbhnq7mnund6eekqpkb1qq.apps.googleusercontent.com';
 
@@ -2331,10 +2331,12 @@
       scheduleSheetsAutoSync();
     }
 
+    const DEFAULT_SHEETS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxwTUygQcXgxgWcyFqajQv-NaApVWpBDKNQgFKxWW3QmuqJMJ-8TZMbW8_JiCaz94RC/exec';
     let sheetsSyncTimer = null;
     function getActiveSheetsConfig() {
+      if (state.sheetsConfig && state.sheetsConfig.disabled) return null;
       if (state.sheetsConfig && state.sheetsConfig.webAppUrl) return state.sheetsConfig;
-      const embUrl = String(window.__mnsEmbeddedSheetsUrl || '').trim();
+      const embUrl = String(window.__mnsEmbeddedSheetsUrl || DEFAULT_SHEETS_WEBAPP_URL || '').trim();
       if (embUrl) {
         return { webAppUrl: embUrl, apiKey: String(window.__mnsEmbeddedSheetsApiKey || '').trim(), autoSync: true };
       }
@@ -2387,7 +2389,7 @@
       saveKey(STORAGE_KEYS.sheets, state.sheetsConfig);
     }
 
-    async function pullFromGoogleSheets({ silent = false } = {}) {
+    async function pullFromGoogleSheets({ silent = false, autoInitIfEmpty = false } = {}) {
       const cfg = getActiveSheetsConfig();
       if (!cfg || !cfg.webAppUrl) {
         if (!silent) showToast('กรุณากรอก Apps Script Web App URL ก่อน', 'warning');
@@ -2402,6 +2404,22 @@
           actorRole: state.session.role || 'staff'
         });
         updateSheetsMetaFromResponse(data);
+        const isBrandNewSheet =
+          (!data.entries || data.entries.length === 0) &&
+          (!data.lecturers || data.lecturers.length === 0) &&
+          (!data.courses || data.courses.length === 0) &&
+          !data.settings;
+        if (autoInitIfEmpty && isBrandNewSheet) {
+          state.sheetsSyncing = false;
+          if (state.session.role !== 'lecturer') {
+            await pushToGoogleSheets({ silent: true });
+            showToast('เชื่อมต่อและตั้งค่าข้อมูลเริ่มต้นลง Google Sheets เรียบร้อยแล้ว');
+          } else {
+            syncGovernanceModalUI();
+            renderApp();
+          }
+          return true;
+        }
         if (Array.isArray(data.entries)) {
           state.entries = data.entries.map((x) => ({
             paymentDate: '', activityDate: '', activityTimeStart: '', activityTimeEnd: '', approvalNote: '', approvedBy: '', attachments: [], taxRate: 0, ...x, taxRate: 0
@@ -2595,14 +2613,17 @@
 
       try {
         const sc = JSON.parse(localStorage.getItem(STORAGE_KEYS.sheets) || 'null');
-        if (sc && sc.webAppUrl) {
+        if (sc && (sc.webAppUrl || sc.disabled)) {
           state.sheetsConfig = sc;
-        } else if (window.__mnsEmbeddedSheetsUrl) {
-          state.sheetsConfig = {
-            webAppUrl: String(window.__mnsEmbeddedSheetsUrl).trim(),
-            apiKey: String(window.__mnsEmbeddedSheetsApiKey || '').trim(),
-            autoSync: true
-          };
+        } else {
+          const emb = String(window.__mnsEmbeddedSheetsUrl || DEFAULT_SHEETS_WEBAPP_URL || '').trim();
+          if (emb) {
+            state.sheetsConfig = {
+              webAppUrl: emb,
+              apiKey: String(window.__mnsEmbeddedSheetsApiKey || '').trim(),
+              autoSync: true
+            };
+          }
         }
       } catch (_) {}
 
@@ -5384,10 +5405,10 @@
         await pushToGoogleSheets({ silent: false });
       });
       document.getElementById('btn-disconnect-sheets')?.addEventListener('click', () => {
-        state.sheetsConfig = null;
+        state.sheetsConfig = { webAppUrl: '', apiKey: '', autoSync: false, disabled: true };
         state.sheetsConnected = false;
         state.sheetsSyncing = false;
-        try { localStorage.removeItem(STORAGE_KEYS.sheets); } catch (_) {}
+        saveKey(STORAGE_KEYS.sheets, state.sheetsConfig);
         const uEl = document.getElementById('sheets-webapp-url'); if (uEl) uEl.value = '';
         const kEl = document.getElementById('sheets-api-key'); if (kEl) kEl.value = '';
         syncGovernanceModalUI();
@@ -5561,7 +5582,7 @@
       window.__mnsInitAuth(state, completeGmailLogin, () => renderApp());
     }
     if (getActiveSheetsConfig()) {
-      pullFromGoogleSheets({ silent: true });
+      pullFromGoogleSheets({ silent: true, autoInitIfEmpty: true });
     }
     if (state.settings.gmailAuth?.requireLogin && !state.authUser) {
       openGmailLoginModal(true);
