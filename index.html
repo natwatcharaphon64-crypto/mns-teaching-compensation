@@ -3333,9 +3333,18 @@
               <p class="text-xs text-[var(--muted-foreground)]">ข้อมูลส่วนบุคคล (เลขผู้เสียภาษี/บัญชีธนาคาร) ถูกปิดบังอัตโนมัติตาม PDPA และใช้ Auto-fill ในฟอร์มบันทึกข้อมูล</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-download-lec-csv-tpl" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">ดาวน์โหลดเทมเพลต (.csv)</button>
+              <label class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer inline-flex items-center gap-1">
+                <span>นำเข้าอาจารย์ (.csv)</span>
+                <input id="input-import-lec-csv" type="file" accept=".csv,.txt" class="hidden" />
+              </label>
               <button id="btn-master-pdpa-toggle" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs cursor-pointer">${state.pdpaUnmasked ? 'ปิดบังข้อมูล PDPA' : 'แสดงข้อมูล PDPA ชั่วคราว'}</button>
               <button id="btn-add-master-lecturer" type="button" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">+ เพิ่มอาจารย์ในทะเบียน</button>
             </div>
+          </div>
+          <div class="panel-soft px-3 py-2 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+            <span>คอลัมน์ CSV ที่รองรับ: <span class="font-medium text-[var(--foreground)]">ตำแหน่งวิชาการ, ชื่อ-นามสกุล, ประเภทอาจารย์ (ชื่อเต็มหรือเลข 1–10), สังกัด/แหล่งฝึก, อีเมล, ภาษี(%), ธนาคาร, เลขบัญชีธนาคาร, เลขผู้เสียภาษี</span></span>
+            <span>หากอีเมลหรือชื่อซ้ำ ระบบจะอัปเดตข้อมูลเดิมให้อัตโนมัติ</span>
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
@@ -3361,6 +3370,12 @@
           </div>
         </section>
       `;
+      document.getElementById('btn-download-lec-csv-tpl')?.addEventListener('click', downloadLecturerCsvTemplate);
+      document.getElementById('input-import-lec-csv')?.addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (f) await importLecturersFromCsvFile(f);
+        e.target.value = '';
+      });
       document.getElementById('btn-master-pdpa-toggle')?.addEventListener('click', togglePdpaMask);
       document.getElementById('btn-add-master-lecturer')?.addEventListener('click', () => openMasterModal('lecturer', null));
       main.querySelectorAll('.mlec-edit').forEach((btn) => btn.addEventListener('click', () => {
@@ -4415,6 +4430,116 @@
         triggerDownload(new Blob(['\uFEFF' + [headers, ...sample].map((r) => r.map(csvEsc).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }), 'template_ค่าตอบแทนการสอน_พยม.csv');
       }
       showToast(`ดาวน์โหลดเทมเพลต .${format} เรียบร้อยแล้ว`);
+    }
+
+    function resolveLecturerTypeFromInput(val) {
+      const s = String(val || '').trim();
+      if (!s) return LECTURER_TYPES[3]; // อาจารย์ผู้สอน
+      const numMatch = s.match(/^([1-9]|10)(?:\.|\s|$)/);
+      if (numMatch) return LECTURER_TYPES[Number(numMatch[1]) - 1];
+      const exact = LECTURER_TYPES.find((t) => t === s);
+      if (exact) return exact;
+      const partial = LECTURER_TYPES.find((t) => t.includes(s) || s.includes(t));
+      return partial || LECTURER_TYPES[3];
+    }
+
+    function downloadLecturerCsvTemplate() {
+      const headers = ['ตำแหน่งวิชาการ', 'ชื่อ-นามสกุล', 'ประเภทอาจารย์', 'สังกัด/แหล่งฝึก', 'อีเมล', 'ภาษี(%)', 'ธนาคาร', 'เลขบัญชีธนาคาร', 'เลขผู้เสียภาษี'];
+      const sample = [
+        ['รศ.ดร.', 'สมหญิง ใจดี', 'อาจารย์ผู้รับผิดชอบหลักสูตร', 'คณะพยาบาลศาสตร์', 'somying.j@bcn.ac.th', '5', 'กรุงไทย', '123-0-45891-2', '1-1007-00123-45-6'],
+        ['ผศ.ดร.', 'กิตติชัย มั่นคง', 'อาจารย์ผู้สอน', 'คณะพยาบาลศาสตร์', 'kittichai.m@bcn.ac.th', '3', 'ไทยพาณิชย์', '405-2-91023-1', '1-1014-00987-12-3'],
+        ['อาจารย์พิเศษ', 'พว.สุภาพร รักษ์สุขภาพ', 'อาจารย์ (พี่เลี้ยงแหล่งฝึก)', 'กลุ่มการพยาบาล รพ.ศูนย์', 'supaporn.r@hospital.go.th', '5', 'กรุงไทย', '501-0-88341-5', '3-5099-00147-25-8']
+      ];
+      const csvEsc = (v) => /[",\n\r]/.test(String(v ?? '')) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? '');
+      const csvBody = '\uFEFF' + [headers, ...sample].map((r) => r.map(csvEsc).join(',')).join('\r\n');
+      triggerDownload(new Blob([csvBody], { type: 'text/csv;charset=utf-8;' }), 'template_ทะเบียนอาจารย์_พยม.csv');
+      showToast('ดาวน์โหลดเทมเพลตทะเบียนอาจารย์ (.csv) เรียบร้อยแล้ว');
+    }
+
+    function parseLecturerCsvRows(rawRows) {
+      if (!Array.isArray(rawRows) || rawRows.length < 2) return [];
+      const h = rawRows[0].map((c) => String(c || '').trim().toLowerCase());
+      const findCol = (pats) => h.findIndex((col) => pats.some((p) => col.includes(p)));
+      const iRank = findCol(['ตำแหน่ง', 'rank', 'คำนำหน้า']);
+      const iName = findCol(['ชื่อ-นามสกุล', 'ชื่ออาจารย์', 'ชื่อ', 'name']);
+      const iType = findCol(['ประเภทอาจารย์', 'บทบาท', 'ประเภท', 'type']);
+      const iAff = findCol(['สังกัด', 'แหล่งฝึก', 'หน่วยงาน', 'affiliation']);
+      const iEmail = findCol(['อีเมล', 'email', 'gmail', 'mail']);
+      const iTaxRate = findCol(['ภาษี(%)', 'อัตราภาษี', 'taxrate', 'tax_rate']);
+      const iBank = findCol(['ธนาคาร', 'bankname', 'bank_name']);
+      const iAcc = findCol(['เลขบัญชี', 'บัญชี', 'account']);
+      const iTaxId = findCol(['เลขผู้เสียภาษี', 'เลขประจำตัว', 'เลขบัตร', 'taxid', 'tax_id']);
+
+      const out = [];
+      for (let r = 1; r < rawRows.length; r++) {
+        const row = rawRows[r];
+        const get = (idx, fb = '') => (idx >= 0 && row[idx] !== undefined ? String(row[idx]).trim() : fb);
+        const lecturerName = get(iName >= 0 ? iName : 1);
+        if (!lecturerName) continue;
+        const rawTax = get(iTaxRate >= 0 ? iTaxRate : 5, '5').replace(/[^0-9.]/g, '');
+        const taxNum = rawTax === '' ? 5 : Math.min(35, Math.max(0, parseFloat(rawTax)));
+        out.push({
+          academicRank: get(iRank >= 0 ? iRank : 0, 'อ.ดร.') || 'อ.ดร.',
+          lecturerName,
+          defaultLecturerType: resolveLecturerTypeFromInput(get(iType >= 0 ? iType : 2)),
+          affiliation: get(iAff >= 0 ? iAff : 3),
+          email: get(iEmail >= 0 ? iEmail : 4).toLowerCase(),
+          defaultTaxRate: Number.isFinite(taxNum) ? taxNum : 5,
+          bankName: get(iBank >= 0 ? iBank : 6),
+          bankAccount: get(iAcc >= 0 ? iAcc : 7),
+          taxId: get(iTaxId >= 0 ? iTaxId : 8)
+        });
+      }
+      return out;
+    }
+
+    async function decodeCsvFileSmart(file) {
+      const buf = await file.arrayBuffer();
+      const utf8 = new TextDecoder('utf-8', { fatal: false }).decode(buf);
+      if (utf8.includes('\uFFFD')) {
+        try { return new TextDecoder('windows-874').decode(buf); } catch (_) {}
+      }
+      return utf8;
+    }
+
+    async function importLecturersFromCsvFile(file) {
+      try {
+        const text = await decodeCsvFileSmart(file);
+        const rawRows = parseCsvText(text);
+        const parsed = parseLecturerCsvRows(rawRows);
+        if (!parsed.length) {
+          showToast('ไม่พบข้อมูลอาจารย์ในไฟล์ CSV (กรุณาตรวจสอบคอลัมน์ชื่อ-นามสกุล)', 'warning');
+          return;
+        }
+        let added = 0, updated = 0;
+        parsed.forEach((item, idx) => {
+          const existing = state.lecturers.find((l) =>
+            (item.email && l.email && l.email.toLowerCase() === item.email) ||
+            l.lecturerName.trim().toLowerCase() === item.lecturerName.trim().toLowerCase()
+          );
+          if (existing) {
+            existing.academicRank = item.academicRank || existing.academicRank;
+            existing.lecturerName = item.lecturerName || existing.lecturerName;
+            existing.defaultLecturerType = item.defaultLecturerType || existing.defaultLecturerType;
+            if (item.affiliation) existing.affiliation = item.affiliation;
+            if (item.email) existing.email = item.email;
+            existing.defaultTaxRate = item.defaultTaxRate;
+            if (item.bankName) existing.bankName = item.bankName;
+            if (item.bankAccount) existing.bankAccount = item.bankAccount;
+            if (item.taxId) existing.taxId = item.taxId;
+            updated++;
+          } else {
+            state.lecturers.push({ id: 'lec_' + Date.now() + '_' + idx, ...item });
+            added++;
+          }
+        });
+        saveMasterData();
+        recordAudit('IMPORT_LECTURERS', 'lecturer', file.name, `นำเข้าทะเบียนอาจารย์จาก CSV (${file.name}): เพิ่มใหม่ ${added} ท่าน, อัปเดต ${updated} ท่าน`);
+        renderApp();
+        showToast(`นำเข้าทะเบียนอาจารย์สำเร็จ: เพิ่มใหม่ ${added} ท่าน${updated ? `, อัปเดต ${updated} ท่าน` : ''}`);
+      } catch (err) {
+        showToast('นำเข้าไฟล์ CSV ไม่สำเร็จ: ' + (err?.message || err), 'error');
+      }
     }
 
     // =========================================================================
