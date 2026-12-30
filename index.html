@@ -1156,7 +1156,8 @@
               <select id="entry-unit" class="input-ctrl w-full">
                 <option value="ชั่วโมง">ชั่วโมง</option>
                 <option value="หน่วยกิต">หน่วยกิต</option>
-                <option value="เรื่อง">เรื่อง/คน</option>
+                <option value="คน">คน (นักศึกษา)</option>
+                <option value="เรื่อง">เรื่อง</option>
                 <option value="ครั้ง">ครั้ง</option>
                 <option value="วิชา">วิชา</option>
                 <option value="เดือน">เดือน</option>
@@ -1309,6 +1310,33 @@
         <!-- Settings Tab 3: Academic Ranks & Fixed Advising/Exam Rates -->
         <div data-set-panel="ranks" class="hidden space-y-3">
           <div class="panel-soft p-3.5 space-y-2.5">
+            <div class="text-xs font-semibold text-[var(--primary)]">อัตราค่าตอบแทนอาจารย์ที่ปรึกษาวิทยานิพนธ์ (บาท / นักศึกษา 1 คน)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">1. อาจารย์ที่ปรึกษาวิทยานิพนธ์หลัก</label><input data-rate-key="thesis_advisor_main" type="number" min="0" step="100" class="input-ctrl w-full tabular-nums" /></div>
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">2. ที่ปรึกษาร่วม (ผู้ทรงคุณวุฒิภายนอก)</label><input data-rate-key="thesis_advisor_co_external" type="number" min="0" step="100" class="input-ctrl w-full tabular-nums" /></div>
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">3. ที่ปรึกษาร่วม (คณาจารย์ประจำ)</label><input data-rate-key="thesis_advisor_co_internal" type="number" min="0" step="100" class="input-ctrl w-full tabular-nums" /></div>
+            </div>
+          </div>
+
+          <div class="panel-soft p-3.5 space-y-2.5">
+            <div class="text-xs font-semibold text-[var(--primary)]">อัตราค่าตอบแทนคณะกรรมการสอบโครงร่างวิทยานิพนธ์ (บาท / นักศึกษา 1 คน)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">1. ประธานกรรมการ</label><input data-rate-key="thesis_proposal_chair" type="number" min="0" step="100" class="input-ctrl w-full tabular-nums" /></div>
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">2. กรรมการ</label><input data-rate-key="thesis_proposal_member" type="number" min="0" step="100" class="input-ctrl w-full tabular-nums" /></div>
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">3. กรรมการผู้ทรงคุณวุฒิ (บุคคลภายนอก)</label><input data-rate-key="thesis_proposal_external" type="number" min="0" step="100" class="input-ctrl w-full tabular-nums" /></div>
+            </div>
+          </div>
+
+          <div class="panel-soft p-3.5 space-y-2.5">
+            <div class="text-xs font-semibold text-[var(--primary)]">อัตราค่าตอบแทนคณะกรรมการสอบป้องกันวิทยานิพนธ์ (บาท / นักศึกษา 1 คน)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">1. ประธานกรรมการ</label><input data-rate-key="thesis_defense_chair" type="number" min="0" step="100" class="input-ctrl w-full tabular-nums" /></div>
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">2. กรรมการ</label><input data-rate-key="thesis_defense_member" type="number" min="0" step="100" class="input-ctrl w-full tabular-nums" /></div>
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">3. กรรมการผู้ทรงคุณวุฒิ (บุคคลภายนอก)</label><input data-rate-key="thesis_defense_external" type="number" min="0" step="100" class="input-ctrl w-full tabular-nums" /></div>
+            </div>
+          </div>
+
+          <div class="panel-soft p-3.5 space-y-2.5">
             <div class="text-xs font-semibold">อัตราค่าสอนตามตำแหน่งวิชาการ (บาท / ชั่วโมง)</div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">ศ.ดร.</label><input data-rate-rank="ศ.ดร." type="number" class="input-ctrl w-full tabular-nums" /></div>
@@ -1319,12 +1347,11 @@
               <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">อาจารย์พิเศษ</label><input data-rate-rank="อาจารย์พิเศษ" type="number" class="input-ctrl w-full tabular-nums" /></div>
             </div>
           </div>
+
           <div class="panel-soft p-3.5 space-y-2.5">
-            <div class="text-xs font-semibold">อัตราค่าที่ปรึกษา / สอบ / กรรมการ (บาท)</div>
+            <div class="text-xs font-semibold">อัตราค่าสอบ / กรรมการอื่นๆ (บาท)</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">ที่ปรึกษาวิทยานิพนธ์ (ต่อเรื่อง)</label><input data-rate-key="thesis_advisor" type="number" class="input-ctrl w-full tabular-nums" /></div>
-              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">กรรมการสอบวิทยานิพนธ์ (ต่อครั้ง)</label><input data-rate-key="thesis_exam" type="number" class="input-ctrl w-full tabular-nums" /></div>
-              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">ที่ปรึกษาสารนิพนธ์ / IS (ต่อเรื่อง)</label><input data-rate-key="is_advisor" type="number" class="input-ctrl w-full tabular-nums" /></div>
+              <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">ที่ปรึกษาสารนิพนธ์ / IS (ต่อคน)</label><input data-rate-key="is_advisor" type="number" class="input-ctrl w-full tabular-nums" /></div>
               <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">กรรมการสอบ IS (ต่อครั้ง)</label><input data-rate-key="is_exam" type="number" class="input-ctrl w-full tabular-nums" /></div>
               <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">ออกและตรวจข้อสอบ (ต่อวิชา)</label><input data-rate-key="exam_paper" type="number" class="input-ctrl w-full tabular-nums" /></div>
               <div><label class="block text-xs text-[var(--muted-foreground)] mb-1">กรรมการบริหารหลักสูตร (ต่อเดือน)</label><input data-rate-key="committee" type="number" class="input-ctrl w-full tabular-nums" /></div>
@@ -2246,11 +2273,16 @@
         { value: 'วิทยากรปฐมนิเทศหลักสูตร', unit: 'ชั่วโมง', rateType: 'orientation' }
       ],
       advising: [
-        { value: 'อาจารย์ที่ปรึกษาวิทยานิพนธ์', unit: 'เรื่อง', rateKey: 'thesis_advisor' },
-        { value: 'อาจารย์ที่ปรึกษาวิทยานิพนธ์ร่วม', unit: 'เรื่อง', rateKey: 'thesis_advisor', factor: 0.5 },
-        { value: 'กรรมการสอบป้องกันวิทยานิพนธ์', unit: 'ครั้ง', rateKey: 'thesis_exam' },
-        { value: 'กรรมการสอบเค้าโครงวิทยานิพนธ์', unit: 'ครั้ง', rateKey: 'thesis_exam', factor: 0.75 },
-        { value: 'อาจารย์ที่ปรึกษาสารนิพนธ์ / IS', unit: 'เรื่อง', rateKey: 'is_advisor' },
+        { value: 'อาจารย์ที่ปรึกษาวิทยานิพนธ์หลัก', unit: 'คน', rateKey: 'thesis_advisor_main' },
+        { value: 'อาจารย์ที่ปรึกษาวิทยานิพนธ์ร่วม (ผู้ทรงคุณวุฒิภายนอก)', unit: 'คน', rateKey: 'thesis_advisor_co_external' },
+        { value: 'อาจารย์ที่ปรึกษาวิทยานิพนธ์ร่วม (คณาจารย์ประจำ)', unit: 'คน', rateKey: 'thesis_advisor_co_internal' },
+        { value: 'สอบโครงร่างวิทยานิพนธ์ — ประธานกรรมการ', unit: 'คน', rateKey: 'thesis_proposal_chair' },
+        { value: 'สอบโครงร่างวิทยานิพนธ์ — กรรมการ', unit: 'คน', rateKey: 'thesis_proposal_member' },
+        { value: 'สอบโครงร่างวิทยานิพนธ์ — กรรมการผู้ทรงคุณวุฒิ (บุคคลภายนอก)', unit: 'คน', rateKey: 'thesis_proposal_external' },
+        { value: 'สอบป้องกันวิทยานิพนธ์ — ประธานกรรมการ', unit: 'คน', rateKey: 'thesis_defense_chair' },
+        { value: 'สอบป้องกันวิทยานิพนธ์ — กรรมการ', unit: 'คน', rateKey: 'thesis_defense_member' },
+        { value: 'สอบป้องกันวิทยานิพนธ์ — กรรมการผู้ทรงคุณวุฒิ (บุคคลภายนอก)', unit: 'คน', rateKey: 'thesis_defense_external' },
+        { value: 'อาจารย์ที่ปรึกษาสารนิพนธ์ / IS', unit: 'คน', rateKey: 'is_advisor' },
         { value: 'กรรมการสอบสารนิพนธ์ / IS', unit: 'ครั้ง', rateKey: 'is_exam' }
       ],
       exam_committee: [
@@ -2282,9 +2314,9 @@
       'อาจารย์ประจำหลักสูตร': { rate: 1200, unit: 'ชั่วโมง' },
       'อาจารย์ผู้รับผิดชอบรายวิชา': { rate: 1200, unit: 'ชั่วโมง' },
       'อาจารย์ผู้สอน': { rate: 1000, unit: 'ชั่วโมง' },
-      'อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์': { rate: 15000, unit: 'เรื่อง' },
-      'อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)': { rate: 7500, unit: 'เรื่อง' },
-      'อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)': { rate: 7500, unit: 'เรื่อง' },
+      'อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์': { rate: 6000, unit: 'คน' },
+      'อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)': { rate: 3000, unit: 'คน' },
+      'อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)': { rate: 6000, unit: 'คน' },
       'อาจารย์พิเศษ (ด้านการสอน)': { rate: 1200, unit: 'ชั่วโมง' },
       'อาจารย์ (พี่เลี้ยงแหล่งฝึก)': { rate: 800, unit: 'ชั่วโมง' },
       'อาจารย์พิเศษ (ปฐมนิเทศ)': { rate: 1200, unit: 'ชั่วโมง' }
@@ -2307,7 +2339,24 @@
       budgets: { '2567': 450000, '2568': 560000, '2569': 600000 },
       roleRates: structuredClone(DEFAULT_ROLE_RATES),
       rankRates: { 'ศ.ดร.': 1500, 'รศ.ดร.': 1200, 'ผศ.ดร.': 1000, 'อ.ดร.': 800, 'ผศ.': 900, 'อาจารย์พิเศษ': 1200 },
-      fixedRates: { thesis_advisor: 15000, thesis_exam: 2000, is_advisor: 6000, is_exam: 1500, exam_paper: 2000, proctor: 800, committee: 3000 }
+      fixedRates: {
+        thesis_advisor_main: 6000,
+        thesis_advisor_co_external: 6000,
+        thesis_advisor_co_internal: 3000,
+        thesis_proposal_chair: 1500,
+        thesis_proposal_member: 1200,
+        thesis_proposal_external: 1200,
+        thesis_defense_chair: 1500,
+        thesis_defense_member: 1200,
+        thesis_defense_external: 1200,
+        thesis_advisor: 6000,
+        thesis_exam: 1500,
+        is_advisor: 6000,
+        is_exam: 1500,
+        exam_paper: 2000,
+        proctor: 800,
+        committee: 3000
+      }
     };
 
     function createSampleLecturers() {
@@ -2992,7 +3041,7 @@
           if (!String(mergedGmailAuth.googleClientId || '').trim()) mergedGmailAuth.googleClientId = DEFAULT_GOOGLE_CLIENT_ID;
           const saList = parseEmailList(mergedGmailAuth.superAdminEmails);
           if (!saList.includes(PRIMARY_SUPER_ADMIN_EMAIL)) { saList.unshift(PRIMARY_SUPER_ADMIN_EMAIL); mergedGmailAuth.superAdminEmails = saList.join(', '); }
-          state.settings = {
+          state.settings = migrateLegacyThesisRates({
             ...structuredClone(DEFAULT_SETTINGS),
             ...data.settings,
             gmailAuth: mergedGmailAuth,
@@ -3000,7 +3049,7 @@
             roleRates: { ...structuredClone(DEFAULT_ROLE_RATES), ...(data.settings.roleRates || {}) },
             rankRates: { ...DEFAULT_SETTINGS.rankRates, ...(data.settings.rankRates || {}) },
             fixedRates: { ...DEFAULT_SETTINGS.fixedRates, ...(data.settings.fixedRates || {}) }
-          };
+          });
         }
         if (Array.isArray(data.auditLogs) && data.auditLogs.length > 0) {
           state.auditLogs = data.auditLogs;
@@ -3115,6 +3164,25 @@
       }
     }
 
+    function migrateLegacyThesisRates(cfg) {
+      if (!cfg || typeof cfg !== 'object') return cfg;
+      const rr = cfg.roleRates || (cfg.roleRates = structuredClone(DEFAULT_ROLE_RATES));
+      const fr = cfg.fixedRates || (cfg.fixedRates = { ...DEFAULT_SETTINGS.fixedRates });
+      // Upgrade untouched legacy placeholder roleRates (15000/เรื่อง, 7500/เรื่อง) to official rates per student
+      if (rr['อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์']?.rate === 15000 && rr['อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์']?.unit === 'เรื่อง') {
+        rr['อาจารย์ที่ปรึกษาหลักวิทยานิพนธ์'] = { rate: 6000, unit: 'คน' };
+      }
+      if (rr['อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)']?.rate === 7500 && rr['อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)']?.unit === 'เรื่อง') {
+        rr['อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ภายใน)'] = { rate: 3000, unit: 'คน' };
+      }
+      if (rr['อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)']?.rate === 7500 && rr['อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)']?.unit === 'เรื่อง') {
+        rr['อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)'] = { rate: 6000, unit: 'คน' };
+      }
+      if (fr.thesis_advisor === 15000) fr.thesis_advisor = 6000;
+      if (fr.thesis_exam === 2000) fr.thesis_exam = 1500;
+      return cfg;
+    }
+
     function loadState() {
       try {
         const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || 'null');
@@ -3130,7 +3198,7 @@
             saList.unshift(PRIMARY_SUPER_ADMIN_EMAIL);
             mergedGmailAuth.superAdminEmails = saList.join(', ');
           }
-          state.settings = {
+          state.settings = migrateLegacyThesisRates({
             ...structuredClone(DEFAULT_SETTINGS),
             ...s,
             gmailAuth: mergedGmailAuth,
@@ -3138,7 +3206,7 @@
             roleRates: { ...structuredClone(DEFAULT_ROLE_RATES), ...(s.roleRates || {}) },
             rankRates: { ...DEFAULT_SETTINGS.rankRates, ...(s.rankRates || {}) },
             fixedRates: { ...DEFAULT_SETTINGS.fixedRates, ...(s.fixedRates || {}) }
-          };
+          });
         }
       } catch (_) {}
 
@@ -6379,7 +6447,7 @@
             <div class="sm:col-span-6 text-xs font-medium">${idx + 1}. ${escHtml(lt)}</div>
             <div class="sm:col-span-3"><input data-role-rate="${escHtml(lt)}" type="number" min="0" step="50" value="${cfg.rate}" class="input-ctrl w-full tabular-nums" /></div>
             <div class="sm:col-span-3">
-              <select data-role-unit="${escHtml(lt)}" class="input-ctrl w-full">${['ชั่วโมง','หน่วยกิต','เรื่อง','ครั้ง','วิชา','เดือน','รายการ'].map((u) => `<option value="${u}" ${cfg.unit === u ? 'selected' : ''}>ต่อ ${u}</option>`).join('')}</select>
+              <select data-role-unit="${escHtml(lt)}" class="input-ctrl w-full">${['ชั่วโมง','หน่วยกิต','คน','เรื่อง','ครั้ง','วิชา','เดือน','รายการ'].map((u) => `<option value="${u}" ${cfg.unit === u ? 'selected' : ''}>ต่อ ${u}</option>`).join('')}</select>
             </div>
           </div>
         `;
@@ -6670,7 +6738,16 @@
       document.getElementById('entry-category').addEventListener('change', (e) => {
         populateSubtypeOptions(e.target.value);
         if (e.target.value === 'direct') setEntryMode('direct');
-        else { const sug = getSuggestedRateAndUnit(); document.getElementById('entry-unit').value = sug.unit; document.getElementById('entry-rate').value = sug.rate; updateEntryCalcPreview(); }
+        else {
+          const sug = getSuggestedRateAndUnit();
+          document.getElementById('entry-unit').value = sug.unit;
+          document.getElementById('entry-rate').value = sug.rate;
+          const qtyEl = document.getElementById('entry-qty');
+          if (e.target.value === 'advising' && !document.getElementById('entry-id').value && Number(qtyEl.value) === 15) {
+            qtyEl.value = '1';
+          }
+          updateEntryCalcPreview();
+        }
       });
       document.getElementById('entry-subtype').addEventListener('change', () => { const sug = getSuggestedRateAndUnit(); document.getElementById('entry-unit').value = sug.unit; document.getElementById('entry-rate').value = sug.rate; updateEntryCalcPreview(); });
       document.getElementById('btn-apply-suggested-rate').addEventListener('click', () => { const sug = getSuggestedRateAndUnit(); document.getElementById('entry-unit').value = sug.unit; document.getElementById('entry-rate').value = sug.rate; updateEntryCalcPreview(); });
@@ -6864,6 +6941,8 @@
         });
         document.querySelectorAll('[data-rate-rank]').forEach((inp) => { state.settings.rankRates[inp.dataset.rateRank] = Number(inp.value) || 0; });
         document.querySelectorAll('[data-rate-key]').forEach((inp) => { state.settings.fixedRates[inp.dataset.rateKey] = Number(inp.value) || 0; });
+        state.settings.fixedRates.thesis_advisor = state.settings.fixedRates.thesis_advisor_main ?? 6000;
+        state.settings.fixedRates.thesis_exam = state.settings.fixedRates.thesis_defense_chair ?? 1500;
         saveSettings();
         recordAudit('UPDATE_SETTINGS', 'settings', 'program', 'อัปเดตเกณฑ์อัตรา 10 ประเภท งบประมาณ และตั้งค่าระบบ');
         settingsModal.classList.add('hidden');
