@@ -511,7 +511,14 @@
         <div>
           <div class="sidebar-group-title">รายงานจำแนก</div>
           <div class="space-y-1">
-            <button id="side-nav-year" data-side-tab="year" type="button" title="รายงานรายปีการศึกษา" class="side-nav-item active">
+            <button id="side-nav-ledger" data-side-tab="ledger" type="button" title="รายการทั้งหมด" class="side-nav-item justify-between">
+              <span class="inline-flex items-center gap-2.5 min-w-0">
+                <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span class="sidebar-text truncate">รายการทั้งหมด</span>
+              </span>
+              <span id="sidebar-ledger-badge" class="sidebar-badge px-1.5 py-0.5 rounded-full text-xs bg-[var(--content)] text-[var(--foreground)] tabular-nums">0</span>
+            </button>
+            <button id="side-nav-year" data-side-tab="year" type="button" title="รายงานรายปีการศึกษา" class="side-nav-item">
               <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               <span class="sidebar-text truncate">รายปีการศึกษา</span>
             </button>
@@ -530,13 +537,6 @@
             <button id="side-nav-lecturer-type" data-side-tab="lecturer_type" type="button" title="ตามประเภทอาจารย์ (10 ประเภท)" class="side-nav-item">
               <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               <span class="sidebar-text truncate">ตามประเภทอาจารย์</span>
-            </button>
-            <button id="side-nav-ledger" data-side-tab="ledger" type="button" title="รายการทั้งหมด" class="side-nav-item justify-between">
-              <span class="inline-flex items-center gap-2.5 min-w-0">
-                <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                <span class="sidebar-text truncate">รายการทั้งหมด</span>
-              </span>
-              <span id="sidebar-ledger-badge" class="sidebar-badge px-1.5 py-0.5 rounded-full text-xs bg-[var(--content)] text-[var(--foreground)] tabular-nums">0</span>
             </button>
           </div>
         </div>
@@ -685,7 +685,7 @@
           </div>
         </div>
 
-        <!-- Role Switcher + Notifications + Primary Actions + Account Menu (Far Right) -->
+        <!-- Role Switcher + Notifications + Account Menu (Far Right) -->
         <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
           <!-- RBAC Role Switcher (Phase 2 & 4) -->
           <div class="flex items-center gap-1.5 panel-soft px-2 py-1">
@@ -715,51 +715,6 @@
                 <button id="btn-send-webhook-now" type="button" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">ส่ง Webhook แจ้งเตือน</button>
                 <button id="btn-open-webhook-settings" type="button" class="text-xs text-[var(--muted-foreground)] hover:underline cursor-pointer">ตั้งค่า Webhook</button>
               </div>
-            </div>
-          </div>
-
-          <button id="btn-add-entry" type="button" class="staff-only-ctrl btn-primary px-3 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            <span>เพิ่มรายการ</span>
-          </button>
-
-          <!-- Export Dropdown -->
-          <div class="relative">
-            <button id="btn-export-menu" type="button" class="btn-ghost px-3 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>ส่งออก / PDF</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div id="export-dropdown" class="hidden absolute right-0 mt-1.5 w-72 panel shadow-xl py-1.5 z-40">
-              <button id="btn-export-xlsx" type="button" class="w-full text-left px-3.5 py-2 text-xs hover:bg-[var(--content)] flex items-start gap-2.5 cursor-pointer">
-                <svg class="mt-0.5 shrink-0 text-[var(--success)]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                <div>
-                  <div class="font-semibold">ส่งออก Excel (.xlsx) ครบ 6 ชีต</div>
-                  <div class="text-[var(--muted-foreground)]">ปี / ภาค / วิชา / รายคน / 10 ประเภท / รายละเอียด</div>
-                </div>
-              </button>
-              <button id="btn-export-csv" type="button" class="w-full text-left px-3.5 py-2 text-xs hover:bg-[var(--content)] flex items-start gap-2.5 cursor-pointer">
-                <svg class="mt-0.5 shrink-0 text-[var(--primary)]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
-                <div>
-                  <div class="font-semibold">ส่งออก CSV (.csv) ตามแท็บปัจจุบัน</div>
-                  <div class="text-[var(--muted-foreground)]">รองรับภาษาไทยใน Excel ทันที (UTF-8 BOM)</div>
-                </div>
-              </button>
-              <div class="my-1 border-t border-[var(--card-border)]"></div>
-              <button id="btn-export-pdf" type="button" class="w-full text-left px-3.5 py-2 text-xs hover:bg-[var(--content)] flex items-start gap-2.5 cursor-pointer">
-                <svg class="mt-0.5 shrink-0 text-[var(--error)]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                <div>
-                  <div class="font-semibold">พิมพ์รายงานสรุป (PDF)</div>
-                  <div class="text-[var(--muted-foreground)]">ตารางสรุปตามมุมมองปัจจุบัน + ตัวอักษรไทย + ช่องลงนาม</div>
-                </div>
-              </button>
-              <button id="btn-export-memo-pdf" type="button" class="staff-or-approver-ctrl w-full text-left px-3.5 py-2 text-xs hover:bg-[var(--content)] flex items-start gap-2.5 cursor-pointer">
-                <svg class="mt-0.5 shrink-0 text-[var(--warning)]" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-                <div>
-                  <div class="font-semibold">บันทึกข้อความขออนุมัติเบิกจ่าย (PDF)</div>
-                  <div class="text-[var(--muted-foreground)]">แบบฟอร์มราชการไทยพร้อมยอดตัวอักษรภาษาไทย</div>
-                </div>
-              </button>
             </div>
           </div>
 
@@ -822,6 +777,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <nav aria-label="มุมมองรายงานจำแนก" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <button id="tab-dashboard" data-tab="dashboard" type="button" class="tab-btn active px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">แดชบอร์ดภาพรวม</button>
+            <button id="tab-ledger" data-tab="ledger" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
+              รายการทั้งหมด
+              <span id="ledger-count-badge" class="px-1.5 py-0.2 rounded-full text-xs bg-[var(--content)] text-[var(--foreground)] tabular-nums">0</span>
+            </button>
             <button id="tab-year" data-tab="year" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายปีการศึกษา</button>
             <button id="tab-semester" data-tab="semester" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายภาคการศึกษา</button>
             <button id="tab-course" data-tab="course" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายวิชา</button>
@@ -830,10 +789,6 @@
             <button id="tab-approvals" data-tab="approvals" type="button" class="tab-btn staff-or-approver-ctrl px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
               คิวอนุมัติ
               <span id="tab-pending-badge" class="px-1.5 py-0.2 rounded-full text-xs badge-warning tabular-nums">0</span>
-            </button>
-            <button id="tab-ledger" data-tab="ledger" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
-              รายการทั้งหมด
-              <span id="ledger-count-badge" class="px-1.5 py-0.2 rounded-full text-xs bg-[var(--content)] text-[var(--foreground)] tabular-nums">0</span>
             </button>
             <button id="tab-projects" data-tab="projects" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
               โครงการ พย.ม.
@@ -6283,20 +6238,20 @@
       document.getElementById('btn-open-gmail-login')?.addEventListener('click', () => openGmailLoginModal(false));
       document.getElementById('btn-auth-user-menu')?.addEventListener('click', (e) => {
         e.stopPropagation();
-        exportDrop.classList.add('hidden');
-        notifDrop.classList.add('hidden');
-        authDrop.classList.toggle('hidden');
+        exportDrop?.classList.add('hidden');
+        notifDrop?.classList.add('hidden');
+        authDrop?.classList.toggle('hidden');
       });
       authDrop?.addEventListener('click', (e) => e.stopPropagation());
-      document.getElementById('btn-auth-switch-account')?.addEventListener('click', () => { authDrop.classList.add('hidden'); openGmailLoginModal(false); });
-      document.getElementById('btn-auth-manage-rbac')?.addEventListener('click', () => { authDrop.classList.add('hidden'); syncGovernanceModalUI(); document.getElementById('modal-governance').classList.remove('hidden'); });
+      document.getElementById('btn-auth-switch-account')?.addEventListener('click', () => { authDrop?.classList.add('hidden'); openGmailLoginModal(false); });
+      document.getElementById('btn-auth-manage-rbac')?.addEventListener('click', () => { authDrop?.classList.add('hidden'); syncGovernanceModalUI(); document.getElementById('modal-governance').classList.remove('hidden'); });
       document.getElementById('btn-auth-signout')?.addEventListener('click', signOutGmail);
 
       // Notifications & Export Popovers
-      document.getElementById('btn-notifications').addEventListener('click', (e) => { e.stopPropagation(); exportDrop.classList.add('hidden'); authDrop?.classList.add('hidden'); notifDrop.classList.toggle('hidden'); });
-      document.getElementById('btn-export-menu').addEventListener('click', (e) => { e.stopPropagation(); notifDrop.classList.add('hidden'); authDrop?.classList.add('hidden'); exportDrop.classList.toggle('hidden'); });
-      document.addEventListener('click', () => { exportDrop.classList.add('hidden'); notifDrop.classList.add('hidden'); authDrop?.classList.add('hidden'); });
-      notifDrop.addEventListener('click', (e) => e.stopPropagation());
+      document.getElementById('btn-notifications')?.addEventListener('click', (e) => { e.stopPropagation(); exportDrop?.classList.add('hidden'); authDrop?.classList.add('hidden'); notifDrop?.classList.toggle('hidden'); });
+      document.getElementById('btn-export-menu')?.addEventListener('click', (e) => { e.stopPropagation(); notifDrop?.classList.add('hidden'); authDrop?.classList.add('hidden'); exportDrop?.classList.toggle('hidden'); });
+      document.addEventListener('click', () => { exportDrop?.classList.add('hidden'); notifDrop?.classList.add('hidden'); authDrop?.classList.add('hidden'); });
+      notifDrop?.addEventListener('click', (e) => e.stopPropagation());
 
       document.getElementById('btn-copy-line-summary').addEventListener('click', () => {
         const alerts = computeSystemAlerts(), sum = summarizeList(getFilteredEntries());
@@ -6304,7 +6259,7 @@
         navigator.clipboard?.writeText(txt).then(() => showToast('คัดลอกข้อความแจ้งเตือนสำหรับ LINE แล้ว')).catch(() => prompt('คัดลอกข้อความ:', txt));
       });
       document.getElementById('btn-send-webhook-now').addEventListener('click', sendWebhookSummary);
-      document.getElementById('btn-open-webhook-settings').addEventListener('click', () => { notifDrop.classList.add('hidden'); openSettingsModal('webhook'); });
+      document.getElementById('btn-open-webhook-settings').addEventListener('click', () => { notifDrop?.classList.add('hidden'); openSettingsModal('webhook'); });
 
       // Tabs & Filters
       document.querySelectorAll('.tab-btn[data-tab]').forEach((btn) => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
@@ -6324,15 +6279,15 @@
         renderApp();
       });
 
-      // Exports
-      document.getElementById('btn-export-xlsx').addEventListener('click', () => { exportDrop.classList.add('hidden'); exportAllMultiSheetXlsx(); });
-      document.getElementById('btn-export-csv').addEventListener('click', () => { exportDrop.classList.add('hidden'); exportCurrentViewCsv(); });
-      document.getElementById('btn-export-pdf').addEventListener('click', () => {
-        exportDrop.classList.add('hidden');
+      // Exports (optional top-bar bindings if present; sidebar export buttons remain active)
+      document.getElementById('btn-export-xlsx')?.addEventListener('click', () => { exportDrop?.classList.add('hidden'); exportAllMultiSheetXlsx(); });
+      document.getElementById('btn-export-csv')?.addEventListener('click', () => { exportDrop?.classList.add('hidden'); exportCurrentViewCsv(); });
+      document.getElementById('btn-export-pdf')?.addEventListener('click', () => {
+        exportDrop?.classList.add('hidden');
         const data = getCurrentTabTabularData(getFilteredEntries());
         printOfficialReport(data.title, document.getElementById('filter-summary-text').textContent, data.headers, data.rows, data.footer, data.grandNet);
       });
-      document.getElementById('btn-export-memo-pdf').addEventListener('click', () => { exportDrop.classList.add('hidden'); printOfficialMemoPdf(getFilteredEntries()); });
+      document.getElementById('btn-export-memo-pdf')?.addEventListener('click', () => { exportDrop?.classList.add('hidden'); printOfficialMemoPdf(getFilteredEntries()); });
 
       // Entry Modal (with cancel/close confirmation)
       const entryModal = document.getElementById('modal-entry');
@@ -6344,7 +6299,7 @@
           : 'ยืนยันการยกเลิกการเพิ่มรายการค่าตอบแทนใหม่? ข้อมูลที่กรอกไว้จะไม่ถูกบันทึก';
         if (confirm(msg)) entryModal.classList.add('hidden');
       }
-      document.getElementById('btn-add-entry').addEventListener('click', () => openEntryModal(null));
+      document.getElementById('btn-add-entry')?.addEventListener('click', () => openEntryModal(null));
       document.getElementById('btn-close-entry').addEventListener('click', requestCloseEntryModal);
       document.getElementById('btn-cancel-entry').addEventListener('click', requestCloseEntryModal);
       document.getElementById('mode-formula-btn').addEventListener('click', () => setEntryMode('formula'));
