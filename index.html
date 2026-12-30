@@ -644,7 +644,7 @@
     </aside>
 
     <!-- Right Main Workspace -->
-    <div class="flex-1 min-w-0 px-3 sm:px-6 py-4 sm:py-5 space-y-4 max-w-[1440px]">
+    <div class="flex-1 min-w-0 w-full px-3 sm:px-6 py-4 sm:py-5 space-y-4">
 
       <!-- Top Header Bar -->
       <header class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 pb-3 border-b border-[var(--border)]">
@@ -663,49 +663,8 @@
           </div>
         </div>
 
-        <!-- Gmail Auth + Role Switcher + Notifications + Primary Actions -->
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <!-- Gmail Sign-In Button (Signed Out) -->
-          <button id="btn-open-gmail-login" type="button" class="btn-google px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.615 24 12.255 24z"/>
-              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
-              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.64 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-            </svg>
-            <span>เข้าสู่ระบบด้วย Gmail</span>
-          </button>
-
-          <!-- Signed-In Gmail User Chip + Dropdown -->
-          <div id="auth-user-wrap" class="hidden relative">
-            <button id="btn-auth-user-menu" type="button" class="btn-google px-2 py-1 rounded-lg text-xs inline-flex items-center gap-2 cursor-pointer max-w-[230px]">
-              <span id="auth-avatar" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden" style="background:var(--primary);color:var(--primary-foreground);">G</span>
-              <span class="min-w-0 text-left leading-tight">
-                <span id="auth-user-name" class="block font-semibold truncate max-w-[130px]">ผู้ใช้ Gmail</span>
-                <span id="auth-user-email-mini" class="block text-[10px] text-[var(--muted-foreground)] truncate max-w-[130px]">user@gmail.com</span>
-              </span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div id="auth-user-dropdown" class="hidden absolute right-0 mt-1.5 w-72 panel shadow-xl p-3 space-y-2.5 z-40">
-              <div class="flex items-center gap-2.5 pb-2.5 border-b border-[var(--card-border)]">
-                <span id="auth-drop-avatar" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 overflow-hidden" style="background:var(--primary);color:var(--primary-foreground);">G</span>
-                <div class="min-w-0">
-                  <div id="auth-drop-name" class="text-xs font-bold truncate">-</div>
-                  <div id="auth-drop-email" class="text-xs text-[var(--muted-foreground)] truncate">-</div>
-                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                    <span id="auth-drop-role" class="badge badge-primary">เจ้าหน้าที่</span>
-                    <span id="auth-drop-provider" class="badge badge-muted">Gmail</span>
-                  </div>
-                </div>
-              </div>
-              <div class="space-y-1">
-                <button id="btn-auth-switch-account" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-[var(--content)] cursor-pointer">สลับบัญชี Gmail</button>
-                <button id="btn-auth-manage-rbac" type="button" class="staff-or-approver-ctrl w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-[var(--content)] cursor-pointer">ตั้งค่าสิทธิ์อีเมล / Google OAuth</button>
-                <button id="btn-auth-signout" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-[var(--error)] hover:bg-[var(--content)] font-semibold cursor-pointer">ออกจากระบบ (Sign Out)</button>
-              </div>
-            </div>
-          </div>
-
+        <!-- Role Switcher + Notifications + Primary Actions + Account Menu (Far Right) -->
+        <div class="flex flex-wrap items-center justify-end gap-2 shrink-0">
           <!-- RBAC Role Switcher (Phase 2 & 4) -->
           <div class="flex items-center gap-1.5 panel-soft px-2 py-1">
             <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">บทบาท:</span>
@@ -779,6 +738,49 @@
                   <div class="text-[var(--muted-foreground)]">แบบฟอร์มราชการไทยพร้อมยอดตัวอักษรภาษาไทย</div>
                 </div>
               </button>
+            </div>
+          </div>
+
+          <span class="hidden sm:block h-6 w-px bg-[var(--border)] mx-0.5" aria-hidden="true"></span>
+
+          <!-- Gmail Sign-In Button (Signed Out - Far Right) -->
+          <button id="btn-open-gmail-login" type="button" class="btn-google px-2.5 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.615 24 12.255 24z"/>
+              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.64 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>เข้าสู่ระบบด้วย Gmail</span>
+          </button>
+
+          <!-- Signed-In Account Chip + Settings Dropdown (Far Right) -->
+          <div id="auth-user-wrap" class="hidden relative">
+            <button id="btn-auth-user-menu" type="button" class="btn-google px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-2 cursor-pointer max-w-[240px]">
+              <span id="auth-avatar" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden" style="background:var(--primary);color:var(--primary-foreground);">G</span>
+              <span class="min-w-0 text-left leading-tight">
+                <span id="auth-user-name" class="block font-semibold truncate max-w-[140px]">ผู้ใช้ Gmail</span>
+                <span id="auth-user-email-mini" class="block text-[10px] text-[var(--muted-foreground)] truncate max-w-[140px]">user@gmail.com</span>
+              </span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="auth-user-dropdown" class="hidden absolute right-0 mt-1.5 w-72 panel shadow-xl p-3 space-y-2.5 z-40">
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-[var(--card-border)]">
+                <span id="auth-drop-avatar" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0 overflow-hidden" style="background:var(--primary);color:var(--primary-foreground);">G</span>
+                <div class="min-w-0">
+                  <div id="auth-drop-name" class="text-xs font-bold truncate">-</div>
+                  <div id="auth-drop-email" class="text-xs text-[var(--muted-foreground)] truncate">-</div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                    <span id="auth-drop-role" class="badge badge-primary">เจ้าหน้าที่</span>
+                    <span id="auth-drop-provider" class="badge badge-muted">Gmail</span>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <button id="btn-auth-switch-account" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-[var(--content)] cursor-pointer">สลับบัญชี Gmail</button>
+                <button id="btn-auth-manage-rbac" type="button" class="staff-or-approver-ctrl w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-[var(--content)] cursor-pointer">ตั้งค่าสิทธิ์อีเมล / Google OAuth</button>
+                <button id="btn-auth-signout" type="button" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-[var(--error)] hover:bg-[var(--content)] font-semibold cursor-pointer">ออกจากระบบ (Sign Out)</button>
+              </div>
             </div>
           </div>
         </div>
