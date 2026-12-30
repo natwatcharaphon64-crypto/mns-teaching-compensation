@@ -150,6 +150,11 @@
       background-color: var(--primary);
       font-weight: 600;
     }
+    .tab-btn.active .tab-count-badge {
+      background-color: rgba(255, 255, 255, 0.24) !important;
+      color: #ffffff !important;
+    }
+    .top-tab-group.hidden { display: none !important; }
 
     /* Left Sidebar Navigation */
     .app-layout {
@@ -836,13 +841,14 @@
 
       <!-- Main Navigation Tabs, Filters, Dashboard & Report Views -->
       <section id="report-section" aria-label="รายงานแบบจำแนกและตัวกรอง" class="space-y-3 min-w-0">
-        <!-- Breakdown Navigation Tabs -->
+        <!-- Contextual Top Navigation Tabs (Separated by Left-Sidebar Major Category) -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <nav aria-label="มุมมองรายงานจำแนก" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Category 1: รายงานค่าตอบแทนการสอน -->
+          <nav data-top-group="compensation" aria-label="เมนูย่อยรายงานค่าตอบแทนการสอน" class="top-tab-group flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <button id="tab-dashboard" data-tab="dashboard" type="button" class="tab-btn active px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">แดชบอร์ดภาพรวม</button>
             <button id="tab-ledger" data-tab="ledger" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
               รายการทั้งหมด
-              <span id="ledger-count-badge" class="px-1.5 py-0.2 rounded-full text-xs bg-[var(--content)] text-[var(--foreground)] tabular-nums">0</span>
+              <span id="ledger-count-badge" class="tab-count-badge px-1.5 py-0.2 rounded-full text-xs bg-[var(--content)] text-[var(--foreground)] tabular-nums">0</span>
             </button>
             <button id="tab-year" data-tab="year" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายปีการศึกษา</button>
             <button id="tab-semester" data-tab="semester" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">รายภาคการศึกษา</button>
@@ -851,12 +857,43 @@
             <button id="tab-lecturer-type" data-tab="lecturer_type" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">10 ประเภทอาจารย์</button>
             <button id="tab-approvals" data-tab="approvals" type="button" class="tab-btn staff-or-approver-ctrl px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
               คิวอนุมัติ
-              <span id="tab-pending-badge" class="px-1.5 py-0.2 rounded-full text-xs badge-warning tabular-nums">0</span>
+              <span id="tab-pending-badge" class="tab-count-badge px-1.5 py-0.2 rounded-full text-xs badge-warning tabular-nums">0</span>
             </button>
+          </nav>
+
+          <!-- Category 2: โครงการของหลักสูตร พย.ม. -->
+          <nav data-top-group="projects" aria-label="เมนูย่อยโครงการของหลักสูตร พย.ม." class="top-tab-group hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             <button id="tab-projects" data-tab="projects" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
-              โครงการ พย.ม.
-              <span id="projects-count-badge" class="px-1.5 py-0.2 rounded-full text-xs badge-primary tabular-nums">0</span>
+              รายการโครงการทั้งหมด
+              <span id="projects-count-badge" class="tab-count-badge px-1.5 py-0.2 rounded-full text-xs badge-primary tabular-nums">0</span>
             </button>
+            <button id="top-act-add-project" type="button" class="tab-btn staff-only-ctrl px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">+ เพิ่มโครงการใหม่</button>
+            <button id="top-act-import-projects" type="button" class="tab-btn staff-only-ctrl px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">นำเข้าโครงการ (CSV/Excel)</button>
+          </nav>
+
+          <!-- Category 3: ทำเนียบอาจารย์ หลักสูตร พย.ม. -->
+          <nav data-top-group="faculty" aria-label="เมนูย่อยทำเนียบอาจารย์ หลักสูตร พย.ม." class="top-tab-group hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button id="tab-master-lecturers" data-tab="master_lecturers" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
+              ทะเบียนอาจารย์ (10 ประเภท)
+              <span id="tab-lecturers-badge" class="tab-count-badge px-1.5 py-0.2 rounded-full text-xs bg-[var(--content)] text-[var(--foreground)] tabular-nums">0</span>
+            </button>
+            <button id="top-act-add-lecturer" type="button" class="tab-btn staff-only-ctrl px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">+ เพิ่มอาจารย์ใหม่</button>
+            <button id="top-act-tpl-lecturer" type="button" class="tab-btn staff-only-ctrl px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">เทมเพลตนำเข้าอาจารย์ (.csv)</button>
+          </nav>
+
+          <!-- Category 4: ทะเบียนข้อมูลหลัก -->
+          <nav data-top-group="master" aria-label="เมนูย่อยทะเบียนข้อมูลหลัก" class="top-tab-group hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button id="tab-master-courses" data-tab="master_courses" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
+              ทะเบียนรายวิชา พย.ม.
+              <span id="tab-courses-badge" class="tab-count-badge px-1.5 py-0.2 rounded-full text-xs bg-[var(--content)] text-[var(--foreground)] tabular-nums">0</span>
+            </button>
+            <button id="top-act-rate-criteria" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">เกณฑ์อัตราค่าตอบแทน</button>
+          </nav>
+
+          <!-- Category 5: ระบบ, Cloud & PDPA -->
+          <nav data-top-group="system" aria-label="เมนูย่อยระบบ Cloud และ PDPA" class="top-tab-group hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button id="tab-audit" data-tab="audit" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">ประวัติการใช้งาน (Audit Log)</button>
+            <button id="top-act-governance" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">Google Sheets / สำรอง &amp; PDPA</button>
           </nav>
         </div>
 
@@ -5288,7 +5325,17 @@
       const sbProj = document.getElementById('sidebar-projects-badge'); if (sbProj) sbProj.textContent = projCountStr;
       const tabProj = document.getElementById('projects-count-badge'); if (tabProj) tabProj.textContent = projCountStr;
       const sbLec = document.getElementById('sidebar-lecturers-badge'); if (sbLec) sbLec.textContent = String(state.lecturers.length);
+      const tabLec = document.getElementById('tab-lecturers-badge'); if (tabLec) tabLec.textContent = String(state.lecturers.length);
       const sbCrs = document.getElementById('sidebar-courses-badge'); if (sbCrs) sbCrs.textContent = String(state.courses.length);
+      const tabCrs = document.getElementById('tab-courses-badge'); if (tabCrs) tabCrs.textContent = String(state.courses.length);
+    }
+
+    function getTopGroupForTab(tab) {
+      if (tab === 'projects') return 'projects';
+      if (tab === 'master_lecturers') return 'faculty';
+      if (tab === 'master_courses') return 'master';
+      if (tab === 'audit') return 'system';
+      return 'compensation';
     }
 
     function renderApp() {
@@ -5328,7 +5375,11 @@
       document.getElementById('dashboard-section').classList.toggle('hidden', !isDash);
       document.getElementById('main-content').classList.toggle('hidden', isDash);
 
-      document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === state.activeTab));
+      const activeTopGroup = getTopGroupForTab(state.activeTab);
+      document.querySelectorAll('.top-tab-group[data-top-group]').forEach((nav) => {
+        nav.classList.toggle('hidden', nav.dataset.topGroup !== activeTopGroup);
+      });
+      document.querySelectorAll('.tab-btn[data-tab]').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === state.activeTab));
       document.querySelectorAll('[data-side-tab]').forEach((btn) => btn.classList.toggle('active', btn.dataset.sideTab === state.activeTab));
 
       const hideFilterFor = ['master_lecturers', 'master_courses', 'audit', 'projects'].includes(state.activeTab);
@@ -6492,6 +6543,12 @@
       document.getElementById('side-act-add-lecturer')?.addEventListener('click', () => { closeMobileSidebar(); setActiveTab('master_lecturers'); openMasterModal('lecturer', null); });
       document.getElementById('side-act-tpl-lecturer')?.addEventListener('click', () => { closeMobileSidebar(); downloadLecturerCsvTemplate(); });
       document.getElementById('side-act-rate-criteria')?.addEventListener('click', () => { closeMobileSidebar(); openSettingsModal('roles'); });
+      document.getElementById('top-act-add-project')?.addEventListener('click', () => openProjectModal(null));
+      document.getElementById('top-act-import-projects')?.addEventListener('click', () => openProjectImportModal());
+      document.getElementById('top-act-add-lecturer')?.addEventListener('click', () => openMasterModal('lecturer', null));
+      document.getElementById('top-act-tpl-lecturer')?.addEventListener('click', () => downloadLecturerCsvTemplate());
+      document.getElementById('top-act-rate-criteria')?.addEventListener('click', () => openSettingsModal('roles'));
+      document.getElementById('top-act-governance')?.addEventListener('click', () => { syncGovernanceModalUI(); document.getElementById('modal-governance').classList.remove('hidden'); });
       document.getElementById('side-act-add')?.addEventListener('click', () => { closeMobileSidebar(); openEntryModal(null); });
       document.getElementById('side-act-import')?.addEventListener('click', () => { closeMobileSidebar(); openImportModal(); });
       document.getElementById('side-act-xlsx')?.addEventListener('click', () => { closeMobileSidebar(); exportAllMultiSheetXlsx(); });
