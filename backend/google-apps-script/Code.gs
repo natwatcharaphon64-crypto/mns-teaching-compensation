@@ -29,6 +29,7 @@ const SHEET_NAMES = {
   entries: 'รายการค่าตอบแทน',
   lecturers: 'ทะเบียนอาจารย์',
   courses: 'ทะเบียนรายวิชา',
+  projects: 'โครงการหลักสูตร',
   settings: 'ตั้งค่าระบบ',
   audit: 'ประวัติการใช้งาน'
 };
@@ -49,6 +50,14 @@ const HEADERS = {
   ],
   courses: [
     'id', 'รหัสวิชา', 'ชื่อรายวิชา', 'หน่วยกิต', 'ชั่วโมงมาตรฐาน', 'ภาคที่เปิดสอน'
+  ],
+  projects: [
+    'id', 'รหัสโครงการ', 'ชื่อโครงการ', 'ปีงบประมาณ', 'ปีการศึกษา', 'กลุ่มงาน/ฝ่าย',
+    'ผู้รับผิดชอบ', 'อีเมลผู้รับผิดชอบ', 'ประเด็นยุทธศาสตร์(JSON)', 'กลยุทธ์/แผนงานของคณะ',
+    'มาตรฐานการศึกษา/ตัวชี้วัด', 'ประเภทโครงการ', 'หลักการและเหตุผล', 'วัตถุประสงค์โครงการ',
+    'ตัวชี้วัดโครงการ', 'ผลผลิตโครงการ', 'เป้าหมายเชิงปริมาณและคุณภาพ', 'กิจกรรม(JSON)',
+    'กลุ่มเป้าหมาย', 'จำนวนผู้เข้าร่วมตามแผน', 'สถานที่ดำเนินงาน', 'วันเริ่มต้น', 'วันสิ้นสุด',
+    'งบประมาณแผน', 'งบประมาณใช้จริง', 'แหล่งงบประมาณ', 'สถานะ', 'ผลสำเร็จตัวชี้วัด', 'อัปเดตล่าสุด'
   ],
   settings: [
     'key', 'value_json', 'updatedAt'
@@ -243,6 +252,50 @@ function readCourses_(ss) {
   return out;
 }
 
+function readProjects_(ss) {
+  const sh = ensureSheet_(ss, SHEET_NAMES.projects, HEADERS.projects);
+  const values = sh.getDataRange().getValues();
+  if (values.length <= 1) return [];
+  const out = [];
+  for (let i = 1; i < values.length; i++) {
+    const r = values[i];
+    const name = String(r[2] || '').trim();
+    if (!name) continue;
+    out.push({
+      id: String(r[0] || ('prj_sheet_' + (i + 1))).trim(),
+      projectCode: String(r[1] || '').trim(),
+      projectName: name,
+      fiscalYear: String(r[3] || '2569').trim(),
+      academicYear: String(r[4] || '').trim(),
+      department: String(r[5] || 'ด้านวิชาการ').trim(),
+      ownerName: String(r[6] || '').trim(),
+      ownerEmail: normalizeEmail_(r[7]),
+      strategies: safeJsonParse_(String(r[8] || ''), []),
+      facultyPlan: String(r[9] || '').trim(),
+      eduStandard: String(r[10] || '').trim(),
+      projectType: String(r[11] || 'งานยุทธศาสตร์').trim(),
+      rationale: String(r[12] || '').trim(),
+      objectives: String(r[13] || '').trim(),
+      kpiDesc: String(r[14] || '').trim(),
+      outputs: String(r[15] || '').trim(),
+      targets: String(r[16] || '').trim(),
+      activities: safeJsonParse_(String(r[17] || ''), []),
+      targetGroup: String(r[18] || '').trim(),
+      participantsPlan: Number(r[19]) || 0,
+      location: String(r[20] || '').trim(),
+      startDate: formatDateCell_(r[21]),
+      endDate: formatDateCell_(r[22]),
+      budgetPlan: Number(r[23]) || 0,
+      budgetActual: Number(r[24]) || 0,
+      budgetSource: String(r[25] || '').trim(),
+      status: String(r[26] || 'ร่างโครงการ').trim(),
+      kpiResult: String(r[27] || 'รอประเมิน').trim(),
+      updatedAt: r[28] instanceof Date ? r[28].toISOString() : String(r[28] || '')
+    });
+  }
+  return out;
+}
+
 function readSettings_(ss) {
   const sh = ensureSheet_(ss, SHEET_NAMES.settings, HEADERS.settings);
   const values = sh.getDataRange().getValues();
@@ -337,6 +390,7 @@ function doGet(e) {
     const entries = readEntries_(ss);
     const lecturers = readLecturers_(ss);
     const courses = readCourses_(ss);
+    const projects = readProjects_(ss);
     const settings = readSettings_(ss);
     const auditLogs = readAuditLogs_(ss);
 
@@ -350,6 +404,7 @@ function doGet(e) {
           entries: entries.length,
           lecturers: lecturers.length,
           courses: courses.length,
+          projects: projects.length,
           auditLogs: auditLogs.length
         },
         serverTime: new Date().toISOString()
@@ -382,6 +437,7 @@ function doGet(e) {
         entries: scopedEntries,
         lecturers: scopedLecturers,
         courses: courses,
+        projects: projects,
         settings: settings,
         auditLogs: scopedAudit,
         serverTime: new Date().toISOString()
@@ -505,6 +561,44 @@ function doPost(e) {
         writeTableRows_(shC, HEADERS.courses, rowsC);
       }
 
+      if (Array.isArray(body.projects)) {
+        const shP = ensureSheet_(ss, SHEET_NAMES.projects, HEADERS.projects);
+        const rowsP = body.projects.map(function (p) {
+          return [
+            String(p.id || ''),
+            asText_(p.projectCode || ''),
+            String(p.projectName || ''),
+            asText_(p.fiscalYear || ''),
+            asText_(p.academicYear || ''),
+            String(p.department || ''),
+            String(p.ownerName || ''),
+            String(p.ownerEmail || ''),
+            JSON.stringify(Array.isArray(p.strategies) ? p.strategies : []),
+            String(p.facultyPlan || ''),
+            String(p.eduStandard || ''),
+            String(p.projectType || 'งานยุทธศาสตร์'),
+            String(p.rationale || ''),
+            String(p.objectives || ''),
+            String(p.kpiDesc || ''),
+            String(p.outputs || ''),
+            String(p.targets || ''),
+            JSON.stringify(Array.isArray(p.activities) ? p.activities : []),
+            String(p.targetGroup || ''),
+            Number(p.participantsPlan) || 0,
+            String(p.location || ''),
+            asText_(p.startDate || ''),
+            asText_(p.endDate || ''),
+            Number(p.budgetPlan) || 0,
+            Number(p.budgetActual) || 0,
+            String(p.budgetSource || ''),
+            String(p.status || 'ร่างโครงการ'),
+            String(p.kpiResult || 'รอประเมิน'),
+            nowIso
+          ];
+        });
+        writeTableRows_(shP, HEADERS.projects, rowsP);
+      }
+
       if (body.settings && typeof body.settings === 'object') {
         const shS = ensureSheet_(ss, SHEET_NAMES.settings, HEADERS.settings);
         writeTableRows_(shS, HEADERS.settings, [
@@ -520,7 +614,8 @@ function doPost(e) {
         counts: {
           entries: Array.isArray(body.entries) ? body.entries.length : undefined,
           lecturers: Array.isArray(body.lecturers) ? body.lecturers.length : undefined,
-          courses: Array.isArray(body.courses) ? body.courses.length : undefined
+          courses: Array.isArray(body.courses) ? body.courses.length : undefined,
+          projects: Array.isArray(body.projects) ? body.projects.length : undefined
         },
         serverTime: nowIso
       });

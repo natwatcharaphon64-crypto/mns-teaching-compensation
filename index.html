@@ -541,6 +541,28 @@
           </div>
         </div>
 
+        <!-- Group 2.5: Curriculum Projects -->
+        <div id="side-group-projects">
+          <div class="sidebar-group-title">โครงการในหลักสูตร พย.ม.</div>
+          <div class="space-y-1">
+            <button id="side-nav-projects" data-side-tab="projects" type="button" title="โครงการในหลักสูตร พย.ม." class="side-nav-item justify-between">
+              <span class="inline-flex items-center gap-2.5 min-w-0">
+                <svg class="shrink-0 text-[var(--primary)]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span class="sidebar-text truncate">โครงการในหลักสูตร</span>
+              </span>
+              <span id="sidebar-projects-badge" class="sidebar-badge px-1.5 py-0.5 rounded-full text-xs badge-primary tabular-nums">0</span>
+            </button>
+            <button id="side-act-add-project" type="button" title="เพิ่มโครงการใหม่" class="side-nav-item staff-only-ctrl">
+              <svg class="shrink-0 text-[var(--success)]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span class="sidebar-text truncate">เพิ่มโครงการใหม่</span>
+            </button>
+            <button id="side-act-import-projects" type="button" title="นำเข้าข้อมูลโครงการ (Excel / CSV)" class="side-nav-item staff-only-ctrl">
+              <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span class="sidebar-text truncate">นำเข้าโครงการ (CSV/Excel)</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Group 3: Workflow & Operations -->
         <div id="side-group-ops">
           <div class="sidebar-group-title">อนุมัติและจัดการข้อมูล</div>
@@ -812,6 +834,10 @@
             <button id="tab-ledger" data-tab="ledger" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
               รายการทั้งหมด
               <span id="ledger-count-badge" class="px-1.5 py-0.2 rounded-full text-xs bg-[var(--content)] text-[var(--foreground)] tabular-nums">0</span>
+            </button>
+            <button id="tab-projects" data-tab="projects" type="button" class="tab-btn px-3 py-2 text-xs whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer">
+              โครงการ พย.ม.
+              <span id="projects-count-badge" class="px-1.5 py-0.2 rounded-full text-xs badge-primary tabular-nums">0</span>
             </button>
           </nav>
         </div>
@@ -1540,6 +1566,278 @@
     </div>
   </div>
 
+  <!-- Modal 8: Add / Edit Curriculum Project (7 Sections) -->
+  <div id="modal-project" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+    <div class="modal-box max-w-4xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 id="modal-project-title" class="text-base font-bold">เพิ่มโครงการใหม่ — หลักสูตรพยาบาลศาสตรมหาบัณฑิต</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">บันทึกข้อมูลโครงการครบ 7 ส่วนตามแบบฟอร์มสถาบันพระบรมราชชนก พร้อมงบประมาณและตัวชี้วัด</p>
+        </div>
+        <button id="btn-close-project" type="button" class="btn-ghost w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <form id="form-project" class="space-y-4">
+        <input type="hidden" id="proj-id" />
+
+        <!-- Section 1: General Info -->
+        <div class="panel-soft p-3.5 space-y-3">
+          <div class="text-xs font-bold text-[var(--primary)]">1. ข้อมูลทั่วไป</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="proj-code" class="block text-xs font-medium mb-1">รหัสโครงการ (เว้นว่าง = สร้างอัตโนมัติ)</label>
+              <input id="proj-code" type="text" placeholder="เช่น PJ2570-001" class="input-ctrl w-full font-mono" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="proj-name" class="block text-xs font-medium mb-1">ชื่อโครงการ / กิจกรรม *</label>
+              <input id="proj-name" type="text" required placeholder="ระบุชื่อโครงการ / กิจกรรมในหลักสูตร พย.ม." class="input-ctrl w-full" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+            <div>
+              <label for="proj-fiscal-year" class="block text-xs font-medium mb-1">ปีงบประมาณ *</label>
+              <select id="proj-fiscal-year" required class="input-ctrl w-full">
+                <option value="2568">2568</option>
+                <option value="2569" selected>2569</option>
+                <option value="2570">2570</option>
+                <option value="2571">2571</option>
+              </select>
+            </div>
+            <div>
+              <label for="proj-academic-year" class="block text-xs font-medium mb-1">ปีการศึกษา</label>
+              <input id="proj-academic-year" type="text" placeholder="เช่น 2569" class="input-ctrl w-full" />
+            </div>
+            <div>
+              <label for="proj-dept" class="block text-xs font-medium mb-1">กลุ่มงาน/ฝ่าย *</label>
+              <select id="proj-dept" required class="input-ctrl w-full">
+                <option value="">-- เลือก --</option>
+                <option value="ด้านวิชาการ">ด้านวิชาการ</option>
+                <option value="ด้านวิจัยและนวัตกรรม">ด้านวิจัยและนวัตกรรม</option>
+                <option value="ด้านบริการวิชาการ">ด้านบริการวิชาการ</option>
+                <option value="ด้านทำนุบำรุงศิลปวัฒนธรรม">ด้านทำนุบำรุงศิลปวัฒนธรรม</option>
+                <option value="ด้านบริหารและพัฒนาองค์กร">ด้านบริหารและพัฒนาองค์กร</option>
+                <option value="ด้านกิจการนักศึกษา">ด้านกิจการนักศึกษา</option>
+              </select>
+            </div>
+            <div>
+              <label for="proj-owner" class="block text-xs font-medium mb-1">ผู้รับผิดชอบ *</label>
+              <input id="proj-owner" type="text" required placeholder="ชื่อ-สกุลผู้รับผิดชอบ" list="list-lecturers" class="input-ctrl w-full" />
+            </div>
+            <div>
+              <label for="proj-owner-email" class="block text-xs font-medium mb-1">อีเมลผู้รับผิดชอบ</label>
+              <input id="proj-owner-email" type="email" placeholder="name@bcn.ac.th" class="input-ctrl w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Strategic Plan Alignment (2568 - 2570) -->
+        <div class="panel-soft p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-[var(--primary)]">2. สอดคล้องตามแผนยุทธศาสตร์การพัฒนาสถาบันพระบรมราชชนก (พ.ศ. 2568 - 2570)</div>
+          <div id="proj-strategies-wrap" class="space-y-1.5 text-xs">
+            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" name="proj-strategy" value="ประเด็นยุทธศาสตร์ที่ 1 การยกระดับการศึกษาด้านสุขภาพปฐมภูมิสู่ความเป็นเลิศ" class="mt-0.5 rounded" /><span>ประเด็นยุทธศาสตร์ที่ 1 การยกระดับการศึกษาด้านสุขภาพปฐมภูมิสู่ความเป็นเลิศ</span></label>
+            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" name="proj-strategy" value="ประเด็นยุทธศาสตร์ที่ 2 ยกระดับการวิจัยและสร้างนวัตกรรมด้านสุขภาพปฐมภูมิสู่ความเป็นเลิศ" class="mt-0.5 rounded" /><span>ประเด็นยุทธศาสตร์ที่ 2 ยกระดับการวิจัยและสร้างนวัตกรรมด้านสุขภาพปฐมภูมิสู่ความเป็นเลิศ</span></label>
+            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" name="proj-strategy" value="ประเด็นยุทธศาสตร์ที่ 3 เครือข่ายการบริการวิชาการด้านสุขภาพปฐมภูมิที่เป็นเลิศ" class="mt-0.5 rounded" /><span>ประเด็นยุทธศาสตร์ที่ 3 เครือข่ายการบริการวิชาการด้านสุขภาพปฐมภูมิที่เป็นเลิศ</span></label>
+            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" name="proj-strategy" value="ประเด็นยุทธศาสตร์ที่ 4 การบูรณาการศิลปวัฒนธรรมและภูมิปัญญาไทยเพื่อเสริมสร้างความเป็นเลิศด้านสุขภาพปฐมภูมิ" class="mt-0.5 rounded" /><span>ประเด็นยุทธศาสตร์ที่ 4 การบูรณาการศิลปวัฒนธรรมและภูมิปัญญาไทยเพื่อเสริมสร้างความเป็นเลิศด้านสุขภาพปฐมภูมิ</span></label>
+            <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" name="proj-strategy" value="ประเด็นยุทธศาสตร์ที่ 5 การขับเคลื่อนระบบบริหารจัดการสู่การเป็นองค์กรสมรรถนะสูง" class="mt-0.5 rounded" /><span>ประเด็นยุทธศาสตร์ที่ 5 การขับเคลื่อนระบบบริหารจัดการสู่การเป็นองค์กรสมรรถนะสูง</span></label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="proj-faculty-plan" class="block text-xs font-medium mb-1">กลยุทธ์/แผนงานของคณะ</label>
+              <select id="proj-faculty-plan" class="input-ctrl w-full">
+                <option value="">-- เลือก --</option>
+                <option value="แผนพัฒนาคุณภาพการจัดการศึกษาบัณฑิตศึกษา">แผนพัฒนาคุณภาพการจัดการศึกษาบัณฑิตศึกษา</option>
+                <option value="แผนยกระดับสมรรถนะอาจารย์และพี่เลี้ยงแหล่งฝึก">แผนยกระดับสมรรถนะอาจารย์และพี่เลี้ยงแหล่งฝึก</option>
+                <option value="แผนส่งเสริมการวิจัยและนวัตกรรมทางการพยาบาล">แผนส่งเสริมการวิจัยและนวัตกรรมทางการพยาบาล</option>
+                <option value="แผนบริการวิชาการและเครือข่ายสุขภาพชุมชน">แผนบริการวิชาการและเครือข่ายสุขภาพชุมชน</option>
+                <option value="แผนทำนุบำรุงศิลปวัฒนธรรมและจริยธรรมวิชาชีพ">แผนทำนุบำรุงศิลปวัฒนธรรมและจริยธรรมวิชาชีพ</option>
+                <option value="แผนบริหารจัดการองค์กรและประกันคุณภาพ (EdPEx/AUN-QA)">แผนบริหารจัดการองค์กรและประกันคุณภาพ (EdPEx/AUN-QA)</option>
+              </select>
+            </div>
+            <div>
+              <label for="proj-edu-standard" class="block text-xs font-medium mb-1">มาตรฐานการศึกษา/ตัวชี้วัดที่เกี่ยวข้อง</label>
+              <input id="proj-edu-standard" type="text" placeholder="เช่น มาตรฐานคุณวุฒิระดับบัณฑิตศึกษา / สภาการพยาบาล" class="input-ctrl w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Project Type -->
+        <div class="panel-soft p-3.5 space-y-2">
+          <div class="text-xs font-bold text-[var(--primary)]">3. ประเภทโครงการ</div>
+          <div class="flex flex-wrap items-center gap-5 text-xs">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="proj-type" value="งานยุทธศาสตร์" checked class="accent-[var(--primary)]" /><span>งานยุทธศาสตร์</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="proj-type" value="งานเชิงนโยบาย" class="accent-[var(--primary)]" /><span>งานเชิงนโยบาย</span></label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="proj-type" value="งานประจำ/พื้นฐาน" class="accent-[var(--primary)]" /><span>งานประจำ/พื้นฐาน</span></label>
+          </div>
+        </div>
+
+        <!-- Section 4: Project Details -->
+        <div class="panel-soft p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-[var(--primary)]">4. รายละเอียดโครงการ</div>
+          <div>
+            <label for="proj-rationale" class="block text-xs font-medium mb-1">หลักการและเหตุผล</label>
+            <textarea id="proj-rationale" rows="2" placeholder="ระบุที่มาและความสำคัญของโครงการ" class="input-ctrl w-full"></textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="proj-objectives" class="block text-xs font-medium mb-1">วัตถุประสงค์โครงการ</label>
+              <textarea id="proj-objectives" rows="2" placeholder="ระบุวัตถุประสงค์หลักของโครงการ" class="input-ctrl w-full"></textarea>
+            </div>
+            <div>
+              <label for="proj-kpi-desc" class="block text-xs font-medium mb-1">ตัวชี้วัดโครงการ</label>
+              <textarea id="proj-kpi-desc" rows="2" placeholder="เช่น ร้อยละของผู้เข้าร่วมผ่านเกณฑ์ ≥ 80%" class="input-ctrl w-full"></textarea>
+            </div>
+            <div>
+              <label for="proj-outputs" class="block text-xs font-medium mb-1">ผลผลิตโครงการ</label>
+              <textarea id="proj-outputs" rows="2" placeholder="ระบุผลผลิตที่คาดว่าจะได้รับ" class="input-ctrl w-full"></textarea>
+            </div>
+            <div>
+              <label for="proj-targets" class="block text-xs font-medium mb-1">เป้าหมายเชิงปริมาณและเชิงคุณภาพ</label>
+              <textarea id="proj-targets" rows="2" placeholder="ระบุเป้าหมายเชิงปริมาณและเชิงคุณภาพ" class="input-ctrl w-full"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Activities & Duration -->
+        <div class="panel-soft p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold text-[var(--primary)]">5. กิจกรรม และระยะเวลาดำเนินการของกิจกรรม (จำนวนกี่วัน)</div>
+            <span id="proj-total-days-label" class="badge badge-muted tabular-nums">รวมระยะเวลา 0 วัน</span>
+          </div>
+          <div id="proj-activities-list" class="space-y-2"></div>
+          <button id="btn-add-proj-activity" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">+ เพิ่มกิจกรรม</button>
+        </div>
+
+        <!-- Section 6: Target Group, Location & Schedule -->
+        <div class="panel-soft p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-[var(--primary)]">6. กลุ่มเป้าหมาย สถานที่ และระยะเวลาโครงการ</div>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+            <div>
+              <label for="proj-target-group" class="block text-xs font-medium mb-1">กลุ่มเป้าหมาย</label>
+              <input id="proj-target-group" type="text" placeholder="เช่น อาจารย์/พี่เลี้ยงแหล่งฝึก" class="input-ctrl w-full" />
+            </div>
+            <div>
+              <label for="proj-participants" class="block text-xs font-medium mb-1">จำนวนผู้เข้าร่วมตามแผน</label>
+              <input id="proj-participants" type="number" min="0" placeholder="เช่น 50" class="input-ctrl w-full tabular-nums" />
+            </div>
+            <div>
+              <label for="proj-location" class="block text-xs font-medium mb-1">สถานที่ดำเนินงาน</label>
+              <input id="proj-location" type="text" placeholder="เช่น ห้องประชุม วพบ.กรุงเทพ" class="input-ctrl w-full" />
+            </div>
+            <div>
+              <label for="proj-start-date" class="block text-xs font-medium mb-1">วันเริ่มต้นโครงการ</label>
+              <input id="proj-start-date" type="date" class="input-ctrl w-full" />
+            </div>
+            <div>
+              <label for="proj-end-date" class="block text-xs font-medium mb-1">วันสิ้นสุดโครงการ</label>
+              <input id="proj-end-date" type="date" class="input-ctrl w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 7: Budget, Status & KPI Result -->
+        <div class="panel-soft p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-[var(--primary)]">7. งบประมาณ สถานะ และผลการประเมินตัวชี้วัด</div>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+            <div>
+              <label for="proj-budget-plan" class="block text-xs font-medium mb-1">งบประมาณที่ได้รับจัดสรร (บาท)</label>
+              <input id="proj-budget-plan" type="number" min="0" step="0.01" placeholder="เช่น 400000" class="input-ctrl w-full tabular-nums" />
+            </div>
+            <div>
+              <label for="proj-budget-actual" class="block text-xs font-medium mb-1">งบประมาณใช้จริง (บาท)</label>
+              <input id="proj-budget-actual" type="number" min="0" step="0.01" placeholder="0" class="input-ctrl w-full tabular-nums" />
+            </div>
+            <div>
+              <label for="proj-budget-source" class="block text-xs font-medium mb-1">แหล่งงบประมาณ</label>
+              <select id="proj-budget-source" class="input-ctrl w-full">
+                <option value="">-- เลือก --</option>
+                <option value="เงินบำรุงการศึกษา พย.ม.">เงินบำรุงการศึกษา พย.ม.</option>
+                <option value="เงินงบประมาณแผ่นดิน">เงินงบประมาณแผ่นดิน</option>
+                <option value="เงินรายได้วิทยาลัย">เงินรายได้วิทยาลัย</option>
+                <option value="งบสนับสนุนภายนอก/ทุนวิจัย">งบสนับสนุนภายนอก/ทุนวิจัย</option>
+                <option value="ไม่ใช้งบประมาณ">ไม่ใช้งบประมาณ</option>
+              </select>
+            </div>
+            <div>
+              <label for="proj-status" class="block text-xs font-medium mb-1">สถานะ</label>
+              <select id="proj-status" class="input-ctrl w-full">
+                <option value="ร่างโครงการ">ร่างโครงการ</option>
+                <option value="รออนุมัติ">รออนุมัติ</option>
+                <option value="อนุมัติแล้ว">อนุมัติแล้ว</option>
+                <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+                <option value="ดำเนินการเสร็จสิ้น">ดำเนินการเสร็จสิ้น</option>
+                <option value="ยกเลิก">ยกเลิก</option>
+              </select>
+            </div>
+            <div>
+              <label for="proj-kpi-result" class="block text-xs font-medium mb-1">ผลสำเร็จตามตัวชี้วัด</label>
+              <select id="proj-kpi-result" class="input-ctrl w-full">
+                <option value="รอประเมิน">รอประเมิน</option>
+                <option value="ผ่าน">ผ่าน</option>
+                <option value="ไม่ผ่าน">ไม่ผ่าน</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+          <button id="btn-cancel-project" type="button" class="btn-ghost px-4 py-2 rounded-lg text-xs font-medium cursor-pointer">ยกเลิก</button>
+          <button id="btn-save-project" type="submit" class="btn-primary px-5 py-2 rounded-lg text-xs font-semibold cursor-pointer">บันทึกโครงการ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 9: Import Projects (Excel / CSV) -->
+  <div id="modal-project-import" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-proj-import-title">
+    <div class="modal-box max-w-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+        <div>
+          <h2 id="modal-proj-import-title" class="text-base font-bold">นำเข้าข้อมูลโครงการในหลักสูตร พย.ม. (Excel / CSV)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">นำเข้าหลายโครงการพร้อมกันจากไฟล์ .xlsx หรือ .csv (รองรับภาษาไทย UTF-8 / Windows-874)</p>
+        </div>
+        <button id="btn-close-proj-import" type="button" class="btn-ghost w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 panel-soft p-3">
+        <div class="text-xs">
+          <div class="font-semibold">ดาวน์โหลดเทมเพลตข้อมูลโครงการ พย.ม.</div>
+          <div class="text-[var(--muted-foreground)]">มีหัวคอลัมน์ครบทั้ง 7 ส่วนพร้อมตัวอย่างโครงการสัมมนาพี่เลี้ยงแหล่งฝึก (PJ2570-001)</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-dl-proj-tpl-xlsx" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">เทมเพลต Excel (.xlsx)</button>
+          <button id="btn-dl-proj-tpl-csv" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">เทมเพลต CSV (.csv)</button>
+        </div>
+      </div>
+
+      <label for="file-proj-import-input" id="proj-import-dropzone" class="block border-2 border-dashed border-[var(--border)] rounded-xl p-6 text-center cursor-pointer hover:border-[var(--primary)] transition-colors">
+        <input id="file-proj-import-input" type="file" accept=".xlsx,.csv,.txt" class="hidden" />
+        <div class="text-sm font-semibold">คลิกเพื่อเลือกไฟล์โครงการ หรือลากไฟล์มาวางที่นี่</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">รองรับไฟล์ .xlsx และ .csv (ถ้าไม่ใส่รหัสโครงการ ระบบจะสร้าง PJ{ปีงบ}-xxx ให้อัตโนมัติ)</div>
+      </label>
+
+      <div id="proj-import-preview-section" class="hidden space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="proj-import-preview-summary" class="text-xs font-semibold"></div>
+          <div class="flex items-center gap-3 text-xs">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="proj-import-strategy" value="upsert" checked class="accent-[var(--primary)]" />เพิ่มใหม่ / อัปเดตตามรหัสโครงการ</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="proj-import-strategy" value="replace" class="accent-[var(--primary)]" />แทนที่ข้อมูลโครงการเดิมทั้งหมด</label>
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-56 border border-[var(--border)] rounded-lg">
+          <table class="data-table">
+            <thead><tr><th>รหัส</th><th>ชื่อโครงการ</th><th>ปีงบ / ฝ่าย</th><th class="text-right">งบแผน</th><th class="text-right">ใช้จริง</th><th>สถานะ</th></tr></thead>
+            <tbody id="proj-import-preview-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+        <button id="btn-cancel-proj-import" type="button" class="btn-ghost px-4 py-2 rounded-lg text-xs font-medium cursor-pointer">ปิด</button>
+        <button id="btn-confirm-proj-import" type="button" disabled class="btn-primary px-5 py-2 rounded-lg text-xs font-semibold disabled:opacity-40 cursor-pointer">ยืนยันการนำเข้าโครงการ</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Root -->
   <div id="toast-root"></div>
 
@@ -1852,6 +2150,7 @@
       settings: 'grad_comp_settings_v1',
       lecturers: 'mns_master_lecturers_v1',
       courses: 'mns_master_courses_v1',
+      projects: 'mns_curriculum_projects_v1',
       audit: 'mns_audit_logs_v1',
       cloud: 'mns_firebase_config_v1',
       sheets: 'mns_sheets_db_config_v1',
@@ -1965,6 +2264,62 @@
         { id: 'lec_8', academicRank: 'อาจารย์พิเศษ', lecturerName: 'รศ.ดร.นงลักษณ์ ประเสริฐสิน', defaultLecturerType: 'อาจารย์ที่ปรึกษาร่วมวิทยานิพนธ์ (ผู้ทรงคุณวุฒิภายนอก)', affiliation: 'ผู้ทรงคุณวุฒิภายนอก (ม.มหิดล)', email: 'nonglak.p@ext.ac.th', defaultTaxRate: 0, bankName: 'ไทยพาณิชย์', bankAccount: '310-2-77832-9', taxId: '' },
         { id: 'lec_9', academicRank: 'อาจารย์พิเศษ', lecturerName: 'พว.ชุติมา รัตนไพศาล', defaultLecturerType: 'อาจารย์ (พี่เลี้ยงแหล่งฝึก)', affiliation: 'กลุ่มการพยาบาล รพ.ศูนย์', email: 'chutima.r@hospital.go.th', defaultTaxRate: 0, bankName: 'กรุงไทย', bankAccount: '501-0-88341-5', taxId: '' },
         { id: 'lec_10', academicRank: 'อาจารย์พิเศษ', lecturerName: 'พว.ศิริพร เมธากุล', defaultLecturerType: 'อาจารย์พิเศษ (ปฐมนิเทศ)', affiliation: 'สภาการพยาบาล / วิทยากรรับเชิญ', email: 'siriporn.m@ext.org', defaultTaxRate: 0, bankName: 'กสิกรไทย', bankAccount: '029-1-99204-6', taxId: '' }
+      ];
+    }
+
+    const PROJECT_DEPTS = [
+      'ด้านวิชาการ',
+      'ด้านวิจัยและนวัตกรรม',
+      'ด้านบริการวิชาการ',
+      'ด้านทำนุบำรุงศิลปวัฒนธรรม',
+      'ด้านบริหารและพัฒนาองค์กร',
+      'ด้านกิจการนักศึกษา'
+    ];
+    const PROJECT_STATUSES = [
+      { key: 'ร่างโครงการ', color: '#94a3b8', badge: 'badge-muted' },
+      { key: 'รออนุมัติ', color: '#f59e0b', badge: 'badge-warning' },
+      { key: 'อนุมัติแล้ว', color: '#2563eb', badge: 'badge-primary' },
+      { key: 'กำลังดำเนินการ', color: '#06b6d4', badge: 'badge-primary' },
+      { key: 'ดำเนินการเสร็จสิ้น', color: '#10b981', badge: 'badge-success' },
+      { key: 'ยกเลิก', color: '#ef4444', badge: 'badge-error' }
+    ];
+
+    function createSampleProjects() {
+      return [
+        {
+          id: 'prj_1001',
+          projectCode: 'PJ2570-001',
+          projectName: 'โครงการสัมมนาพี่เลี้ยงแหล่งฝึกเพื่อยกระดับการจัดการศึกษาภาคปฏิบัติสู่มาตรฐานสากล (Clinical Preceptor Seminar for International Standard Practicum)',
+          fiscalYear: '2570',
+          academicYear: '2569',
+          department: 'ด้านวิชาการ',
+          ownerName: 'รศ.ดร. วิภาดา ศิริเจริญ',
+          ownerEmail: 'wipada.s@nursing.ac.th',
+          strategies: ['ประเด็นยุทธศาสตร์ที่ 1 การยกระดับการศึกษาด้านสุขภาพปฐมภูมิสู่ความเป็นเลิศ'],
+          facultyPlan: 'แผนยกระดับสมรรถนะอาจารย์และพี่เลี้ยงแหล่งฝึก',
+          eduStandard: 'เกณฑ์มาตรฐานหลักสูตรระดับบัณฑิตศึกษา / สภาการพยาบาล',
+          projectType: 'งานยุทธศาสตร์',
+          rationale: 'เพื่อพัฒนาสมรรถนะพี่เลี้ยงแหล่งฝึกและอาจารย์นิเทศในการจัดการเรียนการสอนภาคปฏิบัติหลักสูตรพยาบาลศาสตรมหาบัณฑิตให้ได้มาตรฐานสากล',
+          objectives: '1. พัฒนาศักยภาพพี่เลี้ยงแหล่งฝึกด้านการสอนคลินิกขั้นสูง\n2. สร้างเครือข่ายความร่วมมือระหว่างหลักสูตรและแหล่งฝึกปฏิบัติการพยาบาล',
+          kpiDesc: 'ร้อยละ 85 ของผู้เข้าร่วมสัมมนามีความพึงพอใจและผ่านเกณฑ์การประเมินสมรรถนะพี่เลี้ยงแหล่งฝึก',
+          outputs: 'พี่เลี้ยงแหล่งฝึกและอาจารย์นิเทศผ่านการอบรมจำนวน 50 คน พร้อมคู่มือการนิเทศภาคปฏิบัติ',
+          targets: 'เชิงปริมาณ: ผู้เข้าร่วม 50 คน | เชิงคุณภาพ: คะแนนประเมินความพึงพอใจเฉลี่ย ≥ 4.20',
+          activities: [
+            { name: 'ประชุมเตรียมความพร้อมและออกแบบหลักสูตรสัมมนา', days: 1 },
+            { name: 'จัดสัมมนาเชิงปฏิบัติการพี่เลี้ยงแหล่งฝึกภาคปฏิบัติ', days: 2 }
+          ],
+          targetGroup: 'อาจารย์ประจำหลักสูตรและพี่เลี้ยงแหล่งฝึก',
+          participantsPlan: 50,
+          location: 'วิทยาลัยพยาบาลบรมราชชนนี กรุงเทพ',
+          startDate: '2026-11-15',
+          endDate: '2026-11-17',
+          budgetPlan: 400000,
+          budgetActual: 0,
+          budgetSource: 'เงินบำรุงการศึกษา พย.ม.',
+          status: 'ร่างโครงการ',
+          kpiResult: 'รอประเมิน',
+          updatedAt: new Date().toISOString()
+        }
       ];
     }
 
@@ -2083,6 +2438,7 @@
       entries: [],
       lecturers: [],
       courses: [],
+      projects: [],
       auditLogs: [],
       settings: structuredClone(DEFAULT_SETTINGS),
       cloudConfig: null,
@@ -2110,7 +2466,17 @@
       sort: { ledgerKey: 'academicYear', ledgerDir: 'desc' },
       entryMode: 'formula',
       draftAttachments: [],
+      draftProjectActivities: [],
       pendingImportRows: [],
+      pendingImportProjects: [],
+      projectChartsExpanded: true,
+      projectFilters: {
+        fiscalYear: 'all',
+        academicYear: 'all',
+        department: 'all',
+        status: 'all',
+        search: ''
+      },
       currentDetailPayload: null
     };
 
@@ -2435,8 +2801,13 @@
       saveKey(STORAGE_KEYS.entries, state.entries);
       saveKey(STORAGE_KEYS.lecturers, state.lecturers);
       saveKey(STORAGE_KEYS.courses, state.courses);
+      saveKey(STORAGE_KEYS.projects, state.projects);
       saveKey(STORAGE_KEYS.settings, state.settings);
       saveKey(STORAGE_KEYS.audit, state.auditLogs);
+    }
+    function saveProjects() {
+      saveKey(STORAGE_KEYS.projects, state.projects);
+      scheduleSheetsAutoSync();
     }
     function saveEntries() {
       saveKey(STORAGE_KEYS.entries, state.entries);
@@ -2555,6 +2926,9 @@
         if (Array.isArray(data.courses) && data.courses.length > 0) {
           state.courses = data.courses;
         }
+        if (Array.isArray(data.projects)) {
+          state.projects = data.projects;
+        }
         if (data.settings && typeof data.settings === 'object') {
           const mergedGmailAuth = { ...DEFAULT_SETTINGS.gmailAuth, ...(data.settings.gmailAuth || {}) };
           if (!String(mergedGmailAuth.googleClientId || '').trim()) mergedGmailAuth.googleClientId = DEFAULT_GOOGLE_CLIENT_ID;
@@ -2607,6 +2981,7 @@
           entries: state.entries,
           lecturers: state.lecturers,
           courses: state.courses,
+          projects: state.projects,
           settings: state.settings
         });
         updateSheetsMetaFromResponse(data);
@@ -2719,6 +3094,11 @@
         const isOldPlaceholderCourses = Array.isArray(c) && c.length === 12 && c[0]?.courseCode === 'NSG6101';
         state.courses = Array.isArray(c) && c.length && !isOldPlaceholderCourses ? c : createSampleCourses();
       } catch (_) { state.courses = createSampleCourses(); }
+
+      try {
+        const p = JSON.parse(localStorage.getItem(STORAGE_KEYS.projects) || 'null');
+        state.projects = Array.isArray(p) ? p : createSampleProjects();
+      } catch (_) { state.projects = createSampleProjects(); }
 
       try {
         const a = JSON.parse(localStorage.getItem(STORAGE_KEYS.audit) || 'null');
@@ -3846,6 +4226,664 @@
       });
     }
 
+
+    // =========================================================================
+    // Curriculum Projects Module (โครงการในหลักสูตร พย.ม.) — Dashboard, 7-Section CRUD, PDF & Bulk Import
+    // =========================================================================
+    function generateNextProjectCode(fiscalYear) {
+      const fy = String(fiscalYear || '2569').replace(/[^0-9]/g, '') || '2569';
+      const prefix = `PJ${fy}-`;
+      let maxNum = 0;
+      state.projects.forEach((p) => {
+        const m = String(p.projectCode || '').match(new RegExp(`^PJ${fy}-(\\d+)$`, 'i'));
+        if (m) maxNum = Math.max(maxNum, Number(m[1]));
+      });
+      return `${prefix}${String(maxNum + 1).padStart(3, '0')}`;
+    }
+
+    function projectStatusBadgeHtml(status) {
+      const found = PROJECT_STATUSES.find((s) => s.key === status) || PROJECT_STATUSES[0];
+      return `<span class="badge ${found.badge}">${escHtml(status || 'ร่างโครงการ')}</span>`;
+    }
+
+    function projectKpiBadgeHtml(res) {
+      if (res === 'ผ่าน') return '<span class="badge badge-success">ผ่าน</span>';
+      if (res === 'ไม่ผ่าน') return '<span class="badge badge-error">ไม่ผ่าน</span>';
+      return '<span class="badge badge-muted">รอประเมิน</span>';
+    }
+
+    function getFilteredProjects() {
+      const f = state.projectFilters;
+      const q = (f.search || '').trim().toLowerCase();
+      return state.projects.filter((p) => {
+        if (f.fiscalYear !== 'all' && String(p.fiscalYear || '') !== f.fiscalYear) return false;
+        if (f.academicYear !== 'all' && String(p.academicYear || '') !== f.academicYear) return false;
+        if (f.department !== 'all' && String(p.department || '') !== f.department) return false;
+        if (f.status !== 'all' && String(p.status || '') !== f.status) return false;
+        if (q) {
+          const hay = [p.projectCode, p.projectName, p.department, p.ownerName, p.ownerEmail, p.projectType, p.status, p.budgetSource].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderProjectsCharts(list) {
+      const deptMap = new Map();
+      list.forEach((p) => {
+        const d = p.department || 'ไม่ระบุฝ่าย';
+        if (!deptMap.has(d)) deptMap.set(d, { dept: d, plan: 0, actual: 0, count: 0 });
+        const o = deptMap.get(d);
+        o.plan += Number(p.budgetPlan || 0);
+        o.actual += Number(p.budgetActual || 0);
+        o.count += 1;
+      });
+      const deptRows = Array.from(deptMap.values());
+      const c1 = document.getElementById('proj-chart-budget');
+      if (c1) {
+        if (!deptRows.length) {
+          c1.innerHTML = '<div class="py-10 text-center text-xs text-[var(--muted-foreground)]">ไม่มีข้อมูลโครงการ</div>';
+        } else {
+          const maxB = Math.max(...deptRows.map((d) => Math.max(d.plan, d.actual)), 1);
+          const W = 360, H = 190, padL = 56, padR = 12, padT = 16, padB = 34;
+          const plotW = W - padL - padR, plotH = H - padT - padB;
+          const step = plotW / deptRows.length;
+          const bw = Math.min(26, Math.max(10, step * 0.34));
+          const bars = deptRows.map((d, i) => {
+            const cx = padL + step * (i + 0.5);
+            const h1 = (d.plan / maxB) * plotH;
+            const h2 = (d.actual / maxB) * plotH;
+            const lbl = d.dept.length > 14 ? d.dept.slice(0, 13) + '…' : d.dept;
+            return `
+              <rect x="${cx - bw - 1}" y="${padT + plotH - h1}" width="${bw}" height="${Math.max(1, h1)}" rx="3" fill="var(--chart-1)"><title>${escHtml(d.dept)} • งบแผน: ${fmtBaht(d.plan)}</title></rect>
+              <rect x="${cx + 1}" y="${padT + plotH - h2}" width="${bw}" height="${Math.max(1, h2)}" rx="3" fill="var(--foreground)" opacity="0.75"><title>${escHtml(d.dept)} • ใช้จริง: ${fmtBaht(d.actual)}</title></rect>
+              <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">${escHtml(lbl)}</text>
+            `;
+          }).join('');
+          c1.innerHTML = `
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+              ${[0, 0.5, 1].map((t) => {
+                const y = padT + plotH * (1 - t);
+                return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--card-border)" stroke-dasharray="2 2"/><text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="var(--muted-foreground)">${fmtBahtShort(maxB * t)}</text>`;
+              }).join('')}
+              ${bars}
+            </svg>
+            <div class="flex items-center justify-center gap-4 text-[11px] text-[var(--muted-foreground)] mt-1">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-1)"></span>งบประมาณแผน</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--foreground);opacity:.75"></span>ใช้จริง</span>
+            </div>
+          `;
+        }
+      }
+
+      const c2 = document.getElementById('proj-chart-count');
+      if (c2) {
+        if (!deptRows.length) {
+          c2.innerHTML = '<div class="py-10 text-center text-xs text-[var(--muted-foreground)]">ไม่มีข้อมูลโครงการ</div>';
+        } else {
+          const maxC = Math.max(...deptRows.map((d) => d.count), 1);
+          const W = 360, H = 190, padL = 32, padR = 12, padT = 18, padB = 34;
+          const plotW = W - padL - padR, plotH = H - padT - padB;
+          const step = plotW / deptRows.length;
+          const bw = Math.min(44, Math.max(16, step * 0.5));
+          c2.innerHTML = `
+            <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+              ${[0, 1].map((t) => {
+                const y = padT + plotH * (1 - t);
+                return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--card-border)" stroke-dasharray="2 2"/><text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)">${Math.round(maxC * t)}</text>`;
+              }).join('')}
+              ${deptRows.map((d, i) => {
+                const cx = padL + step * (i + 0.5);
+                const h = (d.count / maxC) * plotH;
+                const lbl = d.dept.length > 14 ? d.dept.slice(0, 13) + '…' : d.dept;
+                return `<rect x="${cx - bw / 2}" y="${padT + plotH - h}" width="${bw}" height="${Math.max(2, h)}" rx="4" fill="var(--primary)"></rect>
+                  <text x="${cx}" y="${padT + plotH - h - 4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">${d.count}</text>
+                  <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">${escHtml(lbl)}</text>`;
+              }).join('')}
+            </svg>
+            <div class="text-center text-[11px] text-[var(--muted-foreground)] mt-1">จำนวนโครงการแยกตามกลุ่มงาน/ฝ่าย</div>
+          `;
+        }
+      }
+
+      const c3 = document.getElementById('proj-chart-status');
+      if (c3) {
+        const total = list.length;
+        if (!total) {
+          c3.innerHTML = '<div class="py-10 text-center text-xs text-[var(--muted-foreground)]">ไม่มีข้อมูล</div>';
+        } else {
+          const r = 52, cx = 75, cy = 70, circ = 2 * Math.PI * r;
+          let offset = 0;
+          const slices = PROJECT_STATUSES.map((st) => {
+            const cnt = list.filter((p) => (p.status || 'ร่างโครงการ') === st.key).length;
+            if (!cnt) return '';
+            const len = (cnt / total) * circ;
+            const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${st.color}" stroke-width="18" stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"><title>${escHtml(st.key)}: ${cnt} โครงการ</title></circle>`;
+            offset += len;
+            return seg;
+          }).join('');
+          c3.innerHTML = `
+            <div class="flex flex-col items-center gap-2">
+              <svg viewBox="0 0 150 140" class="w-36 h-36">
+                ${slices}
+                <text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--foreground)">${total}</text>
+                <text x="${cx}" y="${cy + 13}" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">โครงการ</text>
+              </svg>
+              <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px]">
+                ${PROJECT_STATUSES.map((st) => {
+                  const cnt = list.filter((p) => (p.status || 'ร่างโครงการ') === st.key).length;
+                  return `<span class="inline-flex items-center gap-1 ${cnt ? 'text-[var(--foreground)] font-medium' : 'text-[var(--muted-foreground)] opacity-60'}"><span class="w-2 h-2 rounded-full" style="background:${st.color}"></span>${escHtml(st.key)} (${cnt})</span>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const c4 = document.getElementById('proj-chart-kpi');
+      if (c4) {
+        const passCnt = list.filter((p) => p.kpiResult === 'ผ่าน').length;
+        const failCnt = list.filter((p) => p.kpiResult === 'ไม่ผ่าน').length;
+        const waitCnt = list.length - passCnt - failCnt;
+        const evaluated = passCnt + failCnt;
+        const passPct = evaluated > 0 ? (passCnt / evaluated) * 100 : 0;
+        const failPct = evaluated > 0 ? (failCnt / evaluated) * 100 : 0;
+        c4.innerHTML = `
+          <div class="space-y-3 py-2">
+            <div class="text-center">
+              <div class="text-2xl font-bold tabular-nums text-[var(--success)]">${evaluated > 0 ? passPct.toFixed(0) + '%' : '-'}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${evaluated > 0 ? `ผ่านตัวชี้วัด ${passCnt} จาก ${evaluated} โครงการที่ประเมินแล้ว` : 'ยังไม่มีโครงการที่สรุปผลตัวชี้วัด'}</div>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="font-medium text-[var(--success)]">ผ่าน</span><span class="tabular-nums font-semibold">${passCnt} โครงการ</span></div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden"><div class="h-full rounded-full" style="width:${passPct}%;background:var(--success)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="font-medium text-[var(--error)]">ไม่ผ่าน</span><span class="tabular-nums font-semibold">${failCnt} โครงการ</span></div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden"><div class="h-full rounded-full" style="width:${failPct}%;background:var(--error)"></div></div>
+              </div>
+              <div class="flex justify-between pt-1 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+                <span>รอประเมินผล</span><span class="tabular-nums font-medium">${waitCnt} โครงการ</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderProjectsView() {
+      const list = getFilteredProjects();
+      const isReadOnly = state.session.role === 'lecturer';
+      const totalProj = list.length;
+      const doneCnt = list.filter((p) => p.status === 'ดำเนินการเสร็จสิ้น').length;
+      const ongoingCnt = list.filter((p) => p.status === 'กำลังดำเนินการ').length;
+      const pendingCnt = list.filter((p) => p.status === 'รออนุมัติ').length;
+      const totalBudget = list.reduce((s, p) => s + Number(p.budgetPlan || 0), 0);
+      const totalActual = list.reduce((s, p) => s + Number(p.budgetActual || 0), 0);
+      const totalRemain = totalBudget - totalActual;
+      const spendPct = totalBudget > 0 ? (totalActual / totalBudget) * 100 : 0;
+
+      const fySet = Array.from(new Set(['2568', '2569', '2570', ...state.projects.map((p) => String(p.fiscalYear || '')).filter(Boolean)])).sort().reverse();
+      const aySet = Array.from(new Set(['2568', '2569', '2570', ...state.projects.map((p) => String(p.academicYear || '')).filter(Boolean)])).sort().reverse();
+      const deptSet = Array.from(new Set([...PROJECT_DEPTS, ...state.projects.map((p) => p.department).filter(Boolean)]));
+
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <div class="space-y-4">
+          <section class="panel p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold">โครงการในหลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.)</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">ติดตามแผนโครงการ ยุทธศาสตร์สถาบันพระบรมราชชนก (พ.ศ. 2568–2570) งบประมาณแผนเทียบใช้จริง และผลสำเร็จตามตัวชี้วัด</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                ${!isReadOnly ? `
+                  <button id="btn-open-proj-import" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">นำเข้าโครงการ (Excel / CSV)</button>
+                  <button id="btn-open-add-project" type="button" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">+ เพิ่มโครงการใหม่</button>
+                ` : ''}
+                <button id="btn-export-projects-xlsx" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">ส่งออก Excel โครงการ</button>
+                <button id="btn-toggle-proj-charts" type="button" class="btn-ghost px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">${state.projectChartsExpanded ? 'ย่อกราฟ ▴' : 'แสดงกราฟ ▾'}</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-1">
+              <select id="proj-filter-fy" class="input-ctrl text-xs">
+                <option value="all">ปีงบประมาณ: ทั้งหมด</option>
+                ${fySet.map((y) => `<option value="${escHtml(y)}" ${state.projectFilters.fiscalYear === y ? 'selected' : ''}>ปีงบประมาณ ${escHtml(y)}</option>`).join('')}
+              </select>
+              <select id="proj-filter-ay" class="input-ctrl text-xs">
+                <option value="all">ปีการศึกษา: ทั้งหมด</option>
+                ${aySet.map((y) => `<option value="${escHtml(y)}" ${state.projectFilters.academicYear === y ? 'selected' : ''}>ปีการศึกษา ${escHtml(y)}</option>`).join('')}
+              </select>
+              <select id="proj-filter-dept" class="input-ctrl text-xs">
+                <option value="all">ฝ่าย: ทั้งหมด</option>
+                ${deptSet.map((d) => `<option value="${escHtml(d)}" ${state.projectFilters.department === d ? 'selected' : ''}>${escHtml(d)}</option>`).join('')}
+              </select>
+              <select id="proj-filter-status" class="input-ctrl text-xs">
+                <option value="all">สถานะ: ทั้งหมด</option>
+                ${PROJECT_STATUSES.map((s) => `<option value="${escHtml(s.key)}" ${state.projectFilters.status === s.key ? 'selected' : ''}>${escHtml(s.key)}</option>`).join('')}
+              </select>
+              <input id="proj-filter-search" type="text" value="${escHtml(state.projectFilters.search)}" placeholder="ค้นหารหัส / ชื่อโครงการ..." class="input-ctrl text-xs" />
+              <button id="btn-proj-reset-filters" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs cursor-pointer">ล้างตัวกรอง</button>
+            </div>
+          </section>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2.5">
+            <div class="panel p-3"><div class="text-[11px] text-[var(--muted-foreground)]">โครงการทั้งหมด</div><div class="text-xl font-bold tabular-nums mt-1">${totalProj}</div></div>
+            <div class="panel p-3"><div class="text-[11px] text-[var(--muted-foreground)]">เสร็จสิ้น</div><div class="text-xl font-bold tabular-nums mt-1 text-[var(--success)]">${doneCnt}</div></div>
+            <div class="panel p-3"><div class="text-[11px] text-[var(--muted-foreground)]">กำลังดำเนินการ</div><div class="text-xl font-bold tabular-nums mt-1 text-[var(--primary)]">${ongoingCnt}</div></div>
+            <div class="panel p-3"><div class="text-[11px] text-[var(--muted-foreground)]">รออนุมัติ</div><div class="text-xl font-bold tabular-nums mt-1 text-[var(--warning)]">${pendingCnt}</div></div>
+            <div class="panel p-3"><div class="text-[11px] text-[var(--muted-foreground)]">งบประมาณรวม</div><div class="text-base font-bold tabular-nums mt-1 text-[var(--primary)]">${fmtNum(totalBudget, 2)}</div></div>
+            <div class="panel p-3"><div class="text-[11px] text-[var(--muted-foreground)]">ใช้จริง (บาท)</div><div class="text-base font-bold tabular-nums mt-1">${fmtNum(totalActual, 2)}</div></div>
+            <div class="panel p-3"><div class="text-[11px] text-[var(--muted-foreground)]">คงเหลือ (บาท)</div><div class="text-base font-bold tabular-nums mt-1 ${totalRemain < 0 ? 'text-[var(--error)]' : 'text-[var(--success)]'}">${fmtNum(totalRemain, 2)}</div></div>
+            <div class="panel p-3"><div class="text-[11px] text-[var(--muted-foreground)]">ร้อยละการเบิกจ่าย</div><div class="text-xl font-bold tabular-nums mt-1">${spendPct.toFixed(0)}%</div></div>
+          </div>
+
+          <div class="${state.projectChartsExpanded ? 'grid' : 'hidden'} grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+            <div class="panel p-3.5"><div class="text-xs font-bold mb-2">งบประมาณแผน เทียบ ใช้จริง (แยกฝ่าย)</div><div id="proj-chart-budget"></div></div>
+            <div class="panel p-3.5"><div class="text-xs font-bold mb-2">จำนวนโครงการแยกตามฝ่าย</div><div id="proj-chart-count"></div></div>
+            <div class="panel p-3.5"><div class="text-xs font-bold mb-2">สถานะโครงการ</div><div id="proj-chart-status"></div></div>
+            <div class="panel p-3.5"><div class="text-xs font-bold mb-2">ผลสำเร็จตามตัวชี้วัด (ผ่าน/ไม่ผ่าน)</div><div id="proj-chart-kpi"></div></div>
+          </div>
+
+          <section class="panel p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">รายการโครงการทั้งหมด (${list.length} โครงการ)</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">คลิก “เปิด / แก้ไข” เพื่อดูรายละเอียดครบ 7 ส่วนหรือปรับสถานะโครงการ</span>
+            </div>
+            <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>รหัส</th>
+                    <th>ชื่อโครงการ / กิจกรรม</th>
+                    <th>ฝ่าย / ประเภท</th>
+                    <th>ผู้รับผิดชอบ</th>
+                    <th class="text-right">งบแผน (บาท)</th>
+                    <th class="text-right">ใช้จริง (บาท)</th>
+                    <th>ตัวชี้วัด</th>
+                    <th>สถานะ</th>
+                    <th class="text-center">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${list.length ? list.map((p) => {
+                    const days = (p.activities || []).reduce((s, a) => s + Number(a.days || 0), 0);
+                    return `
+                      <tr>
+                        <td class="font-mono text-xs font-bold text-[var(--primary)] whitespace-nowrap">${escHtml(p.projectCode || '-')}</td>
+                        <td>
+                          <div class="font-medium leading-snug">${escHtml(p.projectName)}</div>
+                          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                            ปีงบ ${escHtml(p.fiscalYear || '-')}${p.academicYear ? ` • ปีการศึกษา ${escHtml(p.academicYear)}` : ''}${days > 0 ? ` • ${days} วัน` : ''}${p.startDate ? ` • เริ่ม ${escHtml(fmtThaiDate(p.startDate))}` : ''}
+                          </div>
+                        </td>
+                        <td>
+                          <div class="text-xs font-medium">${escHtml(p.department || '-')}</div>
+                          <div class="text-[11px] text-[var(--muted-foreground)]">${escHtml(p.projectType || '-')}</div>
+                        </td>
+                        <td>
+                          <div class="text-xs font-medium whitespace-nowrap">${escHtml(p.ownerName || '-')}</div>
+                          ${p.ownerEmail ? `<div class="text-[11px] font-mono text-[var(--muted-foreground)]">${escHtml(p.ownerEmail)}</div>` : ''}
+                        </td>
+                        <td class="text-right tabular-nums font-semibold">${fmtBaht(p.budgetPlan || 0)}</td>
+                        <td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(p.budgetActual || 0)}</td>
+                        <td class="whitespace-nowrap">${projectKpiBadgeHtml(p.kpiResult)}</td>
+                        <td class="whitespace-nowrap">${projectStatusBadgeHtml(p.status)}</td>
+                        <td class="text-center whitespace-nowrap">
+                          <div class="inline-flex items-center gap-1">
+                            <button type="button" class="btn-primary px-2.5 py-1 rounded text-xs font-medium cursor-pointer proj-open-btn" data-id="${escHtml(p.id)}">${isReadOnly ? 'เปิดดู' : 'เปิด / แก้ไข'}</button>
+                            <button type="button" class="btn-ghost px-2 py-1 rounded text-xs cursor-pointer proj-pdf-btn" data-id="${escHtml(p.id)}" title="พิมพ์รายละเอียดโครงการ PDF">PDF</button>
+                            ${!isReadOnly ? `<button type="button" class="btn-ghost px-2 py-1 rounded text-xs text-[var(--error)] cursor-pointer proj-del-btn" data-id="${escHtml(p.id)}">ลบ</button>` : ''}
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('') : '<tr><td colspan="9" class="text-center py-8 text-[var(--muted-foreground)]">ไม่พบโครงการตามเงื่อนไขที่กรอง</td></tr>'}
+                </tbody>
+                ${list.length ? `<tfoot><tr><td colspan="4">รวมทั้งหมด (${list.length} โครงการ)</td><td class="text-right tabular-nums">${fmtBaht(totalBudget)}</td><td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(totalActual)}</td><td colspan="3" class="text-right tabular-nums text-xs">คงเหลือ ${fmtBaht(totalRemain)} (${spendPct.toFixed(1)}%)</td></tr></tfoot>` : ''}
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+
+      if (state.projectChartsExpanded) renderProjectsCharts(list);
+
+      document.getElementById('btn-open-add-project')?.addEventListener('click', () => openProjectModal(null));
+      document.getElementById('btn-open-proj-import')?.addEventListener('click', openProjectImportModal);
+      document.getElementById('btn-export-projects-xlsx')?.addEventListener('click', () => exportProjectsXlsx(list));
+      document.getElementById('btn-toggle-proj-charts')?.addEventListener('click', () => {
+        state.projectChartsExpanded = !state.projectChartsExpanded;
+        renderProjectsView();
+      });
+      document.getElementById('proj-filter-fy')?.addEventListener('change', (e) => { state.projectFilters.fiscalYear = e.target.value; renderProjectsView(); });
+      document.getElementById('proj-filter-ay')?.addEventListener('change', (e) => { state.projectFilters.academicYear = e.target.value; renderProjectsView(); });
+      document.getElementById('proj-filter-dept')?.addEventListener('change', (e) => { state.projectFilters.department = e.target.value; renderProjectsView(); });
+      document.getElementById('proj-filter-status')?.addEventListener('change', (e) => { state.projectFilters.status = e.target.value; renderProjectsView(); });
+      document.getElementById('proj-filter-search')?.addEventListener('input', (e) => { state.projectFilters.search = e.target.value; renderProjectsView(); });
+      document.getElementById('btn-proj-reset-filters')?.addEventListener('click', () => {
+        state.projectFilters = { fiscalYear: 'all', academicYear: 'all', department: 'all', status: 'all', search: '' };
+        renderProjectsView();
+      });
+      main.querySelectorAll('.proj-open-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const p = state.projects.find((x) => x.id === btn.dataset.id);
+        if (p) openProjectModal(p);
+      }));
+      main.querySelectorAll('.proj-pdf-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const p = state.projects.find((x) => x.id === btn.dataset.id);
+        if (p) printSingleProjectPdf(p);
+      }));
+      main.querySelectorAll('.proj-del-btn').forEach((btn) => btn.addEventListener('click', () => {
+        const idx = state.projects.findIndex((x) => x.id === btn.dataset.id);
+        if (idx >= 0 && confirm(`ยืนยันการลบโครงการ "${state.projects[idx].projectCode} ${state.projects[idx].projectName}"?`)) {
+          const removed = state.projects.splice(idx, 1)[0];
+          saveProjects();
+          recordAudit('DELETE', 'project', removed.projectCode || removed.id, `ลบโครงการ ${removed.projectCode} ${removed.projectName}`);
+          renderApp();
+          showToast('ลบโครงการเรียบร้อยแล้ว', 'warning');
+        }
+      }));
+    }
+
+    function renderDraftProjectActivities() {
+      const box = document.getElementById('proj-activities-list');
+      const totalLbl = document.getElementById('proj-total-days-label');
+      if (!box) return;
+      if (!state.draftProjectActivities.length) {
+        state.draftProjectActivities.push({ name: '', days: '' });
+      }
+      box.innerHTML = state.draftProjectActivities.map((act, idx) => `
+        <div class="flex items-center gap-2">
+          <input type="text" data-act-name="${idx}" value="${escHtml(act.name || '')}" placeholder="ชื่อกิจกรรมที่ ${idx + 1}" class="input-ctrl flex-1" />
+          <input type="number" min="0" step="0.5" data-act-days="${idx}" value="${escHtml(act.days ?? '')}" placeholder="จำนวนวัน" class="input-ctrl w-28 tabular-nums" />
+          <button type="button" data-act-del="${idx}" class="btn-danger px-2.5 py-2 rounded-lg text-xs cursor-pointer" title="ลบกิจกรรม">✕</button>
+        </div>
+      `).join('');
+      const updateTotalDays = () => {
+        const tot = state.draftProjectActivities.reduce((s, a) => s + (Number(a.days) || 0), 0);
+        if (totalLbl) totalLbl.textContent = `รวมระยะเวลา ${fmtNum(tot, tot % 1 ? 1 : 0)} วัน`;
+      };
+      updateTotalDays();
+      box.querySelectorAll('[data-act-name]').forEach((el) => el.addEventListener('input', () => {
+        state.draftProjectActivities[Number(el.dataset.actName)].name = el.value;
+      }));
+      box.querySelectorAll('[data-act-days]').forEach((el) => el.addEventListener('input', () => {
+        state.draftProjectActivities[Number(el.dataset.actDays)].days = el.value;
+        updateTotalDays();
+      }));
+      box.querySelectorAll('[data-act-del]').forEach((el) => el.addEventListener('click', () => {
+        state.draftProjectActivities.splice(Number(el.dataset.actDel), 1);
+        renderDraftProjectActivities();
+      }));
+    }
+
+    function openProjectModal(proj) {
+      const isReadOnly = state.session.role === 'lecturer';
+      document.getElementById('modal-project-title').textContent = proj
+        ? `ข้อมูลโครงการ: ${proj.projectCode || ''}`
+        : 'เพิ่มโครงการใหม่ — หลักสูตรพยาบาลศาสตรมหาบัณฑิต';
+      document.getElementById('proj-id').value = proj?.id || '';
+      document.getElementById('proj-code').value = proj?.projectCode || '';
+      document.getElementById('proj-name').value = proj?.projectName || '';
+      document.getElementById('proj-fiscal-year').value = proj?.fiscalYear || '2569';
+      document.getElementById('proj-academic-year').value = proj?.academicYear || '2569';
+      document.getElementById('proj-dept').value = proj?.department || '';
+      document.getElementById('proj-owner').value = proj?.ownerName || '';
+      document.getElementById('proj-owner-email').value = proj?.ownerEmail || '';
+
+      const stratSet = new Set(Array.isArray(proj?.strategies) ? proj.strategies : []);
+      document.querySelectorAll('input[name="proj-strategy"]').forEach((cb) => {
+        cb.checked = stratSet.has(cb.value);
+      });
+      document.getElementById('proj-faculty-plan').value = proj?.facultyPlan || '';
+      document.getElementById('proj-edu-standard').value = proj?.eduStandard || '';
+
+      const pType = proj?.projectType || 'งานยุทธศาสตร์';
+      document.querySelectorAll('input[name="proj-type"]').forEach((rb) => { rb.checked = rb.value === pType; });
+
+      document.getElementById('proj-rationale').value = proj?.rationale || '';
+      document.getElementById('proj-objectives').value = proj?.objectives || '';
+      document.getElementById('proj-kpi-desc').value = proj?.kpiDesc || '';
+      document.getElementById('proj-outputs').value = proj?.outputs || '';
+      document.getElementById('proj-targets').value = proj?.targets || '';
+
+      state.draftProjectActivities = Array.isArray(proj?.activities) && proj.activities.length
+        ? structuredClone(proj.activities)
+        : [{ name: '', days: '' }];
+      renderDraftProjectActivities();
+
+      document.getElementById('proj-target-group').value = proj?.targetGroup || '';
+      document.getElementById('proj-participants').value = proj?.participantsPlan ?? '';
+      document.getElementById('proj-location').value = proj?.location || '';
+      document.getElementById('proj-start-date').value = proj?.startDate || '';
+      document.getElementById('proj-end-date').value = proj?.endDate || '';
+
+      document.getElementById('proj-budget-plan').value = proj?.budgetPlan ?? '';
+      document.getElementById('proj-budget-actual').value = proj?.budgetActual ?? 0;
+      document.getElementById('proj-budget-source').value = proj?.budgetSource || '';
+      document.getElementById('proj-status').value = proj?.status || 'ร่างโครงการ';
+      document.getElementById('proj-kpi-result').value = proj?.kpiResult || 'รอประเมิน';
+
+      const saveBtn = document.getElementById('btn-save-project');
+      if (saveBtn) saveBtn.classList.toggle('hidden', isReadOnly);
+      document.getElementById('modal-project').classList.remove('hidden');
+    }
+
+    function printSingleProjectPdf(p) {
+      const today = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+      const totalDays = (p.activities || []).reduce((s, a) => s + Number(a.days || 0), 0);
+      const remain = Number(p.budgetPlan || 0) - Number(p.budgetActual || 0);
+      const sheet = document.getElementById('print-sheet');
+      sheet.innerHTML = `
+        <div style="font-family:'Sarabun', sans-serif; line-height:1.55; color:#111827;">
+          <div style="display:flex;justify-content:space-between;border-bottom:2px solid #111827;padding-bottom:8px;margin-bottom:10px;">
+            <div>
+              <div style="font-size:15px;font-weight:700;">เอกสารสรุปข้อมูลโครงการ — ${escHtml(state.settings.programName)}</div>
+              <div style="font-size:12px;color:#374151;">${escHtml(state.settings.facultyName)}</div>
+            </div>
+            <div style="text-align:right;font-size:11px;">
+              <div>รหัสโครงการ: <strong>${escHtml(p.projectCode || '-')}</strong></div>
+              <div>วันที่พิมพ์: ${escHtml(today)}</div>
+            </div>
+          </div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:8px;">${escHtml(p.projectName)}</div>
+          <table>
+            <tbody>
+              <tr><th style="width:24%;text-align:left">ปีงบประมาณ / ปีการศึกษา</th><td>ปีงบ ${escHtml(p.fiscalYear || '-')} / ปีการศึกษา ${escHtml(p.academicYear || '-')}</td><th style="width:20%;text-align:left">กลุ่มงาน / ฝ่าย</th><td>${escHtml(p.department || '-')}</td></tr>
+              <tr><th style="text-align:left">ผู้รับผิดชอบ</th><td>${escHtml(p.ownerName || '-')} ${p.ownerEmail ? '(' + escHtml(p.ownerEmail) + ')' : ''}</td><th style="text-align:left">ประเภทโครงการ</th><td>${escHtml(p.projectType || '-')}</td></tr>
+              <tr><th style="text-align:left">ประเด็นยุทธศาสตร์ สบช.</th><td colspan="3">${(p.strategies && p.strategies.length) ? p.strategies.map(escHtml).join('<br/>') : '-'}</td></tr>
+              <tr><th style="text-align:left">หลักการและเหตุผล</th><td colspan="3">${escHtml(p.rationale || '-').replace(/\n/g, '<br/>')}</td></tr>
+              <tr><th style="text-align:left">วัตถุประสงค์โครงการ</th><td colspan="3">${escHtml(p.objectives || '-').replace(/\n/g, '<br/>')}</td></tr>
+              <tr><th style="text-align:left">ตัวชี้วัดและผลผลิต</th><td colspan="3">${escHtml(p.kpiDesc || '-')} ${p.outputs ? '<br/>ผลผลิต: ' + escHtml(p.outputs) : ''}</td></tr>
+              <tr><th style="text-align:left">กิจกรรม (${totalDays} วัน)</th><td colspan="3">${(p.activities && p.activities.length) ? p.activities.map((a, i) => `${i + 1}. ${escHtml(a.name)} (${a.days || 0} วัน)`).join('<br/>') : '-'}</td></tr>
+              <tr><th style="text-align:left">กลุ่มเป้าหมาย / สถานที่</th><td>${escHtml(p.targetGroup || '-')} (${p.participantsPlan || 0} คน) • ${escHtml(p.location || '-')}</td><th style="text-align:left">ระยะเวลา</th><td>${escHtml(fmtThaiDate(p.startDate))} – ${escHtml(fmtThaiDate(p.endDate))}</td></tr>
+              <tr><th style="text-align:left">งบประมาณแผน / ใช้จริง / คงเหลือ</th><td>${fmtBaht(p.budgetPlan || 0)} / ${fmtBaht(p.budgetActual || 0)} / ${fmtBaht(remain)} (${escHtml(p.budgetSource || '-')})</td><th style="text-align:left">สถานะ / ตัวชี้วัด</th><td>${escHtml(p.status || '-')} • ผลตัวชี้วัด: ${escHtml(p.kpiResult || 'รอประเมิน')}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      window.print();
+    }
+
+    function exportProjectsXlsx(list) {
+      const rows = (list || state.projects);
+      const headers = [
+        'รหัสโครงการ', 'ชื่อโครงการ/กิจกรรม', 'ปีงบประมาณ', 'ปีการศึกษา', 'กลุ่มงาน/ฝ่าย', 'ผู้รับผิดชอบ', 'อีเมลผู้รับผิดชอบ',
+        'ประเด็นยุทธศาสตร์ สบช.', 'กลยุทธ์/แผนงานของคณะ', 'มาตรฐานการศึกษา/ตัวชี้วัดที่เกี่ยวข้อง', 'ประเภทโครงการ',
+        'หลักการและเหตุผล', 'วัตถุประสงค์โครงการ', 'ตัวชี้วัดโครงการ', 'ผลผลิตโครงการ', 'เป้าหมายเชิงปริมาณและเชิงคุณภาพ',
+        'กิจกรรมและระยะเวลา', 'กลุ่มเป้าหมาย', 'จำนวนผู้เข้าร่วมตามแผน', 'สถานที่ดำเนินงาน', 'วันเริ่มต้น', 'วันสิ้นสุด',
+        'งบประมาณแผน(บาท)', 'งบประมาณใช้จริง(บาท)', 'คงเหลือ(บาท)', 'แหล่งงบประมาณ', 'สถานะ', 'ผลสำเร็จตัวชี้วัด'
+      ];
+      const dataRows = rows.map((p) => [
+        p.projectCode || '', p.projectName || '', p.fiscalYear || '', p.academicYear || '', p.department || '', p.ownerName || '', p.ownerEmail || '',
+        (p.strategies || []).join(' | '), p.facultyPlan || '', p.eduStandard || '', p.projectType || '',
+        p.rationale || '', p.objectives || '', p.kpiDesc || '', p.outputs || '', p.targets || '',
+        (p.activities || []).map((a) => `${a.name} (${a.days || 0} วัน)`).join('; '),
+        p.targetGroup || '', Number(p.participantsPlan || 0), p.location || '', p.startDate || '', p.endDate || '',
+        Number(p.budgetPlan || 0), Number(p.budgetActual || 0), Number(p.budgetPlan || 0) - Number(p.budgetActual || 0),
+        p.budgetSource || '', p.status || '', p.kpiResult || 'รอประเมิน'
+      ]);
+      const blob = generateXlsxBlob([{
+        name: 'โครงการหลักสูตรพยม',
+        headers,
+        rows: dataRows,
+        colWidths: [14, 38, 12, 11, 20, 22, 22, 30, 24, 24, 16, 28, 28, 24, 24, 24, 28, 22, 14, 22, 12, 12, 15, 15, 15, 20, 16, 14]
+      }]);
+      triggerDownload(blob, `โครงการหลักสูตร_พยม_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      recordAudit('EXPORT_PROJECTS', 'project', 'xlsx', `ส่งออกข้อมูลโครงการ พย.ม. (${rows.length} โครงการ)`);
+      showToast(`ส่งออกไฟล์ Excel โครงการ (${rows.length} โครงการ) เรียบร้อยแล้ว`);
+    }
+
+    function downloadProjectTemplate(format) {
+      const headers = [
+        'รหัสโครงการ', 'ชื่อโครงการ', 'ปีงบประมาณ', 'ปีการศึกษา', 'กลุ่มงาน/ฝ่าย', 'ผู้รับผิดชอบ', 'อีเมลผู้รับผิดชอบ',
+        'ประเด็นยุทธศาสตร์', 'กลยุทธ์/แผนงานของคณะ', 'มาตรฐานการศึกษา/ตัวชี้วัด', 'ประเภทโครงการ',
+        'หลักการและเหตุผล', 'วัตถุประสงค์', 'ตัวชี้วัดโครงการ', 'ผลผลิตโครงการ', 'เป้าหมายเชิงปริมาณและคุณภาพ',
+        'กิจกรรม(ชื่อ:วัน)', 'กลุ่มเป้าหมาย', 'จำนวนผู้เข้าร่วมตามแผน', 'สถานที่ดำเนินงาน', 'วันเริ่มต้น', 'วันสิ้นสุด',
+        'งบประมาณแผน', 'งบประมาณใช้จริง', 'แหล่งงบประมาณ', 'สถานะ', 'ผลตัวชี้วัด'
+      ];
+      const sample = [
+        [
+          'PJ2570-001', 'โครงการสัมมนาพี่เลี้ยงแหล่งฝึกเพื่อยกระดับการจัดการศึกษาภาคปฏิบัติสู่มาตรฐานสากล (Clinical Preceptor Seminar)',
+          '2570', '2569', 'ด้านวิชาการ', 'รศ.ดร. วิภาดา ศิริเจริญ', 'wipada.s@nursing.ac.th',
+          'ประเด็นยุทธศาสตร์ที่ 1 การยกระดับการศึกษาด้านสุขภาพปฐมภูมิสู่ความเป็นเลิศ', 'แผนยกระดับสมรรถนะอาจารย์และพี่เลี้ยงแหล่งฝึก',
+          'เกณฑ์มาตรฐานหลักสูตรบัณฑิตศึกษา', 'งานยุทธศาสตร์',
+          'พัฒนาสมรรถนะพี่เลี้ยงแหล่งฝึกภาคปฏิบัติหลักสูตร พย.ม.', 'พัฒนาศักยภาพและสร้างเครือข่ายแหล่งฝึก', 'ร้อยละ 85 ผ่านเกณฑ์ประเมิน', 'คู่มือและเครือข่ายพี่เลี้ยงแหล่งฝึก', 'ผู้เข้าร่วม 50 คน ความพึงพอใจ >= 4.20',
+          'ประชุมเตรียมงาน:1; สัมมนาเชิงปฏิบัติการ:2', 'อาจารย์และพี่เลี้ยงแหล่งฝึก', 50, 'วพบ.กรุงเทพ', '2026-11-15', '2026-11-17',
+          400000, 0, 'เงินบำรุงการศึกษา พย.ม.', 'ร่างโครงการ', 'รอประเมิน'
+        ],
+        [
+          'PJ2569-002', 'โครงการพัฒนาข้อเสนอวิทยานิพนธ์และเผยแพร่ผลงานวิจัยระดับชาติ/นานาชาติ นักศึกษา พย.ม.',
+          '2569', '2569', 'ด้านวิจัยและนวัตกรรม', 'ผศ.ดร. กิตติพงศ์ ธรรมรักษ์', 'kittipong.t@nursing.ac.th',
+          'ประเด็นยุทธศาสตร์ที่ 2 ยกระดับการวิจัยและสร้างนวัตกรรมด้านสุขภาพปฐมภูมิสู่ความเป็นเลิศ', 'แผนส่งเสริมการวิจัยและนวัตกรรมทางการพยาบาล',
+          'เกณฑ์มาตรฐานการตีพิมพ์ผลงานบัณฑิตศึกษา', 'งานยุทธศาสตร์',
+          'สนับสนุนให้นักศึกษา พย.ม. พัฒนาข้อเสนอวิทยานิพนธ์และตีพิมพ์ผลงานได้ตามแผน', 'เพิ่มอัตราการตีพิมพ์และสำเร็จการศึกษาตามเวลา', 'ร้อยละ 80 ตีพิมพ์ในฐาน TCI/Scopus', 'บทความวิจัยพร้อมส่งตีพิมพ์ 25 เรื่อง', 'นักศึกษา พย.ม. 30 คน',
+          'อบรมการเขียนบทความวิจัย:2; คลินิกให้คำปรึกษาสถิติ:1', 'นักศึกษาและอาจารย์ที่ปรึกษา พย.ม.', 30, 'ห้องประชุม 2 วพบ.กรุงเทพ', '2026-07-10', '2026-07-12',
+          120000, 95000, 'เงินบำรุงการศึกษา พย.ม.', 'ดำเนินการเสร็จสิ้น', 'ผ่าน'
+        ]
+      ];
+      if (format === 'xlsx') {
+        triggerDownload(generateXlsxBlob([{ name: 'โครงการหลักสูตรพยม', headers, rows: sample, colWidths: [14, 38, 12, 11, 20, 22, 22, 30, 24, 22, 16, 28, 24, 22, 22, 24, 26, 22, 14, 20, 12, 12, 14, 14, 20, 16, 12] }]), 'template_โครงการหลักสูตร_พยม.xlsx');
+      } else {
+        const csvEsc = (v) => /[",\n\r]/.test(String(v ?? '')) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? '');
+        triggerDownload(new Blob(['\uFEFF' + [headers, ...sample].map((r) => r.map(csvEsc).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }), 'template_โครงการหลักสูตร_พยม.csv');
+      }
+      showToast(`ดาวน์โหลดเทมเพลตโครงการ (.${format}) เรียบร้อยแล้ว`);
+    }
+
+    function parseProjectActivitiesText(txt) {
+      const s = String(txt || '').trim();
+      if (!s) return [];
+      try {
+        const parsed = JSON.parse(s);
+        if (Array.isArray(parsed)) return parsed.map((a) => ({ name: String(a.name || ''), days: Number(a.days || 0) })).filter((a) => a.name);
+      } catch (_) {}
+      return s.split(/[;\n]+/).map((part) => {
+        const clean = part.trim();
+        if (!clean) return null;
+        const m = clean.match(/^(.+?)[:(]\s*([0-9.]+)\s*(?:วัน)?\)?$/);
+        if (m) return { name: m[1].trim(), days: Number(m[2]) || 0 };
+        return { name: clean, days: 1 };
+      }).filter(Boolean);
+    }
+
+    function parseProjectImportRows(rawRows) {
+      if (!Array.isArray(rawRows) || rawRows.length < 2) return [];
+      const h = rawRows[0].map((c) => String(c || '').trim().toLowerCase());
+      const fc = (pats, exclude = []) => {
+        for (const p of pats) {
+          const idx = h.findIndex((col) => col.includes(p) && !exclude.some((ex) => col.includes(ex)));
+          if (idx >= 0) return idx;
+        }
+        return -1;
+      };
+      const iCode = fc(['รหัสโครงการ', 'รหัส', 'code']);
+      const iName = fc(['ชื่อโครงการ', 'project_name', 'ชื่อกิจกรรม', 'โครงการ', 'name'], ['รหัส', 'ประเภท', 'ตัวชี้วัด', 'ผลผลิต', 'วัตถุประสงค์', 'วัน']);
+      const iFy = fc(['ปีงบประมาณ', 'ปีงบ', 'fiscal']);
+      const iAy = fc(['ปีการศึกษา', 'academic']);
+      const iDept = fc(['กลุ่มงาน', 'ฝ่าย', 'dept', 'department']);
+      const iOwner = fc(['ผู้รับผิดชอบ', 'owner']);
+      const iEmail = fc(['อีเมล', 'email']);
+      const iStrat = fc(['ยุทธศาสตร์', 'strategy']);
+      const iPlan = fc(['กลยุทธ์', 'แผนงาน', 'plan']);
+      const iStd = fc(['มาตรฐานการศึกษา', 'standard']);
+      const iType = fc(['ประเภทโครงการ', 'ประเภท', 'type']);
+      const iRat = fc(['หลักการและเหตุผล', 'rationale']);
+      const iObj = fc(['วัตถุประสงค์', 'objective']);
+      const iKpi = fc(['ตัวชี้วัดโครงการ', 'kpi']);
+      const iOut = fc(['ผลผลิต', 'output']);
+      const iTgt = fc(['เป้าหมายเชิงปริมาณ', 'เป้าหมาย', 'target']);
+      const iAct = fc(['กิจกรรม', 'activities']);
+      const iGrp = fc(['กลุ่มเป้าหมาย', 'target_group']);
+      const iPart = fc(['จำนวนผู้เข้าร่วม', 'participants']);
+      const iLoc = fc(['สถานที่', 'location']);
+      const iStart = fc(['วันเริ่มต้น', 'เริ่ม', 'start']);
+      const iEnd = fc(['วันสิ้นสุด', 'สิ้นสุด', 'end']);
+      const iPlanB = fc(['งบประมาณแผน', 'งบประมาณที่ได้รับ', 'budget_plan', 'งบแผน', 'งบประมาณ', 'budget'], ['ปีงบ', 'แหล่ง', 'ใช้จริง']);
+      const iActB = fc(['ใช้จริง', 'เบิกจ่าย', 'budget_actual', 'actual']);
+      const iSrc = fc(['แหล่งงบประมาณ', 'source']);
+      const iStatus = fc(['สถานะ', 'status']);
+      const iKpiRes = fc(['ผลตัวชี้วัด', 'ผลสำเร็จ', 'kpi_result']);
+
+      const validStatuses = PROJECT_STATUSES.map((s) => s.key);
+      const out = [];
+      for (let i = 1; i < rawRows.length; i++) {
+        const r = rawRows[i];
+        const get = (idx, fb = '') => (idx >= 0 && r[idx] !== undefined && r[idx] !== '' ? String(r[idx]).trim() : fb);
+        const name = get(iName >= 0 ? iName : 1);
+        if (!name) continue;
+        const fy = get(iFy >= 0 ? iFy : 2, '2569').replace(/[^0-9]/g, '') || '2569';
+        const rawSt = get(iStatus, 'ร่างโครงการ');
+        const status = validStatuses.includes(rawSt) ? rawSt : 'ร่างโครงการ';
+        const rawKpiRes = get(iKpiRes, 'รอประเมิน');
+        const kpiResult = ['ผ่าน', 'ไม่ผ่าน', 'รอประเมิน'].includes(rawKpiRes) ? rawKpiRes : 'รอประเมิน';
+        const stratStr = get(iStrat, '');
+        const strategies = stratStr ? stratStr.split(/[|\n]+/).map((s) => s.trim()).filter(Boolean) : [];
+        out.push({
+          id: 'prj_' + Date.now() + '_' + i,
+          projectCode: get(iCode >= 0 ? iCode : 0, ''),
+          projectName: name,
+          fiscalYear: fy,
+          academicYear: get(iAy, fy),
+          department: get(iDept, 'ด้านวิชาการ'),
+          ownerName: get(iOwner, ''),
+          ownerEmail: get(iEmail, '').toLowerCase(),
+          strategies,
+          facultyPlan: get(iPlan, ''),
+          eduStandard: get(iStd, ''),
+          projectType: ['งานยุทธศาสตร์', 'งานเชิงนโยบาย', 'งานประจำ/พื้นฐาน'].includes(get(iType, '')) ? get(iType) : 'งานยุทธศาสตร์',
+          rationale: get(iRat, ''),
+          objectives: get(iObj, ''),
+          kpiDesc: get(iKpi, ''),
+          outputs: get(iOut, ''),
+          targets: get(iTgt, ''),
+          activities: parseProjectActivitiesText(get(iAct, '')),
+          targetGroup: get(iGrp, ''),
+          participantsPlan: parseInt(get(iPart, '0').replace(/[^0-9]/g, ''), 10) || 0,
+          location: get(iLoc, ''),
+          startDate: get(iStart, ''),
+          endDate: get(iEnd, ''),
+          budgetPlan: parseFloat(get(iPlanB, '0').replace(/,/g, '')) || 0,
+          budgetActual: parseFloat(get(iActB, '0').replace(/,/g, '')) || 0,
+          budgetSource: get(iSrc, 'เงินบำรุงการศึกษา พย.ม.'),
+          status,
+          kpiResult,
+          updatedAt: new Date().toISOString()
+        });
+      }
+      return out;
+    }
+
+    function openProjectImportModal() {
+      state.pendingImportProjects = [];
+      const inp = document.getElementById('file-proj-import-input'); if (inp) inp.value = '';
+      document.getElementById('proj-import-preview-section')?.classList.add('hidden');
+      const btn = document.getElementById('btn-confirm-proj-import'); if (btn) btn.disabled = true;
+      document.getElementById('modal-project-import')?.classList.remove('hidden');
+    }
+
     function renderLedgerView(filtered) {
       const tot = summarizeList(filtered);
       const isReadOnly = state.session.role === 'lecturer';
@@ -4035,6 +5073,9 @@
       const pendingCount = getRoleScopedEntries().filter((e) => e.status === 'รออนุมัติ' || e.status === 'ส่งกลับแก้ไข').length;
       document.getElementById('sidebar-pending-badge').textContent = String(pendingCount);
       document.getElementById('tab-pending-badge').textContent = String(pendingCount);
+      const projCountStr = String(state.projects.length);
+      const sbProj = document.getElementById('sidebar-projects-badge'); if (sbProj) sbProj.textContent = projCountStr;
+      const tabProj = document.getElementById('projects-count-badge'); if (tabProj) tabProj.textContent = projCountStr;
     }
 
     function renderApp() {
@@ -4078,7 +5119,7 @@
       document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === state.activeTab));
       document.querySelectorAll('[data-side-tab]').forEach((btn) => btn.classList.toggle('active', btn.dataset.sideTab === state.activeTab));
 
-      const hideFilterFor = ['master_lecturers', 'master_courses', 'audit'].includes(state.activeTab);
+      const hideFilterFor = ['master_lecturers', 'master_courses', 'audit', 'projects'].includes(state.activeTab);
       document.getElementById('global-filter-bar').classList.toggle('hidden', hideFilterFor);
 
       if (isDash) {
@@ -4097,6 +5138,7 @@
         case 'master_courses': renderMasterCoursesView(); break;
         case 'audit': renderAuditView(); break;
         case 'ledger': renderLedgerView(filtered); break;
+        case 'projects': renderProjectsView(); break;
         default: renderYearView(filtered); break;
       }
     }
@@ -4679,6 +5721,17 @@
           footer: ['รวมทั้งหมด', rows.length + ' ท่าน', tot.courses.size, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2)]
         };
       }
+      if (state.activeTab === 'projects') {
+        const rows = getFilteredProjects();
+        const totPlan = rows.reduce((s, p) => s + Number(p.budgetPlan || 0), 0);
+        const totAct = rows.reduce((s, p) => s + Number(p.budgetActual || 0), 0);
+        return {
+          name: 'รายงานโครงการหลักสูตร_พยม', title: 'รายงานสรุปโครงการในหลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.)', grandNet: totPlan,
+          headers: [{ label: 'รหัสโครงการ' }, { label: 'ชื่อโครงการ' }, { label: 'ปีงบ' }, { label: 'ฝ่าย' }, { label: 'ผู้รับผิดชอบ' }, { label: 'งบแผน', align: 'right' }, { label: 'ใช้จริง', align: 'right' }, { label: 'คงเหลือ', align: 'right' }, { label: 'ตัวชี้วัด' }, { label: 'สถานะ' }],
+          rows: rows.map((p) => [p.projectCode, p.projectName, p.fiscalYear, p.department, p.ownerName, Number(p.budgetPlan || 0).toFixed(2), Number(p.budgetActual || 0).toFixed(2), (Number(p.budgetPlan || 0) - Number(p.budgetActual || 0)).toFixed(2), p.kpiResult || 'รอประเมิน', p.status]),
+          footer: ['รวมทั้งหมด', rows.length + ' โครงการ', '', '', '', totPlan.toFixed(2), totAct.toFixed(2), (totPlan - totAct).toFixed(2), '', '']
+        };
+      }
       if (state.activeTab === 'lecturer_type') {
         const rows = aggregateByLecturerType(filtered);
         return {
@@ -5201,6 +6254,8 @@
         setActiveTab(targetTab);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
+      document.getElementById('side-act-add-project')?.addEventListener('click', () => { closeMobileSidebar(); setActiveTab('projects'); openProjectModal(null); });
+      document.getElementById('side-act-import-projects')?.addEventListener('click', () => { closeMobileSidebar(); setActiveTab('projects'); openProjectImportModal(); });
       document.getElementById('side-act-add')?.addEventListener('click', () => { closeMobileSidebar(); openEntryModal(null); });
       document.getElementById('side-act-import')?.addEventListener('click', () => { closeMobileSidebar(); openImportModal(); });
       document.getElementById('side-act-xlsx')?.addEventListener('click', () => { closeMobileSidebar(); exportAllMultiSheetXlsx(); });
@@ -5523,7 +6578,7 @@
       document.getElementById('btn-backup-json').addEventListener('click', () => {
         const snapshot = {
           version: '4.0', exportedAt: new Date().toISOString(),
-          settings: state.settings, lecturers: state.lecturers, courses: state.courses, entries: state.entries, auditLogs: state.auditLogs
+          settings: state.settings, lecturers: state.lecturers, courses: state.courses, projects: state.projects, entries: state.entries, auditLogs: state.auditLogs
         };
         state.meta.lastBackupAt = snapshot.exportedAt;
         saveKey(STORAGE_KEYS.meta, state.meta);
@@ -5541,6 +6596,7 @@
           state.entries = snap.entries;
           if (Array.isArray(snap.lecturers)) state.lecturers = snap.lecturers;
           if (Array.isArray(snap.courses)) state.courses = snap.courses;
+          if (Array.isArray(snap.projects)) { state.projects = snap.projects; saveProjects(); }
           if (snap.settings) state.settings = { ...structuredClone(DEFAULT_SETTINGS), ...snap.settings };
           if (Array.isArray(snap.auditLogs)) state.auditLogs = snap.auditLogs;
           saveEntries(); saveMasterData(); saveSettings();
@@ -5710,17 +6766,168 @@
         if (p && p.lecturerObj) printReceiptVoucherPdf(p.lecturerObj, p.items);
       });
 
+      // Project Modal (with Cancel/Close confirmation) & Project Bulk Import
+      const projectModal = document.getElementById('modal-project');
+      const projImportModal = document.getElementById('modal-project-import');
+      function requestCloseProjectModal() {
+        if (!projectModal || projectModal.classList.contains('hidden')) return;
+        const isEdit = Boolean(document.getElementById('proj-id')?.value);
+        const msg = isEdit
+          ? 'ยืนยันการยกเลิกการแก้ไขข้อมูลโครงการ? ข้อมูลที่แก้ไขไว้จะไม่ถูกบันทึก'
+          : 'ยืนยันการยกเลิกการเพิ่มโครงการใหม่? ข้อมูลที่กรอกไว้จะไม่ถูกบันทึก';
+        if (confirm(msg)) projectModal.classList.add('hidden');
+      }
+      document.getElementById('btn-close-project')?.addEventListener('click', requestCloseProjectModal);
+      document.getElementById('btn-cancel-project')?.addEventListener('click', requestCloseProjectModal);
+      document.getElementById('btn-add-proj-activity')?.addEventListener('click', () => {
+        state.draftProjectActivities.push({ name: '', days: '' });
+        renderDraftProjectActivities();
+      });
+      document.getElementById('form-project')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('proj-id').value;
+        const fy = document.getElementById('proj-fiscal-year').value || '2569';
+        const code = document.getElementById('proj-code').value.trim() || generateNextProjectCode(fy);
+        const name = document.getElementById('proj-name').value.trim();
+        if (!name) { showToast('กรุณาระบุชื่อโครงการ', 'warning'); return; }
+        const strategies = Array.from(document.querySelectorAll('input[name="proj-strategy"]:checked')).map((cb) => cb.value);
+        const pTypeEl = document.querySelector('input[name="proj-type"]:checked');
+        const activities = state.draftProjectActivities
+          .map((a) => ({ name: String(a.name || '').trim(), days: Number(a.days || 0) }))
+          .filter((a) => a.name);
+
+        const rec = {
+          id: id || ('prj_' + Date.now()),
+          projectCode: code,
+          projectName: name,
+          fiscalYear: fy,
+          academicYear: document.getElementById('proj-academic-year').value.trim() || fy,
+          department: document.getElementById('proj-dept').value,
+          ownerName: document.getElementById('proj-owner').value.trim(),
+          ownerEmail: document.getElementById('proj-owner-email').value.trim().toLowerCase(),
+          strategies,
+          facultyPlan: document.getElementById('proj-faculty-plan').value,
+          eduStandard: document.getElementById('proj-edu-standard').value.trim(),
+          projectType: pTypeEl ? pTypeEl.value : 'งานยุทธศาสตร์',
+          rationale: document.getElementById('proj-rationale').value.trim(),
+          objectives: document.getElementById('proj-objectives').value.trim(),
+          kpiDesc: document.getElementById('proj-kpi-desc').value.trim(),
+          outputs: document.getElementById('proj-outputs').value.trim(),
+          targets: document.getElementById('proj-targets').value.trim(),
+          activities,
+          targetGroup: document.getElementById('proj-target-group').value.trim(),
+          participantsPlan: Number(document.getElementById('proj-participants').value || 0),
+          location: document.getElementById('proj-location').value.trim(),
+          startDate: document.getElementById('proj-start-date').value,
+          endDate: document.getElementById('proj-end-date').value,
+          budgetPlan: Number(document.getElementById('proj-budget-plan').value || 0),
+          budgetActual: Number(document.getElementById('proj-budget-actual').value || 0),
+          budgetSource: document.getElementById('proj-budget-source').value,
+          status: document.getElementById('proj-status').value,
+          kpiResult: document.getElementById('proj-kpi-result').value,
+          updatedAt: new Date().toISOString()
+        };
+
+        if (id) {
+          const idx = state.projects.findIndex((x) => x.id === id);
+          if (idx >= 0) state.projects[idx] = { ...state.projects[idx], ...rec };
+          recordAudit('UPDATE', 'project', rec.projectCode, `แก้ไขโครงการ ${rec.projectCode} ${rec.projectName}`);
+          showToast('บันทึกการแก้ไขโครงการเรียบร้อยแล้ว');
+        } else {
+          state.projects.unshift(rec);
+          recordAudit('CREATE', 'project', rec.projectCode, `เพิ่มโครงการใหม่ ${rec.projectCode} ${rec.projectName} (งบ ${fmtBaht(rec.budgetPlan)})`);
+          showToast(`เพิ่มโครงการ ${rec.projectCode} เรียบร้อยแล้ว`);
+        }
+        saveProjects();
+        projectModal.classList.add('hidden');
+        renderApp();
+      });
+
+      document.getElementById('btn-close-proj-import')?.addEventListener('click', () => projImportModal.classList.add('hidden'));
+      document.getElementById('btn-cancel-proj-import')?.addEventListener('click', () => projImportModal.classList.add('hidden'));
+      document.getElementById('btn-dl-proj-tpl-xlsx')?.addEventListener('click', () => downloadProjectTemplate('xlsx'));
+      document.getElementById('btn-dl-proj-tpl-csv')?.addEventListener('click', () => downloadProjectTemplate('csv'));
+      async function handleProjectImportFile(file) {
+        if (!file) return;
+        try {
+          let rawRows;
+          if (file.name.toLowerCase().endsWith('.xlsx')) {
+            rawRows = await parseXlsxArrayBuffer(await file.arrayBuffer());
+          } else {
+            rawRows = parseCsvText(await decodeCsvFileSmart(file));
+          }
+          const parsed = parseProjectImportRows(rawRows);
+          if (!parsed.length) throw new Error('ไม่พบข้อมูลโครงการในไฟล์ (ตรวจสอบคอลัมน์ "ชื่อโครงการ")');
+          state.pendingImportProjects = parsed;
+          document.getElementById('proj-import-preview-summary').textContent = `พบ ${parsed.length} โครงการ จากไฟล์ "${file.name}" (งบแผนรวม ${fmtBaht(parsed.reduce((s, p) => s + p.budgetPlan, 0))})`;
+          document.getElementById('proj-import-preview-tbody').innerHTML = parsed.slice(0, 20).map((p) => `
+            <tr>
+              <td class="font-mono text-xs">${escHtml(p.projectCode || '(อัตโนมัติ)')}</td>
+              <td class="font-medium">${escHtml(p.projectName)}</td>
+              <td class="text-xs whitespace-nowrap">${escHtml(p.fiscalYear)} / ${escHtml(p.department)}</td>
+              <td class="text-right tabular-nums">${fmtBaht(p.budgetPlan)}</td>
+              <td class="text-right tabular-nums text-[var(--success)]">${fmtBaht(p.budgetActual)}</td>
+              <td>${projectStatusBadgeHtml(p.status)}</td>
+            </tr>
+          `).join('') + (parsed.length > 20 ? `<tr><td colspan="6" class="text-center text-xs text-[var(--muted-foreground)]">... และอีก ${parsed.length - 20} โครงการ</td></tr>` : '');
+          document.getElementById('proj-import-preview-section').classList.remove('hidden');
+          document.getElementById('btn-confirm-proj-import').disabled = false;
+        } catch (err) {
+          showToast('อ่านไฟล์โครงการไม่สำเร็จ: ' + (err?.message || err), 'error');
+        }
+      }
+      document.getElementById('file-proj-import-input')?.addEventListener('change', (e) => handleProjectImportFile(e.target.files[0]));
+      const projDz = document.getElementById('proj-import-dropzone');
+      projDz?.addEventListener('dragover', (e) => { e.preventDefault(); projDz.style.borderColor = 'var(--primary)'; });
+      projDz?.addEventListener('dragleave', () => { projDz.style.borderColor = ''; });
+      projDz?.addEventListener('drop', (e) => { e.preventDefault(); projDz.style.borderColor = ''; handleProjectImportFile(e.dataTransfer.files[0]); });
+      document.getElementById('btn-confirm-proj-import')?.addEventListener('click', () => {
+        if (!state.pendingImportProjects.length) return;
+        const strategy = document.querySelector('input[name="proj-import-strategy"]:checked')?.value || 'upsert';
+        let added = 0, updated = 0;
+        if (strategy === 'replace') {
+          state.projects = [];
+          state.pendingImportProjects.forEach((item) => {
+            const code = item.projectCode || generateNextProjectCode(item.fiscalYear);
+            state.projects.push({ ...item, projectCode: code });
+            added++;
+          });
+        } else {
+          state.pendingImportProjects.forEach((item) => {
+            const code = item.projectCode || generateNextProjectCode(item.fiscalYear);
+            const existing = state.projects.find((p) =>
+              (p.projectCode && p.projectCode.toLowerCase() === code.toLowerCase()) ||
+              p.projectName.trim().toLowerCase() === item.projectName.trim().toLowerCase()
+            );
+            if (existing) {
+              Object.assign(existing, item, { id: existing.id, projectCode: existing.projectCode || code });
+              updated++;
+            } else {
+              state.projects.unshift({ ...item, projectCode: code });
+              added++;
+            }
+          });
+        }
+        saveProjects();
+        recordAudit('IMPORT_PROJECTS', 'project', 'batch', `นำเข้าข้อมูลโครงการ (${strategy}): เพิ่มใหม่ ${added} โครงการ, อัปเดต ${updated} โครงการ`);
+        projImportModal.classList.add('hidden');
+        setActiveTab('projects');
+        showToast(`นำเข้าข้อมูลโครงการสำเร็จ: เพิ่มใหม่ ${added} โครงการ${updated ? `, อัปเดต ${updated} โครงการ` : ''}`);
+      });
+
       // Backdrops & Escape
       entryModal.addEventListener('click', (e) => { if (e.target === entryModal) requestCloseEntryModal(); });
-      [importModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => {
-        m.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
+      projectModal?.addEventListener('click', (e) => { if (e.target === projectModal) requestCloseProjectModal(); });
+      [importModal, projImportModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => {
+        m?.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
       });
       gmailModal?.addEventListener('click', (e) => { if (e.target === gmailModal && canCloseGmailModal()) gmailModal.classList.add('hidden'); });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeMobileSidebar();
           if (!entryModal.classList.contains('hidden')) requestCloseEntryModal();
-          [importModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => m.classList.add('hidden'));
+          if (projectModal && !projectModal.classList.contains('hidden')) requestCloseProjectModal();
+          [importModal, projImportModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => m?.classList.add('hidden'));
           if (canCloseGmailModal()) gmailModal?.classList.add('hidden');
         }
       });
@@ -5748,7 +6955,7 @@
     }
 
     // Expose pure helpers & auth callback for standalone bridge / testing
-    window.__mnsHelpers = { bahtText, maskSensitive, resolveRoleByEmail, completeGmailLogin, parseLecturerCsvRows, parseCsvText, pullFromGoogleSheets, pushToGoogleSheets, connectGoogleSheetsDb, computeHoursFromTimeRange, fmtActivitySchedule };
+    window.__mnsHelpers = { bahtText, maskSensitive, resolveRoleByEmail, completeGmailLogin, parseLecturerCsvRows, parseCsvText, pullFromGoogleSheets, pushToGoogleSheets, connectGoogleSheetsDb, computeHoursFromTimeRange, fmtActivitySchedule, parseProjectImportRows, generateNextProjectCode };
 
     // Boot
     loadState();
