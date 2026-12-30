@@ -504,19 +504,13 @@
     <!-- Left Sidebar -->
     <aside id="app-sidebar" aria-label="เมนูหลักด้านซ้าย" class="app-sidebar flex flex-col justify-between p-3 gap-4">
       <div class="space-y-4">
-        <!-- Brand & Collapse Toggle -->
-        <div class="sidebar-brand-header flex items-start justify-between gap-2 px-1 pb-3 border-b border-[var(--border)]">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-[var(--primary)] text-[var(--primary-foreground)] mt-0.5">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-              </svg>
-            </div>
-            <div class="sidebar-text min-w-0">
-              <div class="text-xs font-bold leading-snug">ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต</div>
-              <div id="sidebar-program-label" class="text-[11px] text-[var(--muted-foreground)] leading-snug mt-0.5">รายงานค่าตอบแทนการสอน (พย.ม.)</div>
-            </div>
+        <!-- Brand Logo & Collapse Toggle -->
+        <div class="sidebar-brand-header flex items-center justify-between gap-2 px-1 pb-3 border-b border-[var(--border)]">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-[var(--primary)] text-[var(--primary-foreground)]" title="ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
           </div>
           <button id="btn-collapse-sidebar" type="button" title="ย่อ/ขยายแถบเมนู" class="hidden lg:inline-flex btn-ghost w-7 h-7 rounded-lg items-center justify-center shrink-0 cursor-pointer">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -5302,7 +5296,6 @@
       syncRoleUI();
       syncAuthUI();
       document.getElementById('program-badge').textContent = state.settings.programName;
-      document.getElementById('sidebar-program-label').textContent = 'รายงานค่าตอบแทนการสอน (พย.ม.)';
       const syncPill = document.getElementById('sidebar-sync-pill');
       if (state.sheetsSyncing) {
         syncPill.textContent = 'Syncing...';
