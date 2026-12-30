@@ -1652,13 +1652,16 @@
           </div>
         </div>
 
-        <!-- Section 5: Activities & Duration -->
+        <!-- Section 5: Activities & Schedule Range -->
         <div class="panel-soft p-3.5 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-bold text-[var(--primary)]">5. กิจกรรม และระยะเวลาดำเนินการของกิจกรรม (จำนวนกี่วัน)</div>
-            <span id="proj-total-days-label" class="badge badge-muted tabular-nums">รวมระยะเวลา 0 วัน</span>
+            <div>
+              <div class="text-xs font-bold text-[var(--primary)]">5. กิจกรรม และระยะเวลาดำเนินการของกิจกรรม</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">ระบุตั้งแต่ วัน-เดือน-ปี ถึง วัน-เดือน-ปี (สามารถเว้น "วันที่" ได้ แต่ไม่สามารถเว้นเดือนและปี พ.ศ. ได้)</div>
+            </div>
+            <span id="proj-total-days-label" class="badge badge-muted tabular-nums">0 กิจกรรม</span>
           </div>
-          <div id="proj-activities-list" class="space-y-2"></div>
+          <div id="proj-activities-list" class="space-y-2.5"></div>
           <button id="btn-add-proj-activity" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">+ เพิ่มกิจกรรม</button>
         </div>
 
@@ -1707,7 +1710,7 @@
                 <option value="">-- เลือก --</option>
                 <option value="เงินบำรุงการศึกษา พย.ม.">เงินบำรุงการศึกษา พย.ม.</option>
                 <option value="เงินงบประมาณแผ่นดิน">เงินงบประมาณแผ่นดิน</option>
-                <option value="เงินรายได้วิทยาลัย">เงินรายได้วิทยาลัย</option>
+                <option value="เงินรายได้ของสถาบันพระบรมราชชนก">เงินรายได้ของสถาบันพระบรมราชชนก</option>
                 <option value="งบสนับสนุนภายนอก/ทุนวิจัย">งบสนับสนุนภายนอก/ทุนวิจัย</option>
                 <option value="ไม่ใช้งบประมาณ">ไม่ใช้งบประมาณ</option>
               </select>
@@ -2260,8 +2263,8 @@
           outputs: 'พี่เลี้ยงแหล่งฝึกและอาจารย์นิเทศผ่านการอบรมจำนวน 50 คน พร้อมคู่มือการนิเทศภาคปฏิบัติ',
           targets: 'เชิงปริมาณ: ผู้เข้าร่วม 50 คน | เชิงคุณภาพ: คะแนนประเมินความพึงพอใจเฉลี่ย ≥ 4.20',
           activities: [
-            { name: 'ประชุมเตรียมความพร้อมและออกแบบหลักสูตรสัมมนา', days: 1 },
-            { name: 'จัดสัมมนาเชิงปฏิบัติการพี่เลี้ยงแหล่งฝึกภาคปฏิบัติ', days: 2 }
+            { name: 'ประชุมเตรียมความพร้อมและออกแบบหลักสูตรสัมมนา', startDay: '', startMonth: '10', startYear: '2569', endDay: '', endMonth: '10', endYear: '2569', days: 0 },
+            { name: 'จัดสัมมนาเชิงปฏิบัติการพี่เลี้ยงแหล่งฝึกภาคปฏิบัติ', startDay: '15', startMonth: '11', startYear: '2569', endDay: '17', endMonth: '11', endYear: '2569', days: 3 }
           ],
           targetGroup: 'อาจารย์ประจำหลักสูตรและพี่เลี้ยงแหล่งฝึก',
           participantsPlan: 50,
@@ -3175,6 +3178,89 @@
       if (dStr && tStr) return `${dStr} • ${tStr}`;
       return dStr || tStr || '';
     };
+    const THAI_MONTHS_SHORT = ['', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const THAI_MONTHS_FULL = ['', 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+    function normalizeProjectBudgetSource(src) {
+      const s = String(src || '').trim();
+      if (s === 'เงินรายได้วิทยาลัย') return 'เงินรายได้ของสถาบันพระบรมราชชนก';
+      return s;
+    }
+    function getDaysInThaiMonth(month, beYear) {
+      const m = Number(month), y = Number(beYear);
+      if (!m || m < 1 || m > 12 || !y) return 31;
+      return new Date(y - 543, m, 0).getDate();
+    }
+    function createEmptyProjectActivity() {
+      return { name: '', startDay: '', startMonth: '', startYear: '', endDay: '', endMonth: '', endYear: '', days: 0 };
+    }
+    function normalizeProjectActivity(a) {
+      if (!a || typeof a !== 'object') return createEmptyProjectActivity();
+      const normPart = (v) => (v === null || v === undefined || v === '' ? '' : String(v).trim());
+      return {
+        name: String(a.name || ''),
+        startDay: normPart(a.startDay),
+        startMonth: normPart(a.startMonth),
+        startYear: normPart(a.startYear),
+        endDay: normPart(a.endDay),
+        endMonth: normPart(a.endMonth),
+        endYear: normPart(a.endYear),
+        days: Number(a.days || 0)
+      };
+    }
+    function validateProjectActivity(a) {
+      const sd = Number(a.startDay || 0), sm = Number(a.startMonth || 0), sy = Number(a.startYear || 0);
+      const ed = Number(a.endDay || 0), em = Number(a.endMonth || 0), ey = Number(a.endYear || 0);
+      if (!sm || !sy || !em || !ey) {
+        return { ok: false, missingField: !sm ? 'startMonth' : !sy ? 'startYear' : !em ? 'endMonth' : 'endYear', error: 'กรุณาระบุเดือนและปี พ.ศ. ให้ครบทั้งวันเริ่มต้นและวันสิ้นสุด (สามารถเว้นเฉพาะ "วันที่" ได้)' };
+      }
+      if (sd > 0) {
+        const maxS = getDaysInThaiMonth(sm, sy);
+        if (sd > maxS) return { ok: false, missingField: 'startDay', error: `วันเริ่มต้นไม่ถูกต้อง (${THAI_MONTHS_SHORT[sm]} ${sy} มีเพียง ${maxS} วัน)` };
+      }
+      if (ed > 0) {
+        const maxE = getDaysInThaiMonth(em, ey);
+        if (ed > maxE) return { ok: false, missingField: 'endDay', error: `วันสิ้นสุดไม่ถูกต้อง (${THAI_MONTHS_SHORT[em]} ${ey} มีเพียง ${maxE} วัน)` };
+      }
+      const startYm = sy * 100 + sm;
+      const endYm = ey * 100 + em;
+      if (endYm < startYm || (endYm === startYm && sd > 0 && ed > 0 && ed < sd)) {
+        return { ok: false, missingField: 'endMonth', error: 'ช่วงเวลาสิ้นสุดต้องไม่น้อยกว่าช่วงเวลาเริ่มต้น' };
+      }
+      return { ok: true, missingField: '', error: '' };
+    }
+    function calcProjectActivityDays(a) {
+      if (!a) return 0;
+      const sd = Number(a.startDay || 0), sm = Number(a.startMonth || 0), sy = Number(a.startYear || 0);
+      const ed = Number(a.endDay || 0), em = Number(a.endMonth || 0), ey = Number(a.endYear || 0);
+      if (sd > 0 && sm > 0 && sy > 0 && ed > 0 && em > 0 && ey > 0) {
+        const chk = validateProjectActivity(a);
+        if (!chk.ok) return 0;
+        const t1 = Date.UTC(sy - 543, sm - 1, sd);
+        const t2 = Date.UTC(ey - 543, em - 1, ed);
+        const diff = Math.round((t2 - t1) / 86400000) + 1;
+        return diff > 0 ? diff : 0;
+      }
+      if (!sm && !sy && !em && !ey && Number(a.days) > 0) return Number(a.days);
+      return 0;
+    }
+    function formatProjectActivityPeriod(a) {
+      if (!a) return '';
+      const sd = Number(a.startDay || 0), sm = Number(a.startMonth || 0), sy = Number(a.startYear || 0);
+      const ed = Number(a.endDay || 0), em = Number(a.endMonth || 0), ey = Number(a.endYear || 0);
+      const fmtP = (d, m, y) => `${d > 0 ? d + ' ' : ''}${THAI_MONTHS_SHORT[m] || ''} ${y}`.trim();
+      if (sm && sy && em && ey) {
+        const days = calcProjectActivityDays(a);
+        const daysSuffix = days > 0 ? ` (${days} วัน)` : '';
+        if (sy === ey && sm === em) {
+          if (!sd && !ed) return `${THAI_MONTHS_SHORT[sm]} ${sy}`;
+          if (sd > 0 && ed > 0 && sd === ed) return `${sd} ${THAI_MONTHS_SHORT[sm]} ${sy}${daysSuffix}`;
+          if (sd > 0 && ed > 0) return `${sd}–${ed} ${THAI_MONTHS_SHORT[sm]} ${sy}${daysSuffix}`;
+        }
+        return `${fmtP(sd, sm, sy)} – ${fmtP(ed, em, ey)}${daysSuffix}`;
+      }
+      if (Number(a.days) > 0) return `${a.days} วัน`;
+      return '';
+    }
     function computeHoursFromTimeRange(start, end) {
       if (!start || !end) return null;
       const m1 = String(start).match(/^(\d{1,2}):(\d{2})$/);
@@ -4464,14 +4550,15 @@
                 </thead>
                 <tbody>
                   ${list.length ? list.map((p) => {
-                    const days = (p.activities || []).reduce((s, a) => s + Number(a.days || 0), 0);
+                    const acts = Array.isArray(p.activities) ? p.activities : [];
+                    const days = acts.reduce((s, a) => s + calcProjectActivityDays(a), 0);
                     return `
                       <tr>
                         <td class="font-mono text-xs font-bold text-[var(--primary)] whitespace-nowrap">${escHtml(p.projectCode || '-')}</td>
                         <td>
                           <div class="font-medium leading-snug">${escHtml(p.projectName)}</div>
                           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">
-                            ปีงบ ${escHtml(p.fiscalYear || '-')}${p.academicYear ? ` • ปีการศึกษา ${escHtml(p.academicYear)}` : ''}${days > 0 ? ` • ${days} วัน` : ''}${p.startDate ? ` • เริ่ม ${escHtml(fmtThaiDate(p.startDate))}` : ''}
+                            ปีงบ ${escHtml(p.fiscalYear || '-')}${p.academicYear ? ` • ปีการศึกษา ${escHtml(p.academicYear)}` : ''}${acts.length ? ` • ${acts.length} กิจกรรม` : ''}${days > 0 ? ` (${days} วัน)` : ''}${p.startDate ? ` • เริ่ม ${escHtml(fmtThaiDate(p.startDate))}` : ''}
                           </div>
                         </td>
                         <td>
@@ -4542,31 +4629,112 @@
       }));
     }
 
+    function buildProjectActivityPreviewHtml(act) {
+      const hasName = Boolean(String(act.name || '').trim());
+      const hasAnyDate = Boolean(act.startDay || act.startMonth || act.startYear || act.endDay || act.endMonth || act.endYear);
+      if (!hasName && !hasAnyDate) return '';
+      const chk = validateProjectActivity(act);
+      if (!chk.ok) {
+        const legacyHint = (!act.startMonth && !act.startYear && !act.endMonth && !act.endYear && Number(act.days) > 0)
+          ? `เดิม ${act.days} วัน • ` : '';
+        return `<span class="badge badge-warning text-[11px]">${escHtml(legacyHint)}${escHtml(chk.error)}</span>`;
+      }
+      return `<span class="badge badge-primary text-[11px]">📅 ${escHtml(formatProjectActivityPeriod(act))}</span>`;
+    }
+
     function renderDraftProjectActivities() {
       const box = document.getElementById('proj-activities-list');
       const totalLbl = document.getElementById('proj-total-days-label');
       if (!box) return;
       if (!state.draftProjectActivities.length) {
-        state.draftProjectActivities.push({ name: '', days: '' });
+        state.draftProjectActivities.push(createEmptyProjectActivity());
       }
-      box.innerHTML = state.draftProjectActivities.map((act, idx) => `
-        <div class="flex items-center gap-2">
-          <input type="text" data-act-name="${idx}" value="${escHtml(act.name || '')}" placeholder="ชื่อกิจกรรมที่ ${idx + 1}" class="input-ctrl flex-1" />
-          <input type="number" min="0" step="0.5" data-act-days="${idx}" value="${escHtml(act.days ?? '')}" placeholder="จำนวนวัน" class="input-ctrl w-28 tabular-nums" />
-          <button type="button" data-act-del="${idx}" class="btn-danger px-2.5 py-2 rounded-lg text-xs cursor-pointer" title="ลบกิจกรรม">✕</button>
-        </div>
-      `).join('');
-      const updateTotalDays = () => {
-        const tot = state.draftProjectActivities.reduce((s, a) => s + (Number(a.days) || 0), 0);
-        if (totalLbl) totalLbl.textContent = `รวมระยะเวลา ${fmtNum(tot, tot % 1 ? 1 : 0)} วัน`;
+      const dayOpts = (selected) => {
+        let html = `<option value="">ไม่ระบุวัน</option>`;
+        for (let d = 1; d <= 31; d++) {
+          html += `<option value="${d}"${String(selected || '') === String(d) ? ' selected' : ''}>${d}</option>`;
+        }
+        return html;
       };
-      updateTotalDays();
+      const monthOpts = (selected) => {
+        let html = `<option value="">เดือน *</option>`;
+        for (let m = 1; m <= 12; m++) {
+          html += `<option value="${m}"${String(selected || '') === String(m) ? ' selected' : ''}>${THAI_MONTHS_FULL[m]}</option>`;
+        }
+        return html;
+      };
+      const yearOpts = (selected) => {
+        const years = [];
+        for (let y = 2565; y <= 2575; y++) years.push(String(y));
+        const sel = String(selected || '').trim();
+        if (sel && !years.includes(sel)) years.push(sel);
+        years.sort();
+        let html = `<option value="">ปี พ.ศ. *</option>`;
+        for (const y of years) {
+          html += `<option value="${y}"${sel === y ? ' selected' : ''}>${y}</option>`;
+        }
+        return html;
+      };
+
+      box.innerHTML = state.draftProjectActivities.map((rawAct, idx) => {
+        const act = normalizeProjectActivity(rawAct);
+        state.draftProjectActivities[idx] = act;
+        return `
+          <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-2.5 space-y-2" data-act-row="${idx}">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums shrink-0">#${idx + 1}</span>
+              <input type="text" data-act-name="${idx}" value="${escHtml(act.name)}" placeholder="ชื่อกิจกรรมที่ ${idx + 1}" class="input-ctrl flex-1" />
+              <button type="button" data-act-del="${idx}" class="btn-danger px-2.5 py-2 rounded-lg text-xs cursor-pointer shrink-0" title="ลบกิจกรรม">✕</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pl-0 sm:pl-6 text-xs">
+              <div class="inline-flex flex-wrap items-center gap-1">
+                <span class="font-semibold text-[var(--muted-foreground)] mr-0.5">ตั้งแต่</span>
+                <select data-act-idx="${idx}" data-act-field="startDay" aria-label="วันที่เริ่มต้นกิจกรรมที่ ${idx + 1} (เว้นได้)" class="input-ctrl !py-1 !px-2 text-xs w-[96px]">${dayOpts(act.startDay)}</select>
+                <select data-act-idx="${idx}" data-act-field="startMonth" aria-label="เดือนเริ่มต้นกิจกรรมที่ ${idx + 1} (จำเป็น)" class="input-ctrl !py-1 !px-2 text-xs w-[114px]">${monthOpts(act.startMonth)}</select>
+                <select data-act-idx="${idx}" data-act-field="startYear" aria-label="ปี พ.ศ. เริ่มต้นกิจกรรมที่ ${idx + 1} (จำเป็น)" class="input-ctrl !py-1 !px-2 text-xs w-[94px] tabular-nums">${yearOpts(act.startYear)}</select>
+              </div>
+              <span class="font-semibold text-[var(--muted-foreground)]">ถึง</span>
+              <div class="inline-flex flex-wrap items-center gap-1">
+                <select data-act-idx="${idx}" data-act-field="endDay" aria-label="วันที่สิ้นสุดกิจกรรมที่ ${idx + 1} (เว้นได้)" class="input-ctrl !py-1 !px-2 text-xs w-[96px]">${dayOpts(act.endDay)}</select>
+                <select data-act-idx="${idx}" data-act-field="endMonth" aria-label="เดือนสิ้นสุดกิจกรรมที่ ${idx + 1} (จำเป็น)" class="input-ctrl !py-1 !px-2 text-xs w-[114px]">${monthOpts(act.endMonth)}</select>
+                <select data-act-idx="${idx}" data-act-field="endYear" aria-label="ปี พ.ศ. สิ้นสุดกิจกรรมที่ ${idx + 1} (จำเป็น)" class="input-ctrl !py-1 !px-2 text-xs w-[94px] tabular-nums">${yearOpts(act.endYear)}</select>
+              </div>
+              <div data-act-preview="${idx}" class="inline-flex items-center">${buildProjectActivityPreviewHtml(act)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const updateSummary = () => {
+        const named = state.draftProjectActivities.filter((a) => String(a.name || '').trim());
+        const totDays = named.reduce((s, a) => s + calcProjectActivityDays(a), 0);
+        if (totalLbl) {
+          totalLbl.textContent = totDays > 0
+            ? `${named.length} กิจกรรม • รวม ${fmtNum(totDays)} วัน`
+            : `${named.length} กิจกรรม`;
+        }
+      };
+      const refreshRowPreview = (idx) => {
+        const act = state.draftProjectActivities[idx];
+        if (!act) return;
+        act.days = calcProjectActivityDays(act);
+        const pv = box.querySelector(`[data-act-preview="${idx}"]`);
+        if (pv) pv.innerHTML = buildProjectActivityPreviewHtml(act);
+        updateSummary();
+      };
+      updateSummary();
+
       box.querySelectorAll('[data-act-name]').forEach((el) => el.addEventListener('input', () => {
-        state.draftProjectActivities[Number(el.dataset.actName)].name = el.value;
+        const idx = Number(el.dataset.actName);
+        state.draftProjectActivities[idx].name = el.value;
+        refreshRowPreview(idx);
       }));
-      box.querySelectorAll('[data-act-days]').forEach((el) => el.addEventListener('input', () => {
-        state.draftProjectActivities[Number(el.dataset.actDays)].days = el.value;
-        updateTotalDays();
+      box.querySelectorAll('[data-act-field]').forEach((el) => el.addEventListener('change', () => {
+        const idx = Number(el.dataset.actIdx);
+        const field = el.dataset.actField;
+        state.draftProjectActivities[idx][field] = el.value;
+        el.style.borderColor = '';
+        refreshRowPreview(idx);
       }));
       box.querySelectorAll('[data-act-del]').forEach((el) => el.addEventListener('click', () => {
         state.draftProjectActivities.splice(Number(el.dataset.actDel), 1);
@@ -4605,8 +4773,8 @@
       document.getElementById('proj-targets').value = proj?.targets || '';
 
       state.draftProjectActivities = Array.isArray(proj?.activities) && proj.activities.length
-        ? structuredClone(proj.activities)
-        : [{ name: '', days: '' }];
+        ? proj.activities.map(normalizeProjectActivity)
+        : [createEmptyProjectActivity()];
       renderDraftProjectActivities();
 
       document.getElementById('proj-target-group').value = proj?.targetGroup || '';
@@ -4617,7 +4785,7 @@
 
       document.getElementById('proj-budget-plan').value = proj?.budgetPlan ?? '';
       document.getElementById('proj-budget-actual').value = proj?.budgetActual ?? 0;
-      document.getElementById('proj-budget-source').value = proj?.budgetSource || '';
+      document.getElementById('proj-budget-source').value = normalizeProjectBudgetSource(proj?.budgetSource || '');
       document.getElementById('proj-status').value = proj?.status || 'ร่างโครงการ';
       document.getElementById('proj-kpi-result').value = proj?.kpiResult || 'รอประเมิน';
 
@@ -4628,7 +4796,8 @@
 
     function printSingleProjectPdf(p) {
       const today = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
-      const totalDays = (p.activities || []).reduce((s, a) => s + Number(a.days || 0), 0);
+      const acts = Array.isArray(p.activities) ? p.activities : [];
+      const totalDays = acts.reduce((s, a) => s + calcProjectActivityDays(a), 0);
       const remain = Number(p.budgetPlan || 0) - Number(p.budgetActual || 0);
       const sheet = document.getElementById('print-sheet');
       sheet.innerHTML = `
@@ -4652,9 +4821,9 @@
               <tr><th style="text-align:left">หลักการและเหตุผล</th><td colspan="3">${escHtml(p.rationale || '-').replace(/\n/g, '<br/>')}</td></tr>
               <tr><th style="text-align:left">วัตถุประสงค์โครงการ</th><td colspan="3">${escHtml(p.objectives || '-').replace(/\n/g, '<br/>')}</td></tr>
               <tr><th style="text-align:left">ตัวชี้วัดและผลผลิต</th><td colspan="3">${escHtml(p.kpiDesc || '-')} ${p.outputs ? '<br/>ผลผลิต: ' + escHtml(p.outputs) : ''}</td></tr>
-              <tr><th style="text-align:left">กิจกรรม (${totalDays} วัน)</th><td colspan="3">${(p.activities && p.activities.length) ? p.activities.map((a, i) => `${i + 1}. ${escHtml(a.name)} (${a.days || 0} วัน)`).join('<br/>') : '-'}</td></tr>
+              <tr><th style="text-align:left">กิจกรรม (${acts.length} กิจกรรม${totalDays > 0 ? ` • ${totalDays} วัน` : ''})</th><td colspan="3">${acts.length ? acts.map((a, i) => { const pr = formatProjectActivityPeriod(a); return `${i + 1}. ${escHtml(a.name)}${pr ? ` (${escHtml(pr)})` : ''}`; }).join('<br/>') : '-'}</td></tr>
               <tr><th style="text-align:left">กลุ่มเป้าหมาย / สถานที่</th><td>${escHtml(p.targetGroup || '-')} (${p.participantsPlan || 0} คน) • ${escHtml(p.location || '-')}</td><th style="text-align:left">ระยะเวลา</th><td>${escHtml(fmtThaiDate(p.startDate))} – ${escHtml(fmtThaiDate(p.endDate))}</td></tr>
-              <tr><th style="text-align:left">งบประมาณแผน / ใช้จริง / คงเหลือ</th><td>${fmtBaht(p.budgetPlan || 0)} / ${fmtBaht(p.budgetActual || 0)} / ${fmtBaht(remain)} (${escHtml(p.budgetSource || '-')})</td><th style="text-align:left">สถานะ / ตัวชี้วัด</th><td>${escHtml(p.status || '-')} • ผลตัวชี้วัด: ${escHtml(p.kpiResult || 'รอประเมิน')}</td></tr>
+              <tr><th style="text-align:left">งบประมาณแผน / ใช้จริง / คงเหลือ</th><td>${fmtBaht(p.budgetPlan || 0)} / ${fmtBaht(p.budgetActual || 0)} / ${fmtBaht(remain)} (${escHtml(normalizeProjectBudgetSource(p.budgetSource) || '-')})</td><th style="text-align:left">สถานะ / ตัวชี้วัด</th><td>${escHtml(p.status || '-')} • ผลตัวชี้วัด: ${escHtml(p.kpiResult || 'รอประเมิน')}</td></tr>
             </tbody>
           </table>
         </div>
@@ -4675,16 +4844,16 @@
         p.projectCode || '', p.projectName || '', p.fiscalYear || '', p.academicYear || '', p.department || '', p.ownerName || '', p.ownerEmail || '',
         (p.strategies || []).join(' | '), p.facultyPlan || '', p.eduStandard || '', p.projectType || '',
         p.rationale || '', p.objectives || '', p.kpiDesc || '', p.outputs || '', p.targets || '',
-        (p.activities || []).map((a) => `${a.name} (${a.days || 0} วัน)`).join('; '),
+        (p.activities || []).map((a) => { const pr = formatProjectActivityPeriod(a); return pr ? `${a.name} (${pr})` : a.name; }).join('; '),
         p.targetGroup || '', Number(p.participantsPlan || 0), p.location || '', p.startDate || '', p.endDate || '',
         Number(p.budgetPlan || 0), Number(p.budgetActual || 0), Number(p.budgetPlan || 0) - Number(p.budgetActual || 0),
-        p.budgetSource || '', p.status || '', p.kpiResult || 'รอประเมิน'
+        normalizeProjectBudgetSource(p.budgetSource) || '', p.status || '', p.kpiResult || 'รอประเมิน'
       ]);
       const blob = generateXlsxBlob([{
         name: 'โครงการหลักสูตรพยม',
         headers,
         rows: dataRows,
-        colWidths: [14, 38, 12, 11, 20, 22, 22, 30, 24, 24, 16, 28, 28, 24, 24, 24, 28, 22, 14, 22, 12, 12, 15, 15, 15, 20, 16, 14]
+        colWidths: [14, 38, 12, 11, 20, 22, 22, 30, 24, 24, 16, 28, 28, 24, 24, 24, 32, 22, 14, 22, 12, 12, 15, 15, 15, 28, 16, 14]
       }]);
       triggerDownload(blob, `โครงการหลักสูตร_พยม_${new Date().toISOString().slice(0, 10)}.xlsx`);
       recordAudit('EXPORT_PROJECTS', 'project', 'xlsx', `ส่งออกข้อมูลโครงการ พย.ม. (${rows.length} โครงการ)`);
@@ -4696,7 +4865,7 @@
         'รหัสโครงการ', 'ชื่อโครงการ', 'ปีงบประมาณ', 'ปีการศึกษา', 'กลุ่มงาน/ฝ่าย', 'ผู้รับผิดชอบ', 'อีเมลผู้รับผิดชอบ',
         'ประเด็นยุทธศาสตร์', 'กลยุทธ์/แผนงานของคณะ', 'มาตรฐานการศึกษา/ตัวชี้วัด', 'ประเภทโครงการ',
         'หลักการและเหตุผล', 'วัตถุประสงค์', 'ตัวชี้วัดโครงการ', 'ผลผลิตโครงการ', 'เป้าหมายเชิงปริมาณและคุณภาพ',
-        'กิจกรรม(ชื่อ:วัน)', 'กลุ่มเป้าหมาย', 'จำนวนผู้เข้าร่วมตามแผน', 'สถานที่ดำเนินงาน', 'วันเริ่มต้น', 'วันสิ้นสุด',
+        'กิจกรรม(ชื่อ:ว/ด/ป-ว/ด/ป หรือ ด/ป-ด/ป)', 'กลุ่มเป้าหมาย', 'จำนวนผู้เข้าร่วมตามแผน', 'สถานที่ดำเนินงาน', 'วันเริ่มต้น', 'วันสิ้นสุด',
         'งบประมาณแผน', 'งบประมาณใช้จริง', 'แหล่งงบประมาณ', 'สถานะ', 'ผลตัวชี้วัด'
       ];
       const sample = [
@@ -4706,8 +4875,8 @@
           'ประเด็นยุทธศาสตร์ที่ 1 การยกระดับการศึกษาด้านสุขภาพปฐมภูมิสู่ความเป็นเลิศ', 'แผนยกระดับสมรรถนะอาจารย์และพี่เลี้ยงแหล่งฝึก',
           'เกณฑ์มาตรฐานหลักสูตรบัณฑิตศึกษา', 'งานยุทธศาสตร์',
           'พัฒนาสมรรถนะพี่เลี้ยงแหล่งฝึกภาคปฏิบัติหลักสูตร พย.ม.', 'พัฒนาศักยภาพและสร้างเครือข่ายแหล่งฝึก', 'ร้อยละ 85 ผ่านเกณฑ์ประเมิน', 'คู่มือและเครือข่ายพี่เลี้ยงแหล่งฝึก', 'ผู้เข้าร่วม 50 คน ความพึงพอใจ >= 4.20',
-          'ประชุมเตรียมงาน:1; สัมมนาเชิงปฏิบัติการ:2', 'อาจารย์และพี่เลี้ยงแหล่งฝึก', 50, 'วพบ.กรุงเทพ', '2026-11-15', '2026-11-17',
-          400000, 0, 'เงินบำรุงการศึกษา พย.ม.', 'ร่างโครงการ', 'รอประเมิน'
+          'ประชุมเตรียมงาน:10/2569-10/2569; สัมมนาเชิงปฏิบัติการ:15/11/2569-17/11/2569', 'อาจารย์และพี่เลี้ยงแหล่งฝึก', 50, 'วพบ.กรุงเทพ', '2026-11-15', '2026-11-17',
+          400000, 0, 'เงินรายได้ของสถาบันพระบรมราชชนก', 'ร่างโครงการ', 'รอประเมิน'
         ],
         [
           'PJ2569-002', 'โครงการพัฒนาข้อเสนอวิทยานิพนธ์และเผยแพร่ผลงานวิจัยระดับชาติ/นานาชาติ นักศึกษา พย.ม.',
@@ -4715,12 +4884,12 @@
           'ประเด็นยุทธศาสตร์ที่ 2 ยกระดับการวิจัยและสร้างนวัตกรรมด้านสุขภาพปฐมภูมิสู่ความเป็นเลิศ', 'แผนส่งเสริมการวิจัยและนวัตกรรมทางการพยาบาล',
           'เกณฑ์มาตรฐานการตีพิมพ์ผลงานบัณฑิตศึกษา', 'งานยุทธศาสตร์',
           'สนับสนุนให้นักศึกษา พย.ม. พัฒนาข้อเสนอวิทยานิพนธ์และตีพิมพ์ผลงานได้ตามแผน', 'เพิ่มอัตราการตีพิมพ์และสำเร็จการศึกษาตามเวลา', 'ร้อยละ 80 ตีพิมพ์ในฐาน TCI/Scopus', 'บทความวิจัยพร้อมส่งตีพิมพ์ 25 เรื่อง', 'นักศึกษา พย.ม. 30 คน',
-          'อบรมการเขียนบทความวิจัย:2; คลินิกให้คำปรึกษาสถิติ:1', 'นักศึกษาและอาจารย์ที่ปรึกษา พย.ม.', 30, 'ห้องประชุม 2 วพบ.กรุงเทพ', '2026-07-10', '2026-07-12',
+          'อบรมการเขียนบทความวิจัย:10/07/2569-11/07/2569; คลินิกให้คำปรึกษาสถิติ:07/2569-08/2569', 'นักศึกษาและอาจารย์ที่ปรึกษา พย.ม.', 30, 'ห้องประชุม 2 วพบ.กรุงเทพ', '2026-07-10', '2026-07-12',
           120000, 95000, 'เงินบำรุงการศึกษา พย.ม.', 'ดำเนินการเสร็จสิ้น', 'ผ่าน'
         ]
       ];
       if (format === 'xlsx') {
-        triggerDownload(generateXlsxBlob([{ name: 'โครงการหลักสูตรพยม', headers, rows: sample, colWidths: [14, 38, 12, 11, 20, 22, 22, 30, 24, 22, 16, 28, 24, 22, 22, 24, 26, 22, 14, 20, 12, 12, 14, 14, 20, 16, 12] }]), 'template_โครงการหลักสูตร_พยม.xlsx');
+        triggerDownload(generateXlsxBlob([{ name: 'โครงการหลักสูตรพยม', headers, rows: sample, colWidths: [14, 38, 12, 11, 20, 22, 22, 30, 24, 22, 16, 28, 24, 22, 22, 24, 32, 22, 14, 20, 12, 12, 14, 14, 28, 16, 12] }]), 'template_โครงการหลักสูตร_พยม.xlsx');
       } else {
         const csvEsc = (v) => /[",\n\r]/.test(String(v ?? '')) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? '');
         triggerDownload(new Blob(['\uFEFF' + [headers, ...sample].map((r) => r.map(csvEsc).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8;' }), 'template_โครงการหลักสูตร_พยม.csv');
@@ -4728,19 +4897,43 @@
       showToast(`ดาวน์โหลดเทมเพลตโครงการ (.${format}) เรียบร้อยแล้ว`);
     }
 
+    function parsePartialThaiDateToken(tok) {
+      const s = String(tok || '').trim();
+      const m3 = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (m3) return { day: String(Number(m3[1])), month: String(Number(m3[2])), year: m3[3] };
+      const m2 = s.match(/^(\d{1,2})[\/\-](\d{4})$/);
+      if (m2) return { day: '', month: String(Number(m2[1])), year: m2[2] };
+      return null;
+    }
+
     function parseProjectActivitiesText(txt) {
       const s = String(txt || '').trim();
       if (!s) return [];
       try {
         const parsed = JSON.parse(s);
-        if (Array.isArray(parsed)) return parsed.map((a) => ({ name: String(a.name || ''), days: Number(a.days || 0) })).filter((a) => a.name);
+        if (Array.isArray(parsed)) return parsed.map(normalizeProjectActivity).filter((a) => a.name);
       } catch (_) {}
       return s.split(/[;\n]+/).map((part) => {
         const clean = part.trim();
         if (!clean) return null;
+        // Format: ชื่อกิจกรรม:ว/ด/ป-ว/ด/ป or ชื่อกิจกรรม:ด/ป-ด/ป
+        const mr = clean.match(/^(.+?):\s*([0-9\/]+)\s*[-–]\s*([0-9\/]+)$/);
+        if (mr) {
+          const st = parsePartialThaiDateToken(mr[2]);
+          const en = parsePartialThaiDateToken(mr[3]);
+          if (st && en) {
+            const act = normalizeProjectActivity({
+              name: mr[1].trim(),
+              startDay: st.day, startMonth: st.month, startYear: st.year,
+              endDay: en.day, endMonth: en.month, endYear: en.year
+            });
+            act.days = calcProjectActivityDays(act);
+            return act;
+          }
+        }
         const m = clean.match(/^(.+?)[:(]\s*([0-9.]+)\s*(?:วัน)?\)?$/);
-        if (m) return { name: m[1].trim(), days: Number(m[2]) || 0 };
-        return { name: clean, days: 1 };
+        if (m) return normalizeProjectActivity({ name: m[1].trim(), days: Number(m[2]) || 0 });
+        return normalizeProjectActivity({ name: clean, days: 0 });
       }).filter(Boolean);
     }
 
@@ -4822,7 +5015,7 @@
           endDate: get(iEnd, ''),
           budgetPlan: parseFloat(get(iPlanB, '0').replace(/,/g, '')) || 0,
           budgetActual: parseFloat(get(iActB, '0').replace(/,/g, '')) || 0,
-          budgetSource: get(iSrc, 'เงินบำรุงการศึกษา พย.ม.'),
+          budgetSource: normalizeProjectBudgetSource(get(iSrc, 'เงินบำรุงการศึกษา พย.ม.')),
           status,
           kpiResult,
           updatedAt: new Date().toISOString()
@@ -6735,7 +6928,7 @@
       document.getElementById('btn-close-project')?.addEventListener('click', requestCloseProjectModal);
       document.getElementById('btn-cancel-project')?.addEventListener('click', requestCloseProjectModal);
       document.getElementById('btn-add-proj-activity')?.addEventListener('click', () => {
-        state.draftProjectActivities.push({ name: '', days: '' });
+        state.draftProjectActivities.push(createEmptyProjectActivity());
         renderDraftProjectActivities();
       });
       document.getElementById('form-project')?.addEventListener('submit', (e) => {
@@ -6747,9 +6940,37 @@
         if (!name) { showToast('กรุณาระบุชื่อโครงการ', 'warning'); return; }
         const strategies = Array.from(document.querySelectorAll('input[name="proj-strategy"]:checked')).map((cb) => cb.value);
         const pTypeEl = document.querySelector('input[name="proj-type"]:checked');
-        const activities = state.draftProjectActivities
-          .map((a) => ({ name: String(a.name || '').trim(), days: Number(a.days || 0) }))
-          .filter((a) => a.name);
+
+        const activities = [];
+        for (let i = 0; i < state.draftProjectActivities.length; i++) {
+          const a = normalizeProjectActivity(state.draftProjectActivities[i]);
+          const actName = a.name.trim();
+          const hasAnyDate = Boolean(a.startDay || a.startMonth || a.startYear || a.endDay || a.endMonth || a.endYear);
+          if (!actName && !hasAnyDate) continue;
+          if (!actName) {
+            showToast(`กิจกรรมที่ ${i + 1}: กรุณาระบุชื่อกิจกรรม`, 'warning');
+            const nameEl = document.querySelector(`[data-act-name="${i}"]`);
+            if (nameEl) { nameEl.style.borderColor = 'var(--error)'; nameEl.focus(); }
+            return;
+          }
+          const chk = validateProjectActivity(a);
+          if (!chk.ok) {
+            showToast(`กิจกรรมที่ ${i + 1}: ${chk.error}`, 'warning');
+            const errEl = document.querySelector(`[data-act-idx="${i}"][data-act-field="${chk.missingField}"]`);
+            if (errEl) { errEl.style.borderColor = 'var(--error)'; errEl.focus(); }
+            return;
+          }
+          activities.push({
+            name: actName,
+            startDay: a.startDay,
+            startMonth: a.startMonth,
+            startYear: a.startYear,
+            endDay: a.endDay,
+            endMonth: a.endMonth,
+            endYear: a.endYear,
+            days: calcProjectActivityDays(a)
+          });
+        }
 
         const rec = {
           id: id || ('prj_' + Date.now()),
@@ -6777,7 +6998,7 @@
           endDate: document.getElementById('proj-end-date').value,
           budgetPlan: Number(document.getElementById('proj-budget-plan').value || 0),
           budgetActual: Number(document.getElementById('proj-budget-actual').value || 0),
-          budgetSource: document.getElementById('proj-budget-source').value,
+          budgetSource: normalizeProjectBudgetSource(document.getElementById('proj-budget-source').value),
           status: document.getElementById('proj-status').value,
           kpiResult: document.getElementById('proj-kpi-result').value,
           updatedAt: new Date().toISOString()
