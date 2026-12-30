@@ -305,7 +305,14 @@
       padding: 16px;
       z-index: 50;
     }
-    .modal-backdrop.hidden { display: none !important; }
+    .modal-backdrop.hidden, #app-shell.hidden, #login-landing-screen.hidden { display: none !important; }
+    .login-landing-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
     .modal-box {
       background-color: var(--card);
       color: var(--foreground);
@@ -390,8 +397,81 @@
   <!-- Mobile Sidebar Backdrop -->
   <div id="sidebar-backdrop" class="sidebar-backdrop hidden no-print"></div>
 
-  <!-- Main App Layout with Left Sidebar -->
-  <div id="app-shell" class="no-print app-layout">
+  <!-- Full-Page Login Landing Screen (First Page before Sign-In) -->
+  <section id="login-landing-screen" class="login-landing-screen no-print" aria-label="หน้าเข้าสู่ระบบ">
+    <div class="panel w-full max-w-md p-6 sm:p-7 space-y-5 shadow-xl">
+      <!-- Brand Header -->
+      <div class="text-center space-y-2.5">
+        <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center shadow-sm" style="background:var(--primary);color:var(--primary-foreground);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="badge badge-primary">หลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.)</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight mt-2 leading-snug">ระบบรายงานค่าตอบแทนการสอน</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">กรุณาเข้าสู่ระบบด้วยบัญชี Google / Gmail เพื่อเข้าใช้งานตามสิทธิ์ของคุณ</p>
+        </div>
+      </div>
+
+      <!-- Primary Google / Gmail Sign-In Button -->
+      <div class="space-y-2.5">
+        <button id="btn-landing-google-signin" type="button" class="btn-google w-full py-3 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2.5 cursor-pointer shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.615 24 12.255 24z"/>
+            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.64 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>เข้าสู่ระบบด้วย Google (Gmail)</span>
+        </button>
+        <div id="landing-oauth-hint" class="text-xs text-[var(--muted-foreground)] text-center leading-relaxed"></div>
+      </div>
+
+      <!-- Offline / Demo Role Sign-In (collapsed on live OAuth, open in chat preview) -->
+      <details id="landing-demo-details" class="pt-3 border-t border-[var(--card-border)]">
+        <summary class="text-xs text-[var(--muted-foreground)] cursor-pointer select-none py-1 text-center hover:text-[var(--foreground)]">
+          ตัวเลือกทดลองเข้าสู่ระบบด้วยอีเมล / ทดสอบบทบาท (โหมดออฟไลน์)
+        </summary>
+        <div class="space-y-3 pt-3">
+          <form id="form-landing-demo-login" class="space-y-2.5">
+            <div>
+              <label for="landing-demo-email" class="block text-xs font-medium mb-1">อีเมล Google / Gmail *</label>
+              <input id="landing-demo-email" type="email" required placeholder="yourname@bcn.ac.th หรือ @gmail.com" class="input-ctrl w-full" />
+            </div>
+            <div>
+              <label for="landing-demo-name" class="block text-xs font-medium mb-1">ชื่อ-สกุลที่แสดง (ไม่บังคับ)</label>
+              <input id="landing-demo-name" type="text" placeholder="ดึงจากทะเบียนอาจารย์อัตโนมัติหากอีเมลตรงกัน" class="input-ctrl w-full" />
+            </div>
+            <div id="landing-demo-role-preview" class="panel-soft px-3 py-2 text-xs text-[var(--muted-foreground)]">
+              กรอกอีเมลเพื่อตรวจสอบสิทธิ์บทบาทอัตโนมัติ (RBAC + PDPA)
+            </div>
+            <button type="submit" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer">เข้าสู่ระบบด้วยอีเมลนี้</button>
+          </form>
+
+          <div class="pt-2 border-t border-[var(--card-border)] space-y-1.5">
+            <div class="text-xs text-[var(--muted-foreground)]">เข้าสู่ระบบด่วนเพื่อทดสอบบทบาท (1 คลิก):</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="btn-primary px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer btn-quick-gmail" data-email="watcharaphon.c@bcn.ac.th" data-name="Super Admin (Watcharaphon)">Super Admin</button>
+              <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="wipada.s@nursing.ac.th" data-name="รศ.ดร. วิภาดา ศิริเจริญ">ประธานหลักสูตร</button>
+              <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="staff.mns@gmail.com" data-name="เจ้าหน้าที่หลักสูตร พย.ม.">เจ้าหน้าที่</button>
+              <button type="button" class="btn-secondary px-2.5 py-1 rounded-lg text-xs cursor-pointer btn-quick-gmail" data-email="attapol.k@nursing.ac.th" data-name="ผศ. อรรถพล เกียรติไพบูลย์">อาจารย์ (PDPA)</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Security & DB Footer -->
+      <div class="pt-3 border-t border-[var(--card-border)] text-center space-y-1">
+        <div class="text-[11px] text-[var(--muted-foreground)]">🔒 ระบบควบคุมสิทธิ์ตามบทบาท (RBAC) และมาตรฐาน PDPA</div>
+        <div class="text-[11px] text-[var(--muted-foreground)]">เชื่อมต่อฐานข้อมูลกลาง Google Sheets • คณะพยาบาลศาสตร์</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main App Layout with Left Sidebar (Hidden until signed in) -->
+  <div id="app-shell" class="no-print app-layout hidden">
 
     <!-- Left Sidebar -->
     <aside id="app-sidebar" aria-label="เมนูหลักด้านซ้าย" class="app-sidebar flex flex-col justify-between p-3 gap-4">
@@ -1859,7 +1939,7 @@
       webhookUrl: '',
       gmailAuth: {
         googleClientId: DEFAULT_GOOGLE_CLIENT_ID,
-        requireLogin: false,
+        requireLogin: true,
         allowedDomains: '',
         superAdminEmails: PRIMARY_SUPER_ADMIN_EMAIL,
         approverEmails: 'wipada.s@nursing.ac.th',
@@ -2148,9 +2228,9 @@
       return { allowed: true, role: 'staff', lecturer: null, reason: 'บัญชี Gmail ทั่วไป (ได้รับสิทธิ์เจ้าหน้าที่หลักสูตรในโหมด Local)' };
     }
 
-    function updateGmailRolePreview() {
-      const box = document.getElementById('gmail-demo-role-preview');
-      const inp = document.getElementById('gmail-demo-email');
+    function updateGmailRolePreview(emailInputId = 'gmail-demo-email', previewBoxId = 'gmail-demo-role-preview') {
+      const box = document.getElementById(previewBoxId);
+      const inp = document.getElementById(emailInputId);
       if (!box || !inp) return;
       const em = inp.value.trim();
       if (!em || !em.includes('@')) {
@@ -2162,6 +2242,33 @@
         box.innerHTML = `<span class="text-[var(--error)] font-semibold">ไม่อนุญาต:</span> ${escHtml(res.reason)}`;
       } else {
         box.innerHTML = `<span class="font-semibold text-[var(--primary)]">สิทธิ์ที่ตรวจพบ: ${escHtml(ROLE_LABELS[res.role])}</span> — ${escHtml(res.reason)}`;
+      }
+    }
+
+    function syncLoginLandingUI() {
+      const landing = document.getElementById('login-landing-screen');
+      const appShell = document.getElementById('app-shell');
+      const isSignedIn = Boolean(state.authUser && state.authUser.email);
+      if (landing) landing.classList.toggle('hidden', isSignedIn);
+      if (appShell) appShell.classList.toggle('hidden', !isSignedIn);
+
+      if (!isSignedIn) {
+        const hasFirebase = Boolean(state.cloudConfig?.apiKey && state.cloudConfig?.projectId);
+        const hasClientId = Boolean(state.settings.gmailAuth?.googleClientId);
+        const isLiveOAuthReady = Boolean(window.__mnsIsStandaloneEnv && (hasFirebase || hasClientId));
+        const hint = document.getElementById('landing-oauth-hint');
+        const details = document.getElementById('landing-demo-details');
+        if (details) details.open = !isLiveOAuthReady;
+        if (hint) {
+          if (hasFirebase && window.__mnsIsStandaloneEnv) {
+            hint.innerHTML = `<span class="text-[var(--success)] font-medium">● พร้อมเข้าสู่ระบบผ่าน Google / Firebase Auth (${escHtml(state.cloudConfig.projectId)})</span>`;
+          } else if (hasClientId && window.__mnsIsStandaloneEnv) {
+            hint.innerHTML = '<span class="text-[var(--success)] font-medium">● เชื่อมต่อ Google OAuth พร้อมใช้งานแล้ว — กดปุ่มด้านบนเพื่อเลือกบัญชี Gmail</span>';
+          } else {
+            hint.textContent = 'โหมดพรีวิวในแชท: เลือกเข้าสู่ระบบด่วนหรือกรอกอีเมลด้านล่างได้ทันที (บนเว็บจริงรองรับล็อกอิน Google OAuth อัตโนมัติ)';
+          }
+        }
+        updateGmailRolePreview('landing-demo-email', 'landing-demo-role-preview');
       }
     }
 
@@ -2192,10 +2299,16 @@
       if (role === 'lecturer' && resolved.lecturer) {
         state.session.selfLecturerName = fullLecturer(resolved.lecturer);
       }
+      state.activeTab = 'dashboard';
       saveKey(STORAGE_KEYS.auth, state.authUser);
       recordAudit('LOGIN_GMAIL', 'auth', em, `เข้าสู่ระบบด้วย Gmail (${state.authUser.provider.toUpperCase()}): ${displayName} <${em}> สิทธิ์ ${ROLE_LABELS[role]}`);
       document.getElementById('modal-gmail-login')?.classList.add('hidden');
+      syncLoginLandingUI();
       renderApp();
+      if (getActiveSheetsConfig()) {
+        pullFromGoogleSheets({ silent: true, autoInitIfEmpty: true });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast(`ยินดีต้อนรับ ${displayName} (${ROLE_LABELS[role]})`);
       return true;
     }
@@ -2211,12 +2324,12 @@
         try { await window.__mnsGmailSignOut(state); } catch (_) {}
       }
       document.getElementById('auth-user-dropdown')?.classList.add('hidden');
+      document.getElementById('modal-gmail-login')?.classList.add('hidden');
       state.session.role = 'staff';
+      syncLoginLandingUI();
       renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       showToast('ออกจากระบบบัญชี Gmail เรียบร้อยแล้ว');
-      if (state.settings.gmailAuth?.requireLogin) {
-        openGmailLoginModal(true);
-      }
     }
 
     function openGmailLoginModal(locked) {
@@ -2262,6 +2375,7 @@
     }
 
     function syncAuthUI() {
+      syncLoginLandingUI();
       const user = state.authUser;
       const loginBtn = document.getElementById('btn-open-gmail-login');
       const userWrap = document.getElementById('auth-user-wrap');
@@ -5530,10 +5644,9 @@
         openGmailLoginModal(!canCloseGmailModal());
         showToast('บันทึก Google Client ID แล้ว — กด "ดำเนินการต่อด้วย Google (Gmail)" ได้เลย');
       });
-      document.getElementById('btn-gmail-oauth-signin')?.addEventListener('click', async () => {
+      async function triggerGoogleOAuthSignIn(btnEl, fallbackFocusId) {
         if (typeof window.__mnsGmailSignIn === 'function') {
-          const btn = document.getElementById('btn-gmail-oauth-signin');
-          btn.disabled = true;
+          if (btnEl) btnEl.disabled = true;
           try {
             const res = await window.__mnsGmailSignIn(state);
             if (res && res.email) {
@@ -5545,14 +5658,25 @@
           } catch (err) {
             showToast('เข้าสู่ระบบด้วย Google ไม่สำเร็จ: ' + (err?.message || err), 'error');
           } finally {
-            btn.disabled = false;
+            if (btnEl) btnEl.disabled = false;
           }
         } else {
-          document.getElementById('gmail-demo-email')?.focus();
-          showToast('ในหน้าพรีวิวนี้ใช้แบบฟอร์ม Gmail ด้านล่างได้เลย (บน GitHub Pages จะเปิดหน้าต่าง Google OAuth จริง)', 'warning');
+          const det = document.getElementById('landing-demo-details');
+          if (det) det.open = true;
+          document.getElementById(fallbackFocusId)?.focus();
+          showToast('ในหน้าพรีวิวนี้ใช้แบบฟอร์ม Gmail หรือปุ่มล็อกอินด่วนด้านล่างได้เลย (บนเว็บจริงจะเปิดหน้าต่าง Google OAuth)', 'warning');
         }
+      }
+      document.getElementById('btn-gmail-oauth-signin')?.addEventListener('click', (e) => triggerGoogleOAuthSignIn(e.currentTarget, 'gmail-demo-email'));
+      document.getElementById('btn-landing-google-signin')?.addEventListener('click', (e) => triggerGoogleOAuthSignIn(e.currentTarget, 'landing-demo-email'));
+      document.getElementById('gmail-demo-email')?.addEventListener('input', () => updateGmailRolePreview('gmail-demo-email', 'gmail-demo-role-preview'));
+      document.getElementById('landing-demo-email')?.addEventListener('input', () => updateGmailRolePreview('landing-demo-email', 'landing-demo-role-preview'));
+      document.getElementById('form-landing-demo-login')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('landing-demo-email').value.trim();
+        const displayName = document.getElementById('landing-demo-name').value.trim();
+        completeGmailLogin({ email, displayName, provider: 'demo' });
       });
-      document.getElementById('gmail-demo-email')?.addEventListener('input', updateGmailRolePreview);
       document.getElementById('form-gmail-demo-login')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const email = document.getElementById('gmail-demo-email').value.trim();
@@ -5631,11 +5755,9 @@
     if (typeof window.__mnsInitAuth === 'function') {
       window.__mnsInitAuth(state, completeGmailLogin, () => renderApp());
     }
-    if (getActiveSheetsConfig()) {
+    syncLoginLandingUI();
+    if (state.authUser && getActiveSheetsConfig()) {
       pullFromGoogleSheets({ silent: true, autoInitIfEmpty: true });
-    }
-    if (state.settings.gmailAuth?.requireLogin && !state.authUser) {
-      openGmailLoginModal(true);
     }
   })();
   </script>
