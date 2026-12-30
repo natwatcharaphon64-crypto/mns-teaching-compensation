@@ -1154,7 +1154,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label for="entry-qty" class="block text-xs text-[var(--muted-foreground)] mb-1">จำนวน</label>
-              <input id="entry-qty" type="number" min="0" step="0.5" value="15" class="input-ctrl w-full tabular-nums" />
+              <input id="entry-qty" type="number" min="0" step="0.5" value="1" class="input-ctrl w-full tabular-nums" />
             </div>
             <div>
               <label for="entry-unit" class="block text-xs text-[var(--muted-foreground)] mb-1">หน่วยนับ</label>
@@ -5684,16 +5684,6 @@
           const name = rest.join('||');
           codeInput.value = code;
           nameInput.value = name;
-          if (autoUpdateHours) {
-            const c = state.courses.find((x) => x.courseCode === code && x.courseName === name);
-            const hasTimeRange = Boolean(computeHoursFromTimeRange(
-              document.getElementById('entry-time-start')?.value,
-              document.getElementById('entry-time-end')?.value
-            ));
-            if (c && c.defaultHours > 0 && document.getElementById('entry-unit').value === 'ชั่วโมง' && !hasTimeRange) {
-              document.getElementById('entry-qty').value = c.defaultHours;
-            }
-          }
         } else {
           codeInput.value = '';
           nameInput.value = '';
@@ -5826,7 +5816,7 @@
         state.draftAttachments = structuredClone(entry.attachments || []);
       } else {
         const sug = getSuggestedRateAndUnit();
-        document.getElementById('entry-qty').value = cat === 'teaching' ? 45 : 1;
+        document.getElementById('entry-qty').value = 1;
         document.getElementById('entry-unit').value = sug.unit;
         document.getElementById('entry-rate').value = sug.rate;
         document.getElementById('entry-direct-amount').value = '';
