@@ -42,7 +42,7 @@
 4. กด **การทำให้ใช้งานได้ (Deploy)** แล้วคัดลอก **URL ของเว็บแอป** (จะขึ้นต้นด้วย `https://script.google.com/macros/s/...` และลงท้ายด้วย `/exec`)
 
 ### ขั้นตอนที่ 5: เชื่อมต่อจากหน้าเว็บแอป
-1. เปิดหน้าเว็บ [ระบบรายงานค่าตอบแทนการสอน พย.ม.](https://natwatcharaphon64-crypto.github.io/mns-teaching-compensation/)
+1. เปิดหน้าเว็บ [ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.)](https://natwatcharaphon64-crypto.github.io/mns-teaching-compensation/)
 2. กดเมนูด้านซ้าย **สำรองข้อมูล / Cloud & PDPA**
 3. ในหัวข้อ **เชื่อมต่อฐานข้อมูลกลาง Google Sheets + Apps Script**:
    - วาง **Apps Script Web App URL (`.../exec`)**

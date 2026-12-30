@@ -1,6 +1,6 @@
 # คู่มือตั้งค่าล็อกอินผ่าน Gmail (Google OAuth 2.0 / Firebase Auth) และ LINE Webhook
 
-ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต รองรับการล็อกอินผ่าน **บัญชี Gmail / Google Account** ได้ 2 วิธีบน GitHub Pages (https://natwatcharaphon64-crypto.github.io/mns-teaching-compensation/):
+ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต รองรับการล็อกอินผ่าน **บัญชี Gmail / Google Account** ได้ 2 วิธีบน GitHub Pages (https://natwatcharaphon64-crypto.github.io/mns-teaching-compensation/):
 
 - **วิธีที่ 1 (เร็วที่สุด — ไม่ต้องตั้งค่าฐานข้อมูล)**: ใส่เฉพาะ **Google OAuth 2.0 Web Client ID**
 - **วิธีที่ 2 (ใช้งานร่วมกันหลายเครื่องแบบเรียลไทม์)**: เชื่อมต่อ **Firebase Auth + Cloud Firestore** พร้อม Security Rules ระดับ PDPA

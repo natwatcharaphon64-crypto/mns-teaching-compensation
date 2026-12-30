@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต</title>
-  <meta name="description" content="ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.) รองรับล็อกอินด้วย Gmail / Google Sign-In, Super Admin, 10 ประเภทอาจารย์, 21 รายวิชาจริง, คิวอนุมัติ และ PDPA" />
+  <title>ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต</title>
+  <meta name="description" content="ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.) รองรับล็อกอินด้วย Gmail / Google Sign-In, Super Admin, 10 ประเภทอาจารย์, 21 รายวิชาจริง, คิวอนุมัติ และ PDPA" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M16 7L5 12.5 16 18l11-5.5L16 7zm-7 8.5V21c0 2 3.1 4 7 4s7-2 7-4v-5.5l-7 3.5-7-3.5z' fill='white'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -409,8 +409,8 @@
           </svg>
         </div>
         <div>
-          <span class="badge badge-primary">หลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.)</span>
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight mt-2 leading-snug">ระบบรายงานค่าตอบแทนการสอน</h1>
+          <span class="badge badge-primary">พย.ม. • คณะพยาบาลศาสตร์</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight mt-2 leading-snug">ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต</h1>
           <p class="text-xs text-[var(--muted-foreground)] mt-1">กรุณาเข้าสู่ระบบด้วยบัญชี Google / Gmail เพื่อเข้าใช้งานตามสิทธิ์ของคุณ</p>
         </div>
       </div>
@@ -486,8 +486,8 @@
               </svg>
             </div>
             <div class="sidebar-text min-w-0">
-              <div class="text-xs font-bold leading-snug">ระบบรายงานค่าตอบแทนการสอน</div>
-              <div id="sidebar-program-label" class="text-[11px] text-[var(--muted-foreground)] leading-snug mt-0.5">หลักสูตรพยาบาลศาสตรมหาบัณฑิต</div>
+              <div class="text-xs font-bold leading-snug">ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต</div>
+              <div id="sidebar-program-label" class="text-[11px] text-[var(--muted-foreground)] leading-snug mt-0.5">รายงานค่าตอบแทนการสอน (พย.ม.)</div>
             </div>
           </div>
           <button id="btn-collapse-sidebar" type="button" title="ย่อ/ขยายแถบเมนู" class="hidden lg:inline-flex btn-ghost w-7 h-7 rounded-lg items-center justify-center shrink-0 cursor-pointer">
@@ -654,7 +654,7 @@
           </button>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <h1 id="app-title" class="text-base sm:text-lg font-bold tracking-tight">ระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต</h1>
+              <h1 id="app-title" class="text-base sm:text-lg font-bold tracking-tight">ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต</h1>
               <span id="program-badge" class="badge badge-primary">พย.ม.</span>
             </div>
             <p id="program-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">
@@ -1469,7 +1469,7 @@
           </div>
           <div>
             <h2 id="modal-gmail-title" class="text-base font-bold">เข้าสู่ระบบด้วย Gmail / Google</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">ระบบรายงานค่าตอบแทนการสอน พย.ม.</p>
+            <p class="text-xs text-[var(--muted-foreground)]">ระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.)</p>
           </div>
         </div>
         <button id="btn-close-gmail-login" type="button" class="btn-ghost w-8 h-8 rounded-lg flex items-center justify-center cursor-pointer">✕</button>
@@ -2790,7 +2790,7 @@
       } catch (_) { state.entries = createSampleEntries(); }
 
       if (state.auditLogs.length === 0) {
-        recordAudit('INIT', 'system', 'boot', 'เริ่มต้นระบบรายงานค่าตอบแทนการสอน หลักสูตรพยาบาลศาสตรมหาบัณฑิต (ระยะที่ 1–4)');
+        recordAudit('INIT', 'system', 'boot', 'เริ่มต้นระบบบริหารจัดการหลักสูตรพยาบาลศาสตรมหาบัณฑิต (ระยะที่ 1–4)');
       }
       saveKey(STORAGE_KEYS.entries, state.entries);
       saveKey(STORAGE_KEYS.lecturers, state.lecturers);
@@ -4040,7 +4040,7 @@
       syncRoleUI();
       syncAuthUI();
       document.getElementById('program-badge').textContent = state.settings.programName;
-      document.getElementById('sidebar-program-label').textContent = (state.settings.programName || 'หลักสูตรพยาบาลศาสตรมหาบัณฑิต').replace(/\s*\(พย\.ม\.\)\s*$/, '');
+      document.getElementById('sidebar-program-label').textContent = 'รายงานค่าตอบแทนการสอน (พย.ม.)';
       const syncPill = document.getElementById('sidebar-sync-pill');
       if (state.sheetsSyncing) {
         syncPill.textContent = 'Syncing...';
