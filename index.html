@@ -485,33 +485,77 @@
     /* Print / Official Thai Government Document Styles */
     .print-only { display: none; }
     @media print {
-      @page { size: A4 landscape; margin: 12mm; }
-      body.print-portrait { }
-      body {
+      @page { size: A4 landscape; margin: 10mm; }
+      html, body {
         background: #ffffff !important;
         color: #111827 !important;
         font-size: 11px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
-      .no-print { display: none !important; }
-      .print-only { display: block !important; }
+      .no-print,
+      .modal-backdrop,
+      .toast,
+      .chart-tooltip,
+      #sidebar-backdrop,
+      #login-landing-screen,
+      #app-shell { display: none !important; }
+      .print-only,
       #print-sheet {
         display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
         background: #ffffff !important;
         color: #111827 !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
-      #print-sheet table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-      #print-sheet th, #print-sheet td { border: 1px solid #9ca3af; padding: 5px 7px; font-size: 10.5px; }
+      #print-sheet table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin-top: 8px !important;
+        table-layout: auto !important;
+        page-break-inside: auto !important;
+      }
+      #print-sheet thead { display: table-header-group !important; }
+      #print-sheet tbody { display: table-row-group !important; }
+      #print-sheet tfoot { display: table-row-group !important; }
+      #print-sheet tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      #print-sheet th, #print-sheet td {
+        border: 1px solid #9ca3af !important;
+        padding: 5px 6px !important;
+        font-size: 10.5px !important;
+        line-height: 1.4 !important;
+        vertical-align: top !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+      }
       #print-sheet th {
-        background: #f3f4f6 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        font-weight: 700;
+        background: #e9f0fa !important;
+        color: #0c2454 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        font-weight: 700 !important;
       }
       #print-sheet tfoot td {
-        background: #f9fafb !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        font-weight: 700;
+        background: #f3f6fb !important;
+        color: #0c2454 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        font-weight: 700 !important;
+      }
+      #print-sheet .print-sign-block {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
     }
   </style>
@@ -4355,7 +4399,7 @@
       });
 
       document.getElementById('btn-queue-memo-pdf')?.addEventListener('click', () => {
-        printOfficialMemoPdf(pendingOnly.length > 0 ? pendingOnly : queue);
+        printOfficialMemoPdf(queue.length > 0 ? queue : filtered);
       });
 
       main.querySelectorAll('.wf-approve').forEach((btn) => btn.addEventListener('click', () => {
@@ -5120,7 +5164,7 @@
           </table>
         </div>
       `;
-      window.print();
+      triggerSafePrint();
     }
 
     function exportProjectsXlsx(list) {
@@ -5340,7 +5384,10 @@
         <section class="panel p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div><h2 class="text-base font-bold">รายการค่าตอบแทนทั้งหมด (Ledger)</h2><p class="text-xs text-[var(--muted-foreground)]">คลิกที่หัวตารางเพื่อเรียงลำดับ หรือคลิกหลักฐานแนบเพื่อตรวจสอบ</p></div>
-            ${!isReadOnly ? '<button id="btn-ledger-add" type="button" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">+ เพิ่มรายการใหม่</button>' : ''}
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-ledger-print-pdf" type="button" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer">พิมพ์ใบสรุป (PDF)</button>
+              ${!isReadOnly ? '<button id="btn-ledger-add" type="button" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">+ เพิ่มรายการใหม่</button>' : ''}
+            </div>
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
@@ -5384,6 +5431,10 @@
         </section>
       `;
 
+      document.getElementById('btn-ledger-print-pdf')?.addEventListener('click', () => {
+        if (!sorted.length) { showToast('ไม่มีรายการสำหรับพิมพ์ PDF', 'warning'); return; }
+        printDetailedEntriesPdf('รายงานสรุปรายการค่าตอบแทนทั้งหมด', document.getElementById('filter-summary-text')?.textContent || 'ทุกรายการ', sorted);
+      });
       document.getElementById('btn-ledger-add')?.addEventListener('click', () => openEntryModal(null));
       main.querySelectorAll('.ledger-sort').forEach((th) => th.addEventListener('click', () => {
         const k = th.dataset.sort;
@@ -6015,22 +6066,71 @@
       document.getElementById('modal-detail').classList.remove('hidden');
     }
 
+    function triggerSafePrint() {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.print();
+        });
+      });
+    }
+
+    function printDetailedEntriesPdf(title, subtitle, items) {
+      const sorted = [...(items || [])].sort((a, b) =>
+        (a.academicYear + a.semester + a.courseCode + (a.activityDate || '') + a.lecturerName)
+          .localeCompare(b.academicYear + b.semester + b.courseCode + (b.activityDate || '') + b.lecturerName, 'th')
+      );
+      const tot = summarizeList(sorted);
+      const fullSub = `${subtitle ? subtitle + ' • ' : ''}จำนวนทั้งหมด ${sorted.length} รายการ`;
+      printOfficialReport(
+        title,
+        fullSub,
+        [
+          { label: 'ที่', align: 'center' },
+          { label: 'ปี/ภาค', align: 'center' },
+          { label: 'รหัสวิชา' },
+          { label: 'รายวิชา / วันเวลาสอน' },
+          { label: 'อาจารย์ / ประเภทอาจารย์' },
+          { label: 'รายละเอียดงาน' },
+          { label: 'การคำนวณ', align: 'right' },
+          { label: 'จำนวนเงิน', align: 'right' },
+          { label: 'สถานะ', align: 'center' }
+        ],
+        sorted.map((e, i) => {
+          const sched = fmtActivitySchedule(e);
+          const courseDesc = [e.courseName, sched ? `(${sched})` : '', e.note ? `หมายเหตุ: ${e.note}` : ''].filter(Boolean).join(' ');
+          return [
+            String(i + 1),
+            `${e.academicYear}/${e.semester}`,
+            e.courseCode,
+            courseDesc,
+            `${fullLecturer(e)} (${e.lecturerType})`,
+            e.subType,
+            e.calcMode === 'direct' ? 'ยอดตรง' : `${fmtNum(e.quantity, e.quantity % 1 ? 1 : 0)} ${e.unit} × ${fmtNum(e.rate)}`,
+            fmtBaht(e.amount),
+            e.status
+          ];
+        }),
+        ['รวมทั้งสิ้น', `${sorted.length} รายการ`, '', '', '', '', '', fmtBaht(tot.gross), ''],
+        tot.gross
+      );
+    }
+
     // Template 1: Official Summary Table PDF (with Thai Baht text)
     function printOfficialReport(title, subtitle, headers, rows, footerRow, grandNetAmount = null) {
       const today = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
       const sheet = document.getElementById('print-sheet');
       sheet.innerHTML = `
         <div style="font-family: 'Sarabun', sans-serif;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #111827;padding-bottom:8px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0c2454;padding-bottom:8px;margin-bottom:10px;">
             <div>
-              <div style="font-size:15px;font-weight:700;">${escHtml(state.settings.programName)}</div>
+              <div style="font-size:15px;font-weight:700;color:#0c2454;">${escHtml(state.settings.programName)}</div>
               <div style="font-size:12px;color:#374151;">${escHtml(state.settings.facultyName)}</div>
               <div style="font-size:14px;font-weight:700;margin-top:6px;">${escHtml(title)}</div>
               <div style="font-size:11px;color:#4b5563;">${escHtml(subtitle)}</div>
             </div>
             <div style="text-align:right;font-size:11px;color:#374151;">
               <div>วันที่พิมพ์รายงาน: ${escHtml(today)}</div>
-              <div>เอกสารสรุปเพื่อเสนอพิจารณาเบิกจ่าย</div>
+              <div>เอกสารสรุปเพื่อเสนอพิจารณาเบิกจ่าย (${rows.length} รายการ)</div>
             </div>
           </div>
           <table>
@@ -6039,14 +6139,14 @@
             ${footerRow ? `<tfoot><tr>${footerRow.map((c, i) => `<td style="text-align:${headers[i]?.align || 'left'}">${escHtml(c)}</td>`).join('')}</tr></tfoot>` : ''}
           </table>
           ${grandNetAmount !== null ? `<div style="margin-top:8px;font-size:12px;font-weight:700;text-align:right;">ยอดเงินรวม (ตัวอักษร): (${escHtml(bahtText(grandNetAmount))})</div>` : ''}
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;text-align:center;font-size:11px;">
+          <div class="print-sign-block" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;text-align:center;font-size:11px;">
             <div><div style="margin-bottom:26px;">ลงชื่อ ......................................................</div><div>(......................................................)</div><div style="margin-top:3px;font-weight:600;">เจ้าหน้าที่หลักสูตร / ผู้จัดทำรายงาน</div><div>วันที่ ........ / ................ / ............</div></div>
             <div><div style="margin-bottom:26px;">ลงชื่อ ......................................................</div><div>(......................................................)</div><div style="margin-top:3px;font-weight:600;">ประธานกรรมการบริหารหลักสูตร</div><div>วันที่ ........ / ................ / ............</div></div>
             <div><div style="margin-bottom:26px;">ลงชื่อ ......................................................</div><div>(......................................................)</div><div style="margin-top:3px;font-weight:600;">คณบดี / ผู้อนุมัติเบิกจ่าย</div><div>วันที่ ........ / ................ / ............</div></div>
           </div>
         </div>
       `;
-      window.print();
+      triggerSafePrint();
     }
 
     // Template 2: Official Thai Government Memo PDF (บันทึกข้อความขออนุมัติเบิกจ่าย)
@@ -6059,8 +6159,8 @@
       const sheet = document.getElementById('print-sheet');
       sheet.innerHTML = `
         <div style="font-family:'Sarabun', sans-serif; line-height:1.65; color:#111827;">
-          <div style="text-align:center;font-size:18px;font-weight:700;margin-bottom:10px;">บันทึกข้อความ</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;border-bottom:1.5px solid #111827;padding-bottom:8px;margin-bottom:12px;">
+          <div style="text-align:center;font-size:18px;font-weight:700;margin-bottom:10px;color:#0c2454;">บันทึกข้อความ</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;border-bottom:1.5px solid #0c2454;padding-bottom:8px;margin-bottom:12px;">
             <div><strong>ส่วนราชการ:</strong> ${escHtml(state.settings.programName)} ${escHtml(state.settings.facultyName)}</div>
             <div><strong>ที่:</strong> ${escHtml(state.settings.docRefPrefix || 'อว ....../')}................</div>
             <div><strong>วันที่:</strong> ${escHtml(today)}</div>
@@ -6077,10 +6177,10 @@
             <tbody>
               ${byLec.map((l, i) => `<tr><td style="text-align:center">${i + 1}</td><td>${escHtml(l.fullName)}</td><td>${escHtml(l.lecturerTypesText)}</td><td style="text-align:right">${l.count}</td><td style="text-align:right">${fmtNum(l.gross, 2)}</td></tr>`).join('')}
             </tbody>
-            <tfoot><tr><td colspan="4">รวมทั้งสิ้น (${escHtml(bahtText(sum.gross))})</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
+            <tfoot><tr><td colspan="3">รวมทั้งสิ้น (${escHtml(bahtText(sum.gross))})</td><td style="text-align:right">${list.length}</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
           </table>
           <p style="font-size:12px;text-indent:36px;margin:12px 0;">จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติเบิกจ่ายต่อไปด้วย จักเป็นพระคุณยิ่ง</p>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px;text-align:center;font-size:11px;">
+          <div class="print-sign-block" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px;text-align:center;font-size:11px;">
             <div><div style="margin-bottom:26px;">ลงชื่อ ............................................</div><div>(............................................)</div><div style="font-weight:600;">เจ้าหน้าที่หลักสูตร / ผู้เสนอ</div></div>
             <div><div style="margin-bottom:26px;">ลงชื่อ ............................................</div><div>(............................................)</div><div style="font-weight:600;">ประธานหลักสูตร พย.ม.</div></div>
             <div><div style="margin-bottom:10px;font-weight:600;">[  ] อนุมัติ &nbsp;&nbsp; [  ] ไม่อนุมัติ</div><div style="margin-bottom:24px;">ลงชื่อ ............................................</div><div>(............................................)</div><div style="font-weight:600;">คณบดี / ผู้อนุมัติ</div></div>
@@ -6088,18 +6188,22 @@
         </div>
       `;
       recordAudit('PRINT_MEMO', 'report', 'memo', `พิมพ์บันทึกข้อความขออนุมัติเบิกจ่าย ${list.length} รายการ (${fmtBaht(sum.gross)})`);
-      window.print();
+      triggerSafePrint();
     }
 
     // Template 3: Individual Receipt Voucher PDF (ใบสำคัญรับเงินรายบุคคล)
     function printReceiptVoucherPdf(lecturerObj, items) {
-      const sum = summarizeList(items);
+      const sorted = [...(items || [])].sort((a, b) =>
+        (a.academicYear + a.semester + a.courseCode + (a.activityDate || ''))
+          .localeCompare(b.academicYear + b.semester + b.courseCode + (b.activityDate || ''), 'th')
+      );
+      const sum = summarizeList(sorted);
       const today = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
       const m = lecturerObj.master || {};
       const sheet = document.getElementById('print-sheet');
       sheet.innerHTML = `
         <div style="font-family:'Sarabun', sans-serif; line-height:1.6; color:#111827;">
-          <div style="text-align:center;font-size:17px;font-weight:700;">ใบสำคัญรับเงิน</div>
+          <div style="text-align:center;font-size:17px;font-weight:700;color:#0c2454;">ใบสำคัญรับเงิน</div>
           <div style="text-align:center;font-size:12px;color:#374151;margin-bottom:12px;">${escHtml(state.settings.programName)} • ${escHtml(state.settings.facultyName)}</div>
           <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px;">
             <div><strong>ข้าพเจ้า:</strong> ${escHtml(lecturerObj.fullName)} (${escHtml(m.affiliation || lecturerObj.lecturerTypesText)})</div>
@@ -6108,22 +6212,22 @@
           <div style="font-size:11.5px;margin-bottom:8px;">
             บัญชีรับโอน: ${escHtml(m.bankName || '-')} ${escHtml(maskSensitive(m.bankAccount, 'bank'))}
           </div>
-          <div style="font-size:12px;margin-bottom:8px;">ได้รับเงินจาก <strong>${escHtml(state.settings.facultyName)}</strong> ดังรายการต่อไปนี้:</div>
+          <div style="font-size:12px;margin-bottom:8px;">ได้รับเงินจาก <strong>${escHtml(state.settings.facultyName)}</strong> รวม ${sorted.length} รายการ ดังรายการต่อไปนี้:</div>
           <table>
-            <thead><tr><th style="text-align:center">ที่</th><th>ปี/ภาค</th><th>รายวิชา / รายละเอียดค่าตอบแทน</th><th>ประเภทอาจารย์</th><th style="text-align:right">การคำนวณ</th><th style="text-align:right">จำนวนเงิน (บาท)</th></tr></thead>
+            <thead><tr><th style="text-align:center">ที่</th><th style="text-align:center">ปี/ภาค</th><th>รายวิชา / รายละเอียดค่าตอบแทน</th><th>ประเภทอาจารย์</th><th style="text-align:right">การคำนวณ</th><th style="text-align:right">จำนวนเงิน (บาท)</th></tr></thead>
             <tbody>
-              ${items.map((e, i) => `<tr><td style="text-align:center">${i + 1}</td><td>${escHtml(e.academicYear)}/${escHtml(e.semester)}</td><td>${escHtml(e.courseCode)} ${escHtml(e.courseName)} (${escHtml(e.subType)})${fmtActivitySchedule(e) ? ` [${escHtml(fmtActivitySchedule(e))}]` : ''}</td><td>${escHtml(e.lecturerType)}</td><td style="text-align:right">${e.calcMode === 'direct' ? 'ยอดตรง' : `${e.quantity} ${e.unit} × ${fmtNum(e.rate)}`}</td><td style="text-align:right">${fmtNum(e.amount, 2)}</td></tr>`).join('')}
+              ${sorted.map((e, i) => `<tr><td style="text-align:center">${i + 1}</td><td style="text-align:center">${escHtml(e.academicYear)}/${escHtml(e.semester)}</td><td>${escHtml(e.courseCode)} ${escHtml(e.courseName)} (${escHtml(e.subType)})${fmtActivitySchedule(e) ? ` [${escHtml(fmtActivitySchedule(e))}]` : ''}${e.note ? ` — ${escHtml(e.note)}` : ''}</td><td>${escHtml(e.lecturerType)}</td><td style="text-align:right">${e.calcMode === 'direct' ? 'ยอดตรง' : `${fmtNum(e.quantity, e.quantity % 1 ? 1 : 0)} ${escHtml(e.unit)} × ${fmtNum(e.rate)}`}</td><td style="text-align:right">${fmtNum(e.amount, 2)}</td></tr>`).join('')}
             </tbody>
-            <tfoot><tr><td colspan="5">รวมเป็นเงินทั้งสิ้น (${escHtml(bahtText(sum.gross))})</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
+            <tfoot><tr><td colspan="5">รวมเป็นเงินทั้งสิ้น ${sorted.length} รายการ (${escHtml(bahtText(sum.gross))})</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
           </table>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px;text-align:center;font-size:12px;">
+          <div class="print-sign-block" style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px;text-align:center;font-size:12px;">
             <div><div style="margin-bottom:28px;">ลงชื่อ ...................................................... ผู้รับเงิน</div><div>(${escHtml(lecturerObj.fullName)})</div><div>วันที่ ........ / ................ / ............</div></div>
             <div><div style="margin-bottom:28px;">ลงชื่อ ...................................................... ผู้จ่ายเงิน</div><div>(......................................................)</div><div>เจ้าหน้าที่การเงิน / หลักสูตร พย.ม.</div></div>
           </div>
         </div>
       `;
-      recordAudit('PRINT_RECEIPT', 'lecturer', lecturerObj.fullName, `พิมพ์ใบสำคัญรับเงิน ${lecturerObj.fullName} จำนวน ${fmtBaht(sum.gross)}`);
-      window.print();
+      recordAudit('PRINT_RECEIPT', 'lecturer', lecturerObj.fullName, `พิมพ์ใบสำคัญรับเงิน ${lecturerObj.fullName} (${sorted.length} รายการ) จำนวน ${fmtBaht(sum.gross)}`);
+      triggerSafePrint();
     }
 
     function getCurrentTabTabularData(filtered) {
@@ -7247,14 +7351,7 @@
       document.getElementById('btn-close-detail').addEventListener('click', () => detailModal.classList.add('hidden'));
       document.getElementById('btn-print-detail-pdf').addEventListener('click', () => {
         const p = state.currentDetailPayload; if (!p) return;
-        const tot = summarizeList(p.items);
-        printOfficialReport(
-          p.title, p.subtitle,
-          [{ label: 'ปี/ภาค' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา' }, { label: 'อาจารย์ / บทบาท' }, { label: 'รายละเอียดงาน' }, { label: 'การคำนวณ', align: 'right' }, { label: 'จำนวนเงิน', align: 'right' }, { label: 'สถานะ' }],
-          p.items.map((e) => [`${e.academicYear}/${e.semester}`, e.courseCode, e.courseName, `${fullLecturer(e)} (${e.lecturerType})`, e.subType, e.calcMode === 'direct' ? 'ยอดตรง' : `${e.quantity} ${e.unit} × ${fmtNum(e.rate)}`, fmtBaht(e.amount), e.status]),
-          ['รวมทั้งสิ้น', `${p.items.length} รายการ`, '', '', '', '', fmtBaht(tot.gross), ''],
-          tot.gross
-        );
+        printDetailedEntriesPdf(p.title, p.subtitle, p.items);
       });
       document.getElementById('btn-print-receipt-pdf').addEventListener('click', () => {
         const p = state.currentDetailPayload;
