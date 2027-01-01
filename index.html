@@ -480,6 +480,61 @@
       max-width: 260px;
     }
 
+    /* On-Screen Pre-Print Summary Review Sheet (WYSIWYG A4 Landscape Preview) */
+    .print-preview-stage {
+      background: #dce5f2;
+      padding: 20px;
+      overflow: auto;
+    }
+    html.dark .print-preview-stage {
+      background: #0d1729;
+    }
+    #print-preview-sheet {
+      background: #ffffff;
+      color: #111827;
+      width: 100%;
+      min-width: 920px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 28px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(12, 36, 84, 0.16);
+      font-size: 11.5px;
+    }
+    #print-preview-sheet table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      table-layout: auto;
+    }
+    #print-preview-sheet table.print-fixed-table {
+      table-layout: fixed;
+    }
+    #print-preview-sheet th,
+    #print-preview-sheet td {
+      border: 1px solid #9ca3af;
+      padding: 6px 7px;
+      font-size: 11px;
+      line-height: 1.44;
+      vertical-align: top;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    #print-preview-sheet .print-nowrap {
+      white-space: nowrap;
+    }
+    #print-preview-sheet th {
+      background: #e9f0fa;
+      color: #0c2454;
+      font-weight: 700;
+    }
+    #print-preview-sheet tfoot td {
+      background: #f3f6fb;
+      color: #0c2454;
+      font-weight: 700;
+    }
+
     /* Print / Official Thai Government Document Styles */
     .print-only { display: none; }
     @media print {
@@ -2089,6 +2144,58 @@
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
         <button id="btn-cancel-proj-import" type="button" class="btn-ghost px-4 py-2 rounded-lg text-xs font-medium cursor-pointer">ปิด</button>
         <button id="btn-confirm-proj-import" type="button" disabled class="btn-primary px-5 py-2 rounded-lg text-xs font-semibold disabled:opacity-40 cursor-pointer">ยืนยันการนำเข้าโครงการ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 10: Pre-Print Summary Review (ตรวจสอบความเรียบร้อยก่อนพิมพ์ใบสรุป) -->
+  <div id="modal-print-preview" class="modal-backdrop hidden no-print" style="z-index:60;" role="dialog" aria-modal="true" aria-labelledby="print-preview-title">
+    <div class="modal-box max-w-[1220px] !max-h-[94vh] !overflow-hidden flex flex-col">
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--border)] bg-[var(--card)] shrink-0">
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:var(--primary);color:var(--primary-foreground);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge badge-primary !text-[11px]">ขั้นตอนที่ 1/2 • ตรวจสอบรายงานสรุป</span>
+              <span class="text-[11px] text-[var(--muted-foreground)]">→ ขั้นตอนที่ 2/2 • หน้าพิมพ์ใบสรุป (PDF)</span>
+            </div>
+            <h2 id="print-preview-title" class="text-sm sm:text-base font-bold mt-1 truncate">ตัวอย่างรายงานสรุปก่อนพิมพ์</h2>
+            <p id="print-preview-meta" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-close-print-preview" type="button" class="btn-ghost px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer">กลับไปแก้ไข / ปิด</button>
+          <button id="btn-confirm-print-now" type="button" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>ไปหน้าพิมพ์ใบสรุป (PDF)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Guidance Strip -->
+      <div class="px-5 py-2 text-xs border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 shrink-0" style="background:color-mix(in srgb, var(--primary) 7%, var(--card)); color:var(--foreground);">
+        <span>กรุณาตรวจสอบความครบถ้วนของรายการ รายชื่ออาจารย์ วันเวลาสอน การคำนวณ และยอดเงินรวมก่อนกดปุ่ม <strong>“ไปหน้าพิมพ์ใบสรุป (PDF)”</strong></span>
+        <span class="badge badge-muted !text-[11px]">รูปแบบกระดาษ: A4 แนวนอน (Landscape)</span>
+      </div>
+
+      <!-- Scrollable A4 Paper Preview -->
+      <div id="print-preview-stage" class="print-preview-stage flex-1">
+        <div id="print-preview-sheet"></div>
+      </div>
+
+      <!-- Sticky Bottom Action Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-[var(--border)] bg-[var(--card)] shrink-0">
+        <span class="text-xs text-[var(--muted-foreground)]">ตรวจสอบเรียบร้อยแล้วกดปุ่มสีน้ำเงินเพื่อเปิดหน้าต่างพิมพ์หรือบันทึกเป็นไฟล์ PDF (กด Esc เพื่อปิด)</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-cancel-print-preview" type="button" class="btn-secondary px-4 py-2 rounded-lg text-xs font-medium cursor-pointer">ปิดหน้าตัวอย่าง</button>
+          <button id="btn-confirm-print-now-footer" type="button" class="btn-primary px-5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>ไปหน้าพิมพ์ใบสรุป (PDF)</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -5284,7 +5391,7 @@
           </table>
         </div>
       `;
-      triggerSafePrint();
+      triggerSafePrint(`เอกสารสรุปข้อมูลโครงการ ${p.projectCode || ''}`.trim(), p.projectName || '');
     }
 
     function exportProjectsXlsx(list) {
@@ -6186,12 +6293,37 @@
       document.getElementById('modal-detail').classList.remove('hidden');
     }
 
-    function triggerSafePrint() {
+    function executeWindowPrint() {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           window.print();
         });
       });
+    }
+
+    function openPrintPreview(docTitle, docSubtitle) {
+      const sheet = document.getElementById('print-sheet');
+      const previewModal = document.getElementById('modal-print-preview');
+      const previewSheet = document.getElementById('print-preview-sheet');
+      const previewStage = document.getElementById('print-preview-stage');
+      if (!sheet || !previewModal || !previewSheet) {
+        executeWindowPrint();
+        return;
+      }
+      previewSheet.innerHTML = sheet.innerHTML;
+      const titleEl = document.getElementById('print-preview-title');
+      const metaEl = document.getElementById('print-preview-meta');
+      if (titleEl) titleEl.textContent = docTitle || 'ตัวอย่างรายงานสรุปก่อนพิมพ์';
+      if (metaEl) metaEl.textContent = docSubtitle || 'ตรวจสอบความเรียบร้อยของข้อมูลและยอดเงินรวมก่อนสั่งพิมพ์เป็นไฟล์ PDF';
+      previewModal.classList.remove('hidden');
+      if (previewStage) {
+        previewStage.scrollTop = 0;
+        previewStage.scrollLeft = 0;
+      }
+    }
+
+    function triggerSafePrint(docTitle, docSubtitle) {
+      openPrintPreview(docTitle, docSubtitle);
     }
 
     function printDetailedEntriesPdf(title, subtitle, items) {
@@ -6293,7 +6425,7 @@
           </div>
         </div>
       `;
-      triggerSafePrint();
+      triggerSafePrint(title, `${subtitle ? subtitle + ' • ' : ''}จำนวน ${rows.length} รายการ${grandNetAmount !== null ? ` • ยอดรวม ${fmtBaht(grandNetAmount)}` : ''}`);
     }
 
     // Template 2: Official Thai Government Memo PDF (บันทึกข้อความขออนุมัติเบิกจ่าย)
@@ -6342,7 +6474,7 @@
         </div>
       `;
       recordAudit('PRINT_MEMO', 'report', 'memo', `พิมพ์บันทึกข้อความขออนุมัติเบิกจ่าย ${list.length} รายการ (${fmtBaht(sum.gross)})`);
-      triggerSafePrint();
+      triggerSafePrint('บันทึกข้อความขออนุมัติเบิกจ่ายค่าตอบแทน', `อาจารย์ ${byLec.length} ท่าน • รวม ${list.length} รายการ • ยอดรวม ${fmtBaht(sum.gross)}`);
     }
 
     // Template 3: Individual Receipt Voucher PDF (ใบสำคัญรับเงินรายบุคคล)
@@ -6389,7 +6521,7 @@
         </div>
       `;
       recordAudit('PRINT_RECEIPT', 'lecturer', lecturerObj.fullName, `พิมพ์ใบสำคัญรับเงิน ${lecturerObj.fullName} (${sorted.length} รายการ) จำนวน ${fmtBaht(sum.gross)}`);
-      triggerSafePrint();
+      triggerSafePrint(`ใบสำคัญรับเงิน — ${lecturerObj.fullName}`, `รวม ${sorted.length} รายการ • ยอดรวม ${fmtBaht(sum.gross)}`);
     }
 
     function getCurrentTabTabularData(filtered) {
@@ -7590,6 +7722,14 @@
         if (p && p.lecturerObj) printReceiptVoucherPdf(p.lecturerObj, p.items);
       });
 
+      // Pre-Print Summary Review Modal Buttons
+      const printPreviewModal = document.getElementById('modal-print-preview');
+      const closePrintPreview = () => printPreviewModal?.classList.add('hidden');
+      document.getElementById('btn-close-print-preview')?.addEventListener('click', closePrintPreview);
+      document.getElementById('btn-cancel-print-preview')?.addEventListener('click', closePrintPreview);
+      document.getElementById('btn-confirm-print-now')?.addEventListener('click', () => executeWindowPrint());
+      document.getElementById('btn-confirm-print-now-footer')?.addEventListener('click', () => executeWindowPrint());
+
       // Project Modal (with Cancel/Close confirmation) & Project Bulk Import
       const projectModal = document.getElementById('modal-project');
       const projImportModal = document.getElementById('modal-project-import');
@@ -7768,6 +7908,7 @@
       });
 
       // Backdrops & Escape
+      printPreviewModal?.addEventListener('click', (e) => { if (e.target === printPreviewModal) closePrintPreview(); });
       entryModal.addEventListener('click', (e) => { if (e.target === entryModal) requestCloseEntryModal(); });
       projectModal?.addEventListener('click', (e) => { if (e.target === projectModal) requestCloseProjectModal(); });
       [importModal, projImportModal, settingsModal, govModal, document.getElementById('modal-master'), detailModal].forEach((m) => {
@@ -7776,6 +7917,10 @@
       gmailModal?.addEventListener('click', (e) => { if (e.target === gmailModal && canCloseGmailModal()) gmailModal.classList.add('hidden'); });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          if (printPreviewModal && !printPreviewModal.classList.contains('hidden')) {
+            closePrintPreview();
+            return;
+          }
           closeMobileSidebar();
           if (!entryModal.classList.contains('hidden')) requestCloseEntryModal();
           if (projectModal && !projectModal.classList.contains('hidden')) requestCloseProjectModal();
