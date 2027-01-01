@@ -523,6 +523,9 @@
         table-layout: auto !important;
         page-break-inside: auto !important;
       }
+      #print-sheet table.print-fixed-table {
+        table-layout: fixed !important;
+      }
       #print-sheet thead { display: table-header-group !important; }
       #print-sheet tbody { display: table-row-group !important; }
       #print-sheet tfoot { display: table-row-group !important; }
@@ -532,12 +535,15 @@
       }
       #print-sheet th, #print-sheet td {
         border: 1px solid #9ca3af !important;
-        padding: 5px 6px !important;
+        padding: 5.5px 6.5px !important;
         font-size: 10.5px !important;
-        line-height: 1.4 !important;
+        line-height: 1.42 !important;
         vertical-align: top !important;
-        word-break: break-word !important;
-        overflow-wrap: anywhere !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+      }
+      #print-sheet .print-nowrap {
+        white-space: nowrap !important;
       }
       #print-sheet th {
         background: #e9f0fa !important;
@@ -1683,7 +1689,7 @@
 
   <!-- Modal 6: Drill-down Detail (with Receipt Voucher PDF for Lecturers!) -->
   <div id="modal-detail" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-detail-title">
-    <div class="modal-box max-w-5xl p-5 space-y-4">
+    <div class="modal-box max-w-6xl p-5 space-y-4">
       <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--border)]">
         <div class="min-w-0">
           <div id="modal-detail-subtitle" class="text-xs text-[var(--muted-foreground)]"></div>
@@ -1702,13 +1708,13 @@
         <table class="data-table">
           <thead>
             <tr>
-              <th>ปี/ภาค</th>
-              <th>รายวิชา / กิจกรรม</th>
-              <th>อาจารย์ / บทบาท</th>
-              <th>ประเภทและรายละเอียด</th>
-              <th class="text-right">คำนวณ</th>
-              <th class="text-right">จำนวนเงิน</th>
-              <th>สถานะ / หลักฐาน</th>
+              <th class="w-[74px]">ปี/ภาค</th>
+              <th class="min-w-[230px]">รายวิชา / กิจกรรม</th>
+              <th class="min-w-[180px]">อาจารย์ / บทบาท</th>
+              <th class="min-w-[140px]">ประเภทและรายละเอียด</th>
+              <th class="text-right w-[124px]">คำนวณ</th>
+              <th class="text-right w-[108px]">จำนวนเงิน</th>
+              <th class="w-[106px]">สถานะ / หลักฐาน</th>
             </tr>
           </thead>
           <tbody id="modal-detail-tbody"></tbody>
@@ -5393,14 +5399,14 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th class="cursor-pointer ledger-sort" data-sort="academicYear">ปี/ภาค${sortArrow('academicYear')}</th>
-                  <th class="cursor-pointer ledger-sort" data-sort="courseCode">รายวิชา/กิจกรรม${sortArrow('courseCode')}</th>
-                  <th class="cursor-pointer ledger-sort" data-sort="lecturerName">อาจารย์ / ประเภท${sortArrow('lecturerName')}</th>
-                  <th>ประเภทค่าตอบแทน</th>
-                  <th class="text-right">คำนวณ</th>
-                  <th class="text-right cursor-pointer ledger-sort" data-sort="amount">จำนวนเงิน${sortArrow('amount')}</th>
-                  <th class="cursor-pointer ledger-sort" data-sort="status">สถานะ / วันที่จ่าย${sortArrow('status')}</th>
-                  ${!isReadOnly ? '<th class="text-center">จัดการ</th>' : ''}
+                  <th class="cursor-pointer ledger-sort w-[78px]" data-sort="academicYear">ปี/ภาค${sortArrow('academicYear')}</th>
+                  <th class="cursor-pointer ledger-sort min-w-[240px]" data-sort="courseCode">รายวิชา/กิจกรรม${sortArrow('courseCode')}</th>
+                  <th class="cursor-pointer ledger-sort min-w-[185px]" data-sort="lecturerName">อาจารย์ / ประเภท${sortArrow('lecturerName')}</th>
+                  <th class="min-w-[145px]">ประเภทค่าตอบแทน</th>
+                  <th class="text-right w-[124px]">คำนวณ</th>
+                  <th class="text-right cursor-pointer ledger-sort w-[112px]" data-sort="amount">จำนวนเงิน${sortArrow('amount')}</th>
+                  <th class="cursor-pointer ledger-sort w-[116px]" data-sort="status">สถานะ / วันที่จ่าย${sortArrow('status')}</th>
+                  ${!isReadOnly ? '<th class="text-center w-[104px]">จัดการ</th>' : ''}
                 </tr>
               </thead>
               <tbody>
@@ -6085,28 +6091,36 @@
         title,
         fullSub,
         [
-          { label: 'ที่', align: 'center' },
-          { label: 'ปี/ภาค', align: 'center' },
-          { label: 'รหัสวิชา' },
-          { label: 'รายวิชา / วันเวลาสอน' },
-          { label: 'อาจารย์ / ประเภทอาจารย์' },
-          { label: 'รายละเอียดงาน' },
-          { label: 'การคำนวณ', align: 'right' },
-          { label: 'จำนวนเงิน', align: 'right' },
-          { label: 'สถานะ', align: 'center' }
+          { label: 'ที่', align: 'center', width: '4%', nowrap: true },
+          { label: 'ปี/ภาค', align: 'center', width: '6.5%', nowrap: true },
+          { label: 'รหัสวิชา', width: '9.5%', nowrap: true },
+          { label: 'รายวิชา / วันเวลาสอน', width: '25%' },
+          { label: 'อาจารย์ / ประเภทอาจารย์', width: '19%' },
+          { label: 'รายละเอียดงาน', width: '12%' },
+          { label: 'การคำนวณ', align: 'right', width: '10%', nowrap: true },
+          { label: 'จำนวนเงิน', align: 'right', width: '8%', nowrap: true },
+          { label: 'สถานะ', align: 'center', width: '6%', nowrap: true }
         ],
         sorted.map((e, i) => {
           const sched = fmtActivitySchedule(e);
-          const courseDesc = [e.courseName, sched ? `(${sched})` : '', e.note ? `หมายเหตุ: ${e.note}` : ''].filter(Boolean).join(' ');
+          const courseHtml = `
+            <div style="font-weight:600;color:#0e2140;">${escHtml(e.courseName)}</div>
+            ${sched ? `<div style="font-size:9.5px;color:#143d82;margin-top:2px;">วันเวลา: ${escHtml(sched)}</div>` : ''}
+            ${e.note ? `<div style="font-size:9.5px;color:#4b5563;margin-top:1px;">หมายเหตุ: ${escHtml(e.note)}</div>` : ''}
+          `;
+          const lecturerHtml = `
+            <div style="font-weight:600;color:#0e2140;">${escHtml(fullLecturer(e))}</div>
+            <div style="font-size:9.5px;color:#4b5563;margin-top:1px;">${escHtml(e.lecturerType)}</div>
+          `;
           return [
             String(i + 1),
             `${e.academicYear}/${e.semester}`,
             e.courseCode,
-            courseDesc,
-            `${fullLecturer(e)} (${e.lecturerType})`,
+            { html: courseHtml },
+            { html: lecturerHtml },
             e.subType,
             e.calcMode === 'direct' ? 'ยอดตรง' : `${fmtNum(e.quantity, e.quantity % 1 ? 1 : 0)} ${e.unit} × ${fmtNum(e.rate)}`,
-            fmtBaht(e.amount),
+            { html: `<span style="font-weight:700;color:#0c2454;">${escHtml(fmtBaht(e.amount))}</span>` },
             e.status
           ];
         }),
@@ -6119,6 +6133,11 @@
     function printOfficialReport(title, subtitle, headers, rows, footerRow, grandNetAmount = null) {
       const today = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
       const sheet = document.getElementById('print-sheet');
+      const hasWidths = headers.some((h) => Boolean(h.width));
+      const colgroupHtml = hasWidths
+        ? `<colgroup>${headers.map((h) => `<col style="${h.width ? `width:${h.width};` : ''}" />`).join('')}</colgroup>`
+        : '';
+      const renderPrintCell = (c) => (c && typeof c === 'object' && 'html' in c) ? c.html : escHtml(c);
       sheet.innerHTML = `
         <div style="font-family: 'Sarabun', sans-serif;">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0c2454;padding-bottom:8px;margin-bottom:10px;">
@@ -6133,10 +6152,11 @@
               <div>เอกสารสรุปเพื่อเสนอพิจารณาเบิกจ่าย (${rows.length} รายการ)</div>
             </div>
           </div>
-          <table>
-            <thead><tr>${headers.map((h) => `<th style="text-align:${h.align || 'left'}">${escHtml(h.label)}</th>`).join('')}</tr></thead>
-            <tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td style="text-align:${headers[i]?.align || 'left'}">${escHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
-            ${footerRow ? `<tfoot><tr>${footerRow.map((c, i) => `<td style="text-align:${headers[i]?.align || 'left'}">${escHtml(c)}</td>`).join('')}</tr></tfoot>` : ''}
+          <table class="${hasWidths ? 'print-fixed-table' : ''}">
+            ${colgroupHtml}
+            <thead><tr>${headers.map((h) => `<th class="${h.nowrap ? 'print-nowrap' : ''}" style="text-align:${h.align || 'left'}">${escHtml(h.label)}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${headers[i]?.nowrap ? 'print-nowrap' : ''}" style="text-align:${headers[i]?.align || 'left'}">${renderPrintCell(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+            ${footerRow ? `<tfoot><tr>${footerRow.map((c, i) => `<td class="${headers[i]?.nowrap ? 'print-nowrap' : ''}" style="text-align:${headers[i]?.align || 'left'}">${renderPrintCell(c)}</td>`).join('')}</tr></tfoot>` : ''}
           </table>
           ${grandNetAmount !== null ? `<div style="margin-top:8px;font-size:12px;font-weight:700;text-align:right;">ยอดเงินรวม (ตัวอักษร): (${escHtml(bahtText(grandNetAmount))})</div>` : ''}
           <div class="print-sign-block" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;text-align:center;font-size:11px;">
@@ -6172,12 +6192,19 @@
             ในการนี้ หลักสูตรฯ จึงใคร่ขออนุมัติเบิกจ่ายค่าตอบแทนให้แก่อาจารย์จำนวน <strong>${byLec.length} ท่าน</strong> รวม <strong>${list.length} รายการ</strong>
             เป็นจำนวนเงินรวมทั้งสิ้น <strong>${fmtBaht(sum.gross)}</strong> (${escHtml(bahtText(sum.gross))}) ดังรายละเอียดต่อไปนี้
           </p>
-          <table>
-            <thead><tr><th style="text-align:center">ที่</th><th>ชื่อ-นามสกุลอาจารย์</th><th>ประเภทอาจารย์</th><th style="text-align:right">รายการ</th><th style="text-align:right">จำนวนเงิน (บาท)</th></tr></thead>
+          <table class="print-fixed-table">
+            <colgroup>
+              <col style="width:5%;" />
+              <col style="width:28%;" />
+              <col style="width:39%;" />
+              <col style="width:10%;" />
+              <col style="width:18%;" />
+            </colgroup>
+            <thead><tr><th class="print-nowrap" style="text-align:center">ที่</th><th>ชื่อ-นามสกุลอาจารย์</th><th>ประเภทอาจารย์</th><th class="print-nowrap" style="text-align:right">รายการ</th><th class="print-nowrap" style="text-align:right">จำนวนเงิน (บาท)</th></tr></thead>
             <tbody>
-              ${byLec.map((l, i) => `<tr><td style="text-align:center">${i + 1}</td><td>${escHtml(l.fullName)}</td><td>${escHtml(l.lecturerTypesText)}</td><td style="text-align:right">${l.count}</td><td style="text-align:right">${fmtNum(l.gross, 2)}</td></tr>`).join('')}
+              ${byLec.map((l, i) => `<tr><td class="print-nowrap" style="text-align:center">${i + 1}</td><td style="font-weight:600;">${escHtml(l.fullName)}</td><td>${escHtml(l.lecturerTypesText)}</td><td class="print-nowrap" style="text-align:right">${l.count}</td><td class="print-nowrap" style="text-align:right;font-weight:600;">${fmtNum(l.gross, 2)}</td></tr>`).join('')}
             </tbody>
-            <tfoot><tr><td colspan="3">รวมทั้งสิ้น (${escHtml(bahtText(sum.gross))})</td><td style="text-align:right">${list.length}</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
+            <tfoot><tr><td colspan="3">รวมทั้งสิ้น (${escHtml(bahtText(sum.gross))})</td><td class="print-nowrap" style="text-align:right">${list.length}</td><td class="print-nowrap" style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
           </table>
           <p style="font-size:12px;text-indent:36px;margin:12px 0;">จึงเรียนมาเพื่อโปรดพิจารณาอนุมัติเบิกจ่ายต่อไปด้วย จักเป็นพระคุณยิ่ง</p>
           <div class="print-sign-block" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px;text-align:center;font-size:11px;">
@@ -6213,12 +6240,20 @@
             บัญชีรับโอน: ${escHtml(m.bankName || '-')} ${escHtml(maskSensitive(m.bankAccount, 'bank'))}
           </div>
           <div style="font-size:12px;margin-bottom:8px;">ได้รับเงินจาก <strong>${escHtml(state.settings.facultyName)}</strong> รวม ${sorted.length} รายการ ดังรายการต่อไปนี้:</div>
-          <table>
-            <thead><tr><th style="text-align:center">ที่</th><th style="text-align:center">ปี/ภาค</th><th>รายวิชา / รายละเอียดค่าตอบแทน</th><th>ประเภทอาจารย์</th><th style="text-align:right">การคำนวณ</th><th style="text-align:right">จำนวนเงิน (บาท)</th></tr></thead>
+          <table class="print-fixed-table">
+            <colgroup>
+              <col style="width:5%;" />
+              <col style="width:8%;" />
+              <col style="width:37%;" />
+              <col style="width:22%;" />
+              <col style="width:14%;" />
+              <col style="width:14%;" />
+            </colgroup>
+            <thead><tr><th class="print-nowrap" style="text-align:center">ที่</th><th class="print-nowrap" style="text-align:center">ปี/ภาค</th><th>รายวิชา / รายละเอียดค่าตอบแทน</th><th>ประเภทอาจารย์</th><th class="print-nowrap" style="text-align:right">การคำนวณ</th><th class="print-nowrap" style="text-align:right">จำนวนเงิน (บาท)</th></tr></thead>
             <tbody>
-              ${sorted.map((e, i) => `<tr><td style="text-align:center">${i + 1}</td><td style="text-align:center">${escHtml(e.academicYear)}/${escHtml(e.semester)}</td><td>${escHtml(e.courseCode)} ${escHtml(e.courseName)} (${escHtml(e.subType)})${fmtActivitySchedule(e) ? ` [${escHtml(fmtActivitySchedule(e))}]` : ''}${e.note ? ` — ${escHtml(e.note)}` : ''}</td><td>${escHtml(e.lecturerType)}</td><td style="text-align:right">${e.calcMode === 'direct' ? 'ยอดตรง' : `${fmtNum(e.quantity, e.quantity % 1 ? 1 : 0)} ${escHtml(e.unit)} × ${fmtNum(e.rate)}`}</td><td style="text-align:right">${fmtNum(e.amount, 2)}</td></tr>`).join('')}
+              ${sorted.map((e, i) => `<tr><td class="print-nowrap" style="text-align:center">${i + 1}</td><td class="print-nowrap" style="text-align:center">${escHtml(e.academicYear)}/${escHtml(e.semester)}</td><td><div style="font-weight:600;color:#0e2140;">${escHtml(e.courseCode)} ${escHtml(e.courseName)}</div><div style="font-size:9.5px;color:#4b5563;">${escHtml(e.subType)}${fmtActivitySchedule(e) ? ` • ${escHtml(fmtActivitySchedule(e))}` : ''}${e.note ? ` • ${escHtml(e.note)}` : ''}</div></td><td>${escHtml(e.lecturerType)}</td><td class="print-nowrap" style="text-align:right">${e.calcMode === 'direct' ? 'ยอดตรง' : `${fmtNum(e.quantity, e.quantity % 1 ? 1 : 0)} ${escHtml(e.unit)} × ${fmtNum(e.rate)}`}</td><td class="print-nowrap" style="text-align:right;font-weight:600;">${fmtNum(e.amount, 2)}</td></tr>`).join('')}
             </tbody>
-            <tfoot><tr><td colspan="5">รวมเป็นเงินทั้งสิ้น ${sorted.length} รายการ (${escHtml(bahtText(sum.gross))})</td><td style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
+            <tfoot><tr><td colspan="5">รวมเป็นเงินทั้งสิ้น ${sorted.length} รายการ (${escHtml(bahtText(sum.gross))})</td><td class="print-nowrap" style="text-align:right">${fmtNum(sum.gross, 2)}</td></tr></tfoot>
           </table>
           <div class="print-sign-block" style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:36px;text-align:center;font-size:12px;">
             <div><div style="margin-bottom:28px;">ลงชื่อ ...................................................... ผู้รับเงิน</div><div>(${escHtml(lecturerObj.fullName)})</div><div>วันที่ ........ / ................ / ............</div></div>
