@@ -74,9 +74,7 @@
       color: var(--foreground);
       margin: 0;
       padding: 0;
-      font-family: 'Sarabun', system-ui, -apple-system, sans-serif;
       font-size: 14px;
-      min-height: 100vh;
       line-height: 1.5;
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -1400,7 +1398,15 @@
         </div>
         <div class="overflow-x-auto max-h-56 border border-[var(--border)] rounded-lg">
           <table class="data-table">
-            <thead><tr><th>ปี/ภาค</th><th>รายวิชา</th><th>อาจารย์ / ประเภท</th><th class="text-right">จำนวนเงิน</th><th>สถานะ</th></tr></thead>
+            <thead>
+              <tr>
+                <th class="w-[82px]">ปี/ภาค</th>
+                <th class="min-w-[220px]">รายวิชา</th>
+                <th class="min-w-[180px]">อาจารย์ / ประเภท</th>
+                <th class="text-right w-[112px]">จำนวนเงิน</th>
+                <th class="w-[106px]">สถานะ</th>
+              </tr>
+            </thead>
             <tbody id="import-preview-tbody"></tbody>
           </table>
         </div>
@@ -2065,7 +2071,16 @@
         </div>
         <div class="overflow-x-auto max-h-56 border border-[var(--border)] rounded-lg">
           <table class="data-table">
-            <thead><tr><th>รหัส</th><th>ชื่อโครงการ</th><th>ปีงบ / ฝ่าย</th><th class="text-right">งบแผน</th><th class="text-right">ใช้จริง</th><th>สถานะ</th></tr></thead>
+            <thead>
+              <tr>
+                <th class="w-[108px]">รหัส</th>
+                <th class="min-w-[230px]">ชื่อโครงการ</th>
+                <th class="min-w-[140px]">ปีงบ / ฝ่าย</th>
+                <th class="text-right w-[112px]">งบแผน</th>
+                <th class="text-right w-[108px]">ใช้จริง</th>
+                <th class="w-[116px]">สถานะ</th>
+              </tr>
+            </thead>
             <tbody id="proj-import-preview-tbody"></tbody>
           </table>
         </div>
@@ -4138,9 +4153,17 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>ปีการศึกษา</th><th class="text-right">ภาค/วิชา</th><th class="text-right">อาจารย์</th>
-                  <th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th>
-                  <th class="text-right">รวมทั้งหมด</th><th class="text-right">งบประมาณ / คงเหลือ</th><th class="text-right">YoY</th><th class="text-center">รายละเอียด</th>
+                  <th class="min-w-[130px] whitespace-nowrap">ปีการศึกษา</th>
+                  <th class="text-right w-[82px] whitespace-nowrap">ภาค/วิชา</th>
+                  <th class="text-right w-[74px] whitespace-nowrap">อาจารย์</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ค่าสอน</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ที่ปรึกษา/สอบ</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">สอบ/กรรมการ</th>
+                  <th class="text-right w-[104px] whitespace-nowrap">ยอดตรง/อื่นๆ</th>
+                  <th class="text-right w-[114px] whitespace-nowrap">รวมทั้งหมด</th>
+                  <th class="text-right min-w-[144px] whitespace-nowrap">งบประมาณ / คงเหลือ</th>
+                  <th class="text-right w-[80px] whitespace-nowrap">YoY</th>
+                  <th class="text-center w-[92px] whitespace-nowrap">รายละเอียด</th>
                 </tr>
               </thead>
               <tbody>
@@ -4185,7 +4208,20 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>ปี / ภาคการศึกษา</th><th class="text-right">วิชา</th><th class="text-right">อาจารย์</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th><th class="text-right">รวมทั้งหมด</th><th class="text-center">รายละเอียด</th></tr></thead>
+              <thead>
+                <tr>
+                  <th class="min-w-[175px]">ปี / ภาคการศึกษา</th>
+                  <th class="text-right w-[68px] whitespace-nowrap">วิชา</th>
+                  <th class="text-right w-[74px] whitespace-nowrap">อาจารย์</th>
+                  <th class="text-right w-[80px] whitespace-nowrap">ชม.สอน</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ค่าสอน</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ที่ปรึกษา/สอบ</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">สอบ/กรรมการ</th>
+                  <th class="text-right w-[104px] whitespace-nowrap">ยอดตรง/อื่นๆ</th>
+                  <th class="text-right w-[114px] whitespace-nowrap">รวมทั้งหมด</th>
+                  <th class="text-center w-[92px] whitespace-nowrap">รายละเอียด</th>
+                </tr>
+              </thead>
               <tbody>
                 ${rows.length ? rows.map((r) => `
                   <tr class="cursor-pointer view-detail-row" data-key="${escHtml(r.key)}">
@@ -4224,14 +4260,26 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>ปี/ภาคการศึกษา</th><th>รหัสวิชา / ชื่อรายวิชา</th><th>อาจารย์ผู้รับผิดชอบ / ผู้สอน</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ/อื่นๆ</th><th class="text-right">รวมทั้งหมด</th><th class="text-center">รายละเอียด</th></tr></thead>
+              <thead>
+                <tr>
+                  <th class="w-[112px] whitespace-nowrap">ปี/ภาคการศึกษา</th>
+                  <th class="min-w-[260px]">รหัสวิชา / ชื่อรายวิชา</th>
+                  <th class="min-w-[195px]">อาจารย์ผู้รับผิดชอบ / ผู้สอน</th>
+                  <th class="text-right w-[80px] whitespace-nowrap">ชม.สอน</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ค่าสอน</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ที่ปรึกษา/สอบ</th>
+                  <th class="text-right w-[116px] whitespace-nowrap">สอบ/กรรมการ/อื่นๆ</th>
+                  <th class="text-right w-[114px] whitespace-nowrap">รวมทั้งหมด</th>
+                  <th class="text-center w-[92px] whitespace-nowrap">รายละเอียด</th>
+                </tr>
+              </thead>
               <tbody>
                 ${rows.length ? rows.map((r) => {
                   const lecList = Array.from(r.lecturers);
                   return `<tr class="cursor-pointer view-detail-row" data-key="${escHtml(r.key)}">
                     <td class="whitespace-nowrap"><span class="badge badge-primary tabular-nums">${escHtml(r.termLabel)}</span></td>
                     <td><div class="font-mono text-xs font-semibold text-[var(--primary)] leading-snug">${escHtml(r.courseCode)}</div><div class="font-semibold leading-snug">${escHtml(r.courseName)}</div><div class="text-xs text-[var(--muted-foreground)] mt-0.5">${r.count} รายการ</div></td>
-                    <td><div class="text-xs max-w-[220px] truncate" title="${escHtml(lecList.join(', '))}">${escHtml(lecList.slice(0, 2).join(', '))}${lecList.length > 2 ? ` +${lecList.length - 2}` : ''}</div></td>
+                    <td><div class="text-xs leading-snug" title="${escHtml(lecList.join(', '))}">${escHtml(lecList.slice(0, 2).join(', '))}${lecList.length > 2 ? ` <span class="text-[var(--muted-foreground)]">+${lecList.length - 2} ท่าน</span>` : ''}</div></td>
                     <td class="text-right tabular-nums">${r.hours > 0 ? fmtNum(r.hours, 1) : '-'}</td>
                     <td class="text-right tabular-nums">${fmtBaht(r.byCat.teaching)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.advising)}</td><td class="text-right tabular-nums">${fmtBaht(r.byCat.exam_committee + r.byCat.direct)}</td>
                     <td class="text-right tabular-nums font-bold">${fmtBaht(r.gross)}</td>
@@ -4265,7 +4313,19 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>อาจารย์ / บทบาทประเภทอาจารย์</th><th class="text-right">วิชา</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th><th class="text-right">รวมทั้งหมด</th><th class="text-center">ใบสำคัญรับเงิน</th></tr></thead>
+              <thead>
+                <tr>
+                  <th class="min-w-[240px]">อาจารย์ / บทบาทประเภทอาจารย์</th>
+                  <th class="text-right w-[68px] whitespace-nowrap">วิชา</th>
+                  <th class="text-right w-[80px] whitespace-nowrap">ชม.สอน</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ค่าสอน</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ที่ปรึกษา/สอบ</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">สอบ/กรรมการ</th>
+                  <th class="text-right w-[104px] whitespace-nowrap">ยอดตรง/อื่นๆ</th>
+                  <th class="text-right w-[114px] whitespace-nowrap">รวมทั้งหมด</th>
+                  <th class="text-center w-[132px] whitespace-nowrap">ใบสำคัญรับเงิน</th>
+                </tr>
+              </thead>
               <tbody>
                 ${rows.length ? rows.map((r) => `
                   <tr class="cursor-pointer view-detail-row" data-key="${escHtml(r.key)}">
@@ -4305,7 +4365,20 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>ลำดับ / ประเภทอาจารย์</th><th class="text-right">อาจารย์</th><th class="text-right">รายการ</th><th class="text-right">ชม.สอน</th><th class="text-right">ค่าสอน</th><th class="text-right">ที่ปรึกษา/สอบ</th><th class="text-right">สอบ/กรรมการ</th><th class="text-right">ยอดตรง/อื่นๆ</th><th class="text-right">รวมทั้งหมด</th><th class="text-center">รายละเอียด</th></tr></thead>
+              <thead>
+                <tr>
+                  <th class="min-w-[260px]">ลำดับ / ประเภทอาจารย์</th>
+                  <th class="text-right w-[74px] whitespace-nowrap">อาจารย์</th>
+                  <th class="text-right w-[74px] whitespace-nowrap">รายการ</th>
+                  <th class="text-right w-[80px] whitespace-nowrap">ชม.สอน</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ค่าสอน</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">ที่ปรึกษา/สอบ</th>
+                  <th class="text-right w-[108px] whitespace-nowrap">สอบ/กรรมการ</th>
+                  <th class="text-right w-[104px] whitespace-nowrap">ยอดตรง/อื่นๆ</th>
+                  <th class="text-right w-[114px] whitespace-nowrap">รวมทั้งหมด</th>
+                  <th class="text-center w-[92px] whitespace-nowrap">รายละเอียด</th>
+                </tr>
+              </thead>
               <tbody>
                 ${rows.map((r) => `
                   <tr class="${r.count > 0 ? 'cursor-pointer view-detail-row' : 'opacity-60'}" data-key="${escHtml(r.key)}">
@@ -4356,7 +4429,16 @@
 
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>ปี/ภาค</th><th>รายวิชา / รายละเอียด</th><th>อาจารย์ / ประเภท</th><th class="text-right">จำนวนเงิน</th><th>สถานะ / หมายเหตุอนุมัติ</th><th class="text-center">ดำเนินการ</th></tr></thead>
+              <thead>
+                <tr>
+                  <th class="w-[82px] whitespace-nowrap">ปี/ภาค</th>
+                  <th class="min-w-[260px]">รายวิชา / รายละเอียด</th>
+                  <th class="min-w-[190px]">อาจารย์ / ประเภท</th>
+                  <th class="text-right w-[114px] whitespace-nowrap">จำนวนเงิน</th>
+                  <th class="min-w-[155px]">สถานะ / หมายเหตุอนุมัติ</th>
+                  <th class="text-center w-[176px] whitespace-nowrap">ดำเนินการ</th>
+                </tr>
+              </thead>
               <tbody>
                 ${queue.length ? queue.map((e) => `
                   <tr>
@@ -4483,7 +4565,16 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>ชื่อ-นามสกุล / ตำแหน่ง</th><th>บทบาทหลัก</th><th>สังกัด / แหล่งฝึก</th><th>อีเมล (Self-Service)</th><th>บัญชีธนาคาร (PDPA)</th><th class="text-center">จัดการ</th></tr></thead>
+              <thead>
+                <tr>
+                  <th class="min-w-[200px]">ชื่อ-นามสกุล / ตำแหน่ง</th>
+                  <th class="min-w-[195px]">บทบาทหลัก</th>
+                  <th class="min-w-[170px]">สังกัด / แหล่งฝึก</th>
+                  <th class="min-w-[180px]">อีเมล (Self-Service)</th>
+                  <th class="w-[170px] whitespace-nowrap">บัญชีธนาคาร (PDPA)</th>
+                  <th class="text-center w-[112px] whitespace-nowrap">จัดการ</th>
+                </tr>
+              </thead>
               <tbody>
                 ${state.lecturers.map((l) => `
                   <tr>
@@ -4537,7 +4628,16 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
             <table class="data-table">
-              <thead><tr><th>รหัสวิชา</th><th>ชื่อรายวิชา / กิจกรรม</th><th class="text-right">หน่วยกิต</th><th class="text-right">ชั่วโมงมาตรฐาน</th><th>ภาคที่เปิดสอน</th><th class="text-center">จัดการ</th></tr></thead>
+              <thead>
+                <tr>
+                  <th class="w-[126px] whitespace-nowrap">รหัสวิชา</th>
+                  <th class="min-w-[300px]">ชื่อรายวิชา / กิจกรรม</th>
+                  <th class="text-right w-[86px] whitespace-nowrap">หน่วยกิต</th>
+                  <th class="text-right w-[124px] whitespace-nowrap">ชั่วโมงมาตรฐาน</th>
+                  <th class="w-[144px] whitespace-nowrap">ภาคที่เปิดสอน</th>
+                  <th class="text-center w-[112px] whitespace-nowrap">จัดการ</th>
+                </tr>
+              </thead>
               <tbody>
                 ${state.courses.map((c) => `
                   <tr>
@@ -4585,7 +4685,15 @@
           </div>
           <div class="overflow-x-auto border border-[var(--border)] rounded-xl max-h-[55vh]">
             <table class="data-table">
-              <thead><tr><th>วัน-เวลา</th><th>ผู้ดำเนินการ</th><th>บทบาท</th><th>กิจกรรม</th><th>รายละเอียด</th></tr></thead>
+              <thead>
+                <tr>
+                  <th class="w-[148px] whitespace-nowrap">วัน-เวลา</th>
+                  <th class="min-w-[155px]">ผู้ดำเนินการ</th>
+                  <th class="w-[136px] whitespace-nowrap">บทบาท</th>
+                  <th class="w-[132px] whitespace-nowrap">กิจกรรม</th>
+                  <th class="min-w-[280px]">รายละเอียด</th>
+                </tr>
+              </thead>
               <tbody>
                 ${state.auditLogs.length ? state.auditLogs.map((log) => `
                   <tr>
@@ -4879,15 +4987,15 @@
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>รหัส</th>
-                    <th>ชื่อโครงการ / กิจกรรม</th>
-                    <th>ฝ่าย / ประเภท</th>
-                    <th>ผู้รับผิดชอบ</th>
-                    <th class="text-right">งบแผน (บาท)</th>
-                    <th class="text-right">ใช้จริง (บาท)</th>
-                    <th>ตัวชี้วัด</th>
-                    <th>สถานะ</th>
-                    <th class="text-center">จัดการ</th>
+                    <th class="w-[112px] whitespace-nowrap">รหัส</th>
+                    <th class="min-w-[260px]">ชื่อโครงการ / กิจกรรม</th>
+                    <th class="w-[152px]">ฝ่าย / ประเภท</th>
+                    <th class="min-w-[180px]">ผู้รับผิดชอบ</th>
+                    <th class="text-right w-[118px] whitespace-nowrap">งบแผน (บาท)</th>
+                    <th class="text-right w-[114px] whitespace-nowrap">ใช้จริง (บาท)</th>
+                    <th class="w-[96px] whitespace-nowrap">ตัวชี้วัด</th>
+                    <th class="w-[126px] whitespace-nowrap">สถานะ</th>
+                    <th class="text-center w-[166px] whitespace-nowrap">จัดการ</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -5155,9 +5263,15 @@
             </div>
           </div>
           <div style="font-size:14px;font-weight:700;margin-bottom:8px;">${escHtml(p.projectName)}</div>
-          <table>
+          <table class="print-fixed-table">
+            <colgroup>
+              <col style="width:22%;" />
+              <col style="width:28%;" />
+              <col style="width:20%;" />
+              <col style="width:30%;" />
+            </colgroup>
             <tbody>
-              <tr><th style="width:24%;text-align:left">ปีงบประมาณ / ปีการศึกษา</th><td>ปีงบ ${escHtml(p.fiscalYear || '-')} / ปีการศึกษา ${escHtml(p.academicYear || '-')}</td><th style="width:20%;text-align:left">กลุ่มงาน / ฝ่าย</th><td>${escHtml(p.department || '-')}</td></tr>
+              <tr><th style="text-align:left">ปีงบประมาณ / ปีการศึกษา</th><td>ปีงบ ${escHtml(p.fiscalYear || '-')} / ปีการศึกษา ${escHtml(p.academicYear || '-')}</td><th style="text-align:left">กลุ่มงาน / ฝ่าย</th><td>${escHtml(p.department || '-')}</td></tr>
               <tr><th style="text-align:left">ผู้รับผิดชอบ</th><td>${escHtml(p.ownerName || '-')} ${p.ownerEmail ? '(' + escHtml(p.ownerEmail) + ')' : ''}</td><th style="text-align:left">ประเภทโครงการ</th><td>${escHtml(p.projectType || '-')}</td></tr>
               <tr><th style="text-align:left">ประเด็นยุทธศาสตร์ สบช.</th><td colspan="3">${(p.strategies && p.strategies.length) ? p.strategies.map(escHtml).join('<br/>') : '-'}</td></tr>
               <tr><th style="text-align:left">หลักการและเหตุผล</th><td colspan="3">${escHtml(p.rationale || '-').replace(/\n/g, '<br/>')}</td></tr>
@@ -6091,15 +6205,15 @@
         title,
         fullSub,
         [
-          { label: 'ที่', align: 'center', width: '4%', nowrap: true },
+          { label: 'ที่', align: 'center', width: '3.5%', nowrap: true },
           { label: 'ปี/ภาค', align: 'center', width: '6.5%', nowrap: true },
           { label: 'รหัสวิชา', width: '9.5%', nowrap: true },
-          { label: 'รายวิชา / วันเวลาสอน', width: '25%' },
-          { label: 'อาจารย์ / ประเภทอาจารย์', width: '19%' },
-          { label: 'รายละเอียดงาน', width: '12%' },
-          { label: 'การคำนวณ', align: 'right', width: '10%', nowrap: true },
-          { label: 'จำนวนเงิน', align: 'right', width: '8%', nowrap: true },
-          { label: 'สถานะ', align: 'center', width: '6%', nowrap: true }
+          { label: 'รายวิชา / วันเวลาสอน', width: '22.5%' },
+          { label: 'อาจารย์ / ประเภทอาจารย์', width: '17.5%' },
+          { label: 'รายละเอียดงาน', width: '12.5%' },
+          { label: 'การคำนวณ', align: 'right', width: '11.5%', nowrap: true },
+          { label: 'จำนวนเงิน', align: 'right', width: '9.5%', nowrap: true },
+          { label: 'สถานะ', align: 'center', width: '7%', nowrap: true }
         ],
         sorted.map((e, i) => {
           const sched = fmtActivitySchedule(e);
@@ -6124,7 +6238,11 @@
             e.status
           ];
         }),
-        ['รวมทั้งสิ้น', `${sorted.length} รายการ`, '', '', '', '', '', fmtBaht(tot.gross), ''],
+        [
+          { html: `รวมทั้งสิ้น (${sorted.length} รายการ)`, colspan: 7, align: 'left' },
+          { html: escHtml(fmtBaht(tot.gross)), align: 'right', nowrap: true },
+          { html: '', align: 'center' }
+        ],
         tot.gross
       );
     }
@@ -6138,6 +6256,15 @@
         ? `<colgroup>${headers.map((h) => `<col style="${h.width ? `width:${h.width};` : ''}" />`).join('')}</colgroup>`
         : '';
       const renderPrintCell = (c) => (c && typeof c === 'object' && 'html' in c) ? c.html : escHtml(c);
+      const renderFooterCells = (row) => row.map((c, i) => {
+        if (c && typeof c === 'object' && ('colspan' in c || 'align' in c || 'nowrap' in c)) {
+          const cs = c.colspan ? ` colspan="${c.colspan}"` : '';
+          const al = c.align || headers[i]?.align || 'left';
+          const nw = (c.nowrap ?? headers[i]?.nowrap) ? 'print-nowrap' : '';
+          return `<td${cs} class="${nw}" style="text-align:${al}">${renderPrintCell(c)}</td>`;
+        }
+        return `<td class="${headers[i]?.nowrap ? 'print-nowrap' : ''}" style="text-align:${headers[i]?.align || 'left'}">${renderPrintCell(c)}</td>`;
+      }).join('');
       sheet.innerHTML = `
         <div style="font-family: 'Sarabun', sans-serif;">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0c2454;padding-bottom:8px;margin-bottom:10px;">
@@ -6156,7 +6283,7 @@
             ${colgroupHtml}
             <thead><tr>${headers.map((h) => `<th class="${h.nowrap ? 'print-nowrap' : ''}" style="text-align:${h.align || 'left'}">${escHtml(h.label)}</th>`).join('')}</tr></thead>
             <tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${headers[i]?.nowrap ? 'print-nowrap' : ''}" style="text-align:${headers[i]?.align || 'left'}">${renderPrintCell(c)}</td>`).join('')}</tr>`).join('')}</tbody>
-            ${footerRow ? `<tfoot><tr>${footerRow.map((c, i) => `<td class="${headers[i]?.nowrap ? 'print-nowrap' : ''}" style="text-align:${headers[i]?.align || 'left'}">${renderPrintCell(c)}</td>`).join('')}</tr></tfoot>` : ''}
+            ${footerRow ? `<tfoot><tr>${renderFooterCells(footerRow)}</tr></tfoot>` : ''}
           </table>
           ${grandNetAmount !== null ? `<div style="margin-top:8px;font-size:12px;font-weight:700;text-align:right;">ยอดเงินรวม (ตัวอักษร): (${escHtml(bahtText(grandNetAmount))})</div>` : ''}
           <div class="print-sign-block" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;text-align:center;font-size:11px;">
@@ -6271,7 +6398,18 @@
         const rows = aggregateByYear(filtered);
         return {
           name: 'รายงานค่าตอบแทน_รายปีการศึกษา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายปีการศึกษา', grandNet: tot.gross,
-          headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาค', align: 'right' }, { label: 'วิชา', align: 'right' }, { label: 'อาจารย์', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }, { label: 'งบประมาณ', align: 'right' }],
+          headers: [
+            { label: 'ปีการศึกษา', width: '12%', nowrap: true },
+            { label: 'ภาค', align: 'right', width: '5%', nowrap: true },
+            { label: 'วิชา', align: 'right', width: '5%', nowrap: true },
+            { label: 'อาจารย์', align: 'right', width: '6%', nowrap: true },
+            { label: 'ค่าสอน', align: 'right', width: '12%', nowrap: true },
+            { label: 'ที่ปรึกษา/สอบ', align: 'right', width: '12%', nowrap: true },
+            { label: 'สอบ/กรรมการ', align: 'right', width: '12%', nowrap: true },
+            { label: 'ยอดตรง/อื่นๆ', align: 'right', width: '11%', nowrap: true },
+            { label: 'รวมทั้งหมด', align: 'right', width: '13%', nowrap: true },
+            { label: 'งบประมาณ', align: 'right', width: '12%', nowrap: true }
+          ],
           rows: rows.map((r) => [r.year, r.semesters.size, r.courses.size, r.lecturers.size, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2), r.budget ? r.budget.toFixed(2) : '-']),
           footer: ['รวมทั้งหมด', tot.semesters.size, tot.courses.size, tot.lecturers.size, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2), '']
         };
@@ -6280,7 +6418,18 @@
         const rows = aggregateBySemester(filtered);
         return {
           name: 'รายงานค่าตอบแทน_รายภาคการศึกษา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายภาคการศึกษา', grandNet: tot.gross,
-          headers: [{ label: 'ปีการศึกษา' }, { label: 'ภาคการศึกษา' }, { label: 'วิชา', align: 'right' }, { label: 'อาจารย์', align: 'right' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
+          headers: [
+            { label: 'ปีการศึกษา', width: '10%', nowrap: true },
+            { label: 'ภาคการศึกษา', width: '14%', nowrap: true },
+            { label: 'วิชา', align: 'right', width: '5%', nowrap: true },
+            { label: 'อาจารย์', align: 'right', width: '6%', nowrap: true },
+            { label: 'ชม.สอน', align: 'right', width: '7%', nowrap: true },
+            { label: 'ค่าสอน', align: 'right', width: '12%', nowrap: true },
+            { label: 'ที่ปรึกษา/สอบ', align: 'right', width: '12%', nowrap: true },
+            { label: 'สอบ/กรรมการ', align: 'right', width: '11%', nowrap: true },
+            { label: 'ยอดตรง/อื่นๆ', align: 'right', width: '10%', nowrap: true },
+            { label: 'รวมทั้งหมด', align: 'right', width: '13%', nowrap: true }
+          ],
           rows: rows.map((r) => [r.academicYear, SEMESTER_LABELS[r.semester] || r.semester, r.courses.size, r.lecturers.size, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2)]),
           footer: ['รวมทั้งหมด', rows.length + ' ภาค', tot.courses.size, tot.lecturers.size, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2)]
         };
@@ -6289,7 +6438,17 @@
         const rows = aggregateByCourse(filtered);
         return {
           name: 'รายงานค่าตอบแทน_รายวิชา', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายวิชา (แยกตามปีและภาคการศึกษา)', grandNet: tot.gross,
-          headers: [{ label: 'ปี/ภาคการศึกษา' }, { label: 'รหัสวิชา' }, { label: 'ชื่อรายวิชา/กิจกรรม' }, { label: 'รายชื่ออาจารย์' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
+          headers: [
+            { label: 'ปี/ภาคการศึกษา', width: '10%', nowrap: true },
+            { label: 'รหัสวิชา', width: '9%', nowrap: true },
+            { label: 'ชื่อรายวิชา/กิจกรรม', width: '22%' },
+            { label: 'รายชื่ออาจารย์', width: '17%' },
+            { label: 'ชม.สอน', align: 'right', width: '6%', nowrap: true },
+            { label: 'ค่าสอน', align: 'right', width: '9%', nowrap: true },
+            { label: 'ที่ปรึกษา/สอบ', align: 'right', width: '9%', nowrap: true },
+            { label: 'สอบ/อื่นๆ', align: 'right', width: '8%', nowrap: true },
+            { label: 'รวมทั้งหมด', align: 'right', width: '10%', nowrap: true }
+          ],
           rows: rows.map((r) => [r.termLabel, r.courseCode, r.courseName, Array.from(r.lecturers).join(', '), r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), (r.byCat.exam_committee + r.byCat.direct).toFixed(2), r.gross.toFixed(2)]),
           footer: ['รวมทั้งหมด', rows.length + ' รอบวิชา', '', '', tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), (tot.byCat.exam_committee + tot.byCat.direct).toFixed(2), tot.gross.toFixed(2)]
         };
@@ -6298,7 +6457,17 @@
         const rows = aggregateByLecturer(filtered);
         return {
           name: 'รายงานค่าตอบแทน_รายบุคคล', title: 'รายงานสรุปผลค่าตอบแทนอาจารย์ แบ่งตามรายบุคคล', grandNet: tot.gross,
-          headers: [{ label: 'ชื่อ-นามสกุลอาจารย์' }, { label: 'ประเภทอาจารย์' }, { label: 'วิชา', align: 'right' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
+          headers: [
+            { label: 'ชื่อ-นามสกุลอาจารย์', width: '18%' },
+            { label: 'ประเภทอาจารย์', width: '20%' },
+            { label: 'วิชา', align: 'right', width: '5%', nowrap: true },
+            { label: 'ชม.สอน', align: 'right', width: '6%', nowrap: true },
+            { label: 'ค่าสอน', align: 'right', width: '10%', nowrap: true },
+            { label: 'ที่ปรึกษา/สอบ', align: 'right', width: '10%', nowrap: true },
+            { label: 'สอบ/กรรมการ', align: 'right', width: '10%', nowrap: true },
+            { label: 'ยอดตรง/อื่นๆ', align: 'right', width: '9%', nowrap: true },
+            { label: 'รวมทั้งหมด', align: 'right', width: '12%', nowrap: true }
+          ],
           rows: rows.map((r) => [r.fullName, r.lecturerTypesText, r.courses.size, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2)]),
           footer: ['รวมทั้งหมด', rows.length + ' ท่าน', tot.courses.size, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2)]
         };
@@ -6309,7 +6478,18 @@
         const totAct = rows.reduce((s, p) => s + Number(p.budgetActual || 0), 0);
         return {
           name: 'รายงานโครงการหลักสูตร_พยม', title: 'รายงานสรุปโครงการในหลักสูตรพยาบาลศาสตรมหาบัณฑิต (พย.ม.)', grandNet: totPlan,
-          headers: [{ label: 'รหัสโครงการ' }, { label: 'ชื่อโครงการ' }, { label: 'ปีงบ' }, { label: 'ฝ่าย' }, { label: 'ผู้รับผิดชอบ' }, { label: 'งบแผน', align: 'right' }, { label: 'ใช้จริง', align: 'right' }, { label: 'คงเหลือ', align: 'right' }, { label: 'ตัวชี้วัด' }, { label: 'สถานะ' }],
+          headers: [
+            { label: 'รหัสโครงการ', width: '9%', nowrap: true },
+            { label: 'ชื่อโครงการ', width: '23%' },
+            { label: 'ปีงบ', width: '5.5%', nowrap: true },
+            { label: 'ฝ่าย', width: '11%' },
+            { label: 'ผู้รับผิดชอบ', width: '12.5%' },
+            { label: 'งบแผน', align: 'right', width: '8.5%', nowrap: true },
+            { label: 'ใช้จริง', align: 'right', width: '8.5%', nowrap: true },
+            { label: 'คงเหลือ', align: 'right', width: '8.5%', nowrap: true },
+            { label: 'ตัวชี้วัด', width: '6.5%', nowrap: true },
+            { label: 'สถานะ', width: '7%', nowrap: true }
+          ],
           rows: rows.map((p) => [p.projectCode, p.projectName, p.fiscalYear, p.department, p.ownerName, Number(p.budgetPlan || 0).toFixed(2), Number(p.budgetActual || 0).toFixed(2), (Number(p.budgetPlan || 0) - Number(p.budgetActual || 0)).toFixed(2), p.kpiResult || 'รอประเมิน', p.status]),
           footer: ['รวมทั้งหมด', rows.length + ' โครงการ', '', '', '', totPlan.toFixed(2), totAct.toFixed(2), (totPlan - totAct).toFixed(2), '', '']
         };
@@ -6318,7 +6498,18 @@
         const rows = aggregateByLecturerType(filtered);
         return {
           name: 'รายงานค่าตอบแทน_ตามประเภทอาจารย์', title: 'รายงานสรุปผลค่าตอบแทน แบ่งตามประเภทอาจารย์ (10 ประเภท)', grandNet: tot.gross,
-          headers: [{ label: 'ลำดับ', align: 'right' }, { label: 'ประเภทอาจารย์' }, { label: 'อาจารย์', align: 'right' }, { label: 'รายการ', align: 'right' }, { label: 'ชม.สอน', align: 'right' }, { label: 'ค่าสอน', align: 'right' }, { label: 'ที่ปรึกษา/สอบ', align: 'right' }, { label: 'สอบ/กรรมการ', align: 'right' }, { label: 'ยอดตรง/อื่นๆ', align: 'right' }, { label: 'รวมทั้งหมด', align: 'right' }],
+          headers: [
+            { label: 'ลำดับ', align: 'right', width: '5%', nowrap: true },
+            { label: 'ประเภทอาจารย์', width: '24%' },
+            { label: 'อาจารย์', align: 'right', width: '6%', nowrap: true },
+            { label: 'รายการ', align: 'right', width: '6%', nowrap: true },
+            { label: 'ชม.สอน', align: 'right', width: '7%', nowrap: true },
+            { label: 'ค่าสอน', align: 'right', width: '10.5%', nowrap: true },
+            { label: 'ที่ปรึกษา/สอบ', align: 'right', width: '10.5%', nowrap: true },
+            { label: 'สอบ/กรรมการ', align: 'right', width: '10.5%', nowrap: true },
+            { label: 'ยอดตรง/อื่นๆ', align: 'right', width: '9%', nowrap: true },
+            { label: 'รวมทั้งหมด', align: 'right', width: '11.5%', nowrap: true }
+          ],
           rows: rows.map((r) => [r.order <= 10 ? r.order : '-', r.lecturerType, r.lecturers.size, r.count, r.hours, r.byCat.teaching.toFixed(2), r.byCat.advising.toFixed(2), r.byCat.exam_committee.toFixed(2), r.byCat.direct.toFixed(2), r.gross.toFixed(2)]),
           footer: ['', 'รวมทั้งหมด', tot.lecturers.size, tot.count, tot.hours, tot.byCat.teaching.toFixed(2), tot.byCat.advising.toFixed(2), tot.byCat.exam_committee.toFixed(2), tot.byCat.direct.toFixed(2), tot.gross.toFixed(2)]
         };
@@ -6950,8 +7141,14 @@
       document.getElementById('btn-export-csv')?.addEventListener('click', () => { exportDrop?.classList.add('hidden'); exportCurrentViewCsv(); });
       document.getElementById('btn-export-pdf')?.addEventListener('click', () => {
         exportDrop?.classList.add('hidden');
-        const data = getCurrentTabTabularData(getFilteredEntries());
-        printOfficialReport(data.title, document.getElementById('filter-summary-text').textContent, data.headers, data.rows, data.footer, data.grandNet);
+        const filtered = getFilteredEntries();
+        const summaryTabs = ['year', 'semester', 'course', 'lecturer', 'projects', 'lecturer_type'];
+        if (!summaryTabs.includes(state.activeTab)) {
+          printDetailedEntriesPdf('รายงานสรุปรายการค่าตอบแทนทั้งหมด', document.getElementById('filter-summary-text')?.textContent || 'ทุกรายการ', filtered);
+          return;
+        }
+        const data = getCurrentTabTabularData(filtered);
+        printOfficialReport(data.title, document.getElementById('filter-summary-text')?.textContent || 'ทุกรายการ', data.headers, data.rows, data.footer, data.grandNet);
       });
       document.getElementById('btn-export-memo-pdf')?.addEventListener('click', () => { exportDrop?.classList.add('hidden'); printOfficialMemoPdf(getFilteredEntries()); });
 
